@@ -570,6 +570,12 @@ def moved_stub():
 '''
 
 
+def still_breathing_sitemap(today):
+    """Still Breathing 소개 페이지 — 손으로 쓴 정적 파일이라 빌드 대상이 아니지만
+    사이트맵에는 넣는다. 방침 페이지는 다른 앱과 같게 넣지 않는다."""
+    return f'  <url>\n    <loc>{SITE}/still-breathing/</loc>\n    <lastmod>{today}</lastmod>\n  </url>'
+
+
 def sitemap(langs):
     today = datetime.date.today().isoformat()
     links = "\n".join(
@@ -586,6 +592,7 @@ def sitemap(langs):
 {dayline_landing.sitemap_urls(today)}
 {catcaptain_landing.sitemap_urls(today)}
 {eightbillion_landing.sitemap_urls(today)}
+{still_breathing_sitemap(today)}
 </urlset>
 '''
 

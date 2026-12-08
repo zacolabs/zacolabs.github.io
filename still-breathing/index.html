@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Still Breathing · 어둠 속 탑다운 좀비 슈터</title>
+<meta name="description" content="그날 닫은 문 너머에서 무전이 다시 울렸다. 손전등과 작업등에 기대 어둠을 헤치는 탑다운 좀비 슈터, Still Breathing. 스토리 미션 40개, Wi-Fi 협동, 광고 없음." />
+<link rel="canonical" href="https://zacolabs.github.io/still-breathing/" />
+<link rel="icon" type="image/png" sizes="512x512" href="assets/app_icon-512.png" />
+<link rel="apple-touch-icon" href="assets/app_icon-180.png" />
+<meta name="theme-color" content="#0b0d10" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Zaco Labs" />
+<meta property="og:title" content="Still Breathing" />
+<meta property="og:description" content="Behind the door he closed, the radio is calling again. A top-down zombie shooter in the dark." />
+<meta property="og:url" content="https://zacolabs.github.io/still-breathing/" />
+<meta property="og:image" content="https://zacolabs.github.io/still-breathing/assets/og-image-1200x630.jpg" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "VideoGame",
+  "name": "Still Breathing",
+  "url": "https://zacolabs.github.io/still-breathing/",
+  "image": "https://zacolabs.github.io/still-breathing/assets/og-image-1200x630.jpg",
+  "description": "A top-down twin-stick zombie shooter set in the dark: 40 missions across five chapters, a star-based skill tree, endless and survival modes, and local Wi-Fi co-op for up to four players. No ads, no sign-up.",
+  "genre": ["Action", "Shooter"],
+  "gamePlatform": ["Android", "iOS"],
+  "playMode": ["SinglePlayer", "CoOp"],
+  "numberOfPlayers": {"@type": "QuantitativeValue", "minValue": 1, "maxValue": 4},
+  "inLanguage": ["ko", "en", "ja", "zh-Hans", "zh-Hant"],
+  "author": {"@type": "Organization", "name": "Zaco Labs", "url": "https://zacolabs.github.io/"}
+}
+</script>
+<style>
+  :root {
+    --bg: #0b0d10; --panel: #13161b; --line: #262b33;
+    --ink: #e9e4d8; --muted: #9a958a; --amber: #e0a23b; --amber-2: #f3c46a; --green: #5ad17a;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--bg); color: var(--ink);
+    font: 17px/1.7 -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Segoe UI", sans-serif;
+    -webkit-font-smoothing: antialiased; }
+  img { display: block; max-width: 100%; height: auto; }
+  a { color: var(--amber-2); }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+
+  /* 한 언어만 보인다 */
+  html[data-lang="ko"] [lang="en"], html[data-lang="en"] [lang="ko"] { display: none !important; }
+
+  header.top { position: absolute; inset: 0 0 auto 0; z-index: 3; }
+  header.top .wrap { display: flex; align-items: center; justify-content: space-between; height: 68px; }
+  .brand { display: flex; align-items: center; gap: 10px; color: var(--ink); text-decoration: none; font-weight: 600; font-size: .95rem; }
+  .brand img { width: 32px; height: 32px; border-radius: 8px; }
+  .langs { display: flex; gap: 4px; background: rgba(0,0,0,.45); border: 1px solid var(--line); border-radius: 999px; padding: 3px; }
+  .langs button { font: inherit; font-size: .82rem; color: var(--muted); background: none; border: 0; border-radius: 999px; padding: 4px 12px; cursor: pointer; }
+  .langs button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
+
+  .hero { position: relative; min-height: min(92vh, 860px); display: flex; align-items: center; overflow: hidden; }
+  .hero > img.bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 70% center; }
+  .hero::after { content: ""; position: absolute; inset: 0;
+    background: linear-gradient(90deg, rgba(11,13,16,.92) 0%, rgba(11,13,16,.55) 45%, rgba(11,13,16,0) 75%),
+                linear-gradient(0deg, var(--bg) 0%, rgba(11,13,16,0) 30%); }
+  .hero .wrap { position: relative; z-index: 2; width: 100%; padding-top: 80px; padding-bottom: 60px; }
+  .hero .wordmark { width: min(460px, 82vw); margin-bottom: 28px; filter: drop-shadow(0 6px 24px rgba(0,0,0,.6)); }
+  .hero h1 { font-size: clamp(1.35rem, 3vw, 1.9rem); line-height: 1.45; font-weight: 600; margin: 0 0 12px; max-width: 520px; }
+  .hero p.sub { color: var(--muted); max-width: 480px; margin: 0 0 32px; }
+  .cta { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+  .badge { display: inline-flex; align-items: center; gap: 10px; padding: 12px 20px; border-radius: 12px;
+    border: 1px solid rgba(224,162,59,.55); background: rgba(224,162,59,.1); color: var(--amber-2); font-weight: 600; }
+  .badge .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--green); box-shadow: 0 0 10px var(--green); animation: blink 2.4s infinite; }
+  @keyframes blink { 0%, 70%, 100% { opacity: 1 } 80%, 90% { opacity: .2 } }
+  .cta .note { color: var(--muted); font-size: .9rem; }
+
+  section { padding: 96px 0; }
+  .eyebrow { color: var(--amber); font-size: .8rem; letter-spacing: .14em; text-transform: uppercase; font-weight: 700; margin: 0 0 12px; }
+  h2 { font-size: clamp(1.6rem, 3.4vw, 2.3rem); line-height: 1.3; margin: 0 0 20px; }
+
+  .story { display: grid; grid-template-columns: 1.1fr 1fr; gap: 56px; align-items: center; }
+  .story figure { margin: 0; border-radius: 14px; overflow: hidden; border: 1px solid var(--line); }
+  .story blockquote { margin: 24px 0 0; padding: 14px 18px; border-left: 3px solid var(--amber); background: var(--panel);
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .92rem; color: var(--ink); border-radius: 0 8px 8px 0; }
+  .story p { color: #cfc9bc; }
+
+  .shots { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 36px; }
+  .shots figure { margin: 0; border-radius: 12px; overflow: hidden; border: 1px solid var(--line); background: #000; }
+  .shots figcaption { padding: 10px 14px; font-size: .88rem; color: var(--muted); background: var(--panel); }
+
+  .features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 36px; }
+  .feat { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 26px 24px; }
+  .feat .k { font-size: 1.9rem; font-weight: 800; color: var(--amber-2); line-height: 1; margin-bottom: 12px; }
+  .feat h3 { margin: 0 0 6px; font-size: 1.08rem; }
+  .feat p { margin: 0; color: var(--muted); font-size: .95rem; }
+
+  .chapters { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; margin-top: 36px; }
+  .chapters figure { margin: 0; position: relative; border-radius: 12px; overflow: hidden; border: 1px solid var(--line); aspect-ratio: 3 / 4; }
+  .chapters img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s ease; }
+  .chapters figure:hover img { transform: scale(1.05); }
+  .chapters figcaption { position: absolute; inset: auto 0 0 0; padding: 40px 14px 14px; font-size: .9rem; font-weight: 600;
+    background: linear-gradient(0deg, rgba(0,0,0,.9), rgba(0,0,0,0)); }
+  .chapters figcaption span { display: block; color: var(--amber); font-size: .74rem; letter-spacing: .1em; }
+
+  .closing { text-align: center; border-top: 1px solid var(--line); }
+  .closing img.icon { width: 96px; height: 96px; border-radius: 22px; margin: 0 auto 20px; box-shadow: 0 10px 40px rgba(0,0,0,.6); }
+  .closing .cta { justify-content: center; margin-top: 24px; }
+
+  footer { border-top: 1px solid var(--line); padding: 32px 0 48px; color: var(--muted); font-size: .88rem; }
+  footer .wrap { display: flex; flex-wrap: wrap; gap: 12px 24px; justify-content: space-between; }
+  footer a { color: var(--muted); }
+  footer nav a { margin-left: 18px; }
+
+  @media (max-width: 900px) {
+    .story { grid-template-columns: 1fr; gap: 32px; }
+    .features { grid-template-columns: 1fr 1fr; }
+    .shots { grid-template-columns: 1fr; }
+    .chapters { grid-template-columns: repeat(5, 72%); overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 8px; }
+    .chapters figure { scroll-snap-align: start; aspect-ratio: 4 / 3; }
+  }
+  @media (max-width: 560px) {
+    body { font-size: 16px; }
+    section { padding: 72px 0; }
+    .features { grid-template-columns: 1fr; }
+    .hero > img.bg { object-position: 78% center; }
+    .hero::after { background: linear-gradient(0deg, var(--bg) 0%, rgba(11,13,16,.75) 55%, rgba(11,13,16,.45) 100%); }
+    footer nav a { margin: 0 18px 0 0; }
+  }
+  @media (prefers-reduced-motion: reduce) { .badge .dot { animation: none; } .chapters img { transition: none; } }
+</style>
+<script>
+  // ?lang= → 직접 고른 언어 → 기기 언어. 한국어가 아니면 영어.
+  (function () {
+    var q = new URLSearchParams(location.search).get("lang");
+    var saved = null; try { saved = localStorage.getItem("sb-lang"); } catch (e) {}
+    var pick = q || saved || (navigator.languages || [navigator.language || "en"])[0];
+    var lang = /^ko|^kr/i.test(pick || "") ? "ko" : "en";
+    document.documentElement.dataset.lang = lang;
+    document.documentElement.lang = lang;
+  })();
+</script>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="https://zacolabs.github.io/"><img src="assets/app_icon-180.png" alt="" width="32" height="32" />Zaco Labs</a>
+    <div class="langs" role="group" aria-label="Language">
+      <button type="button" data-set="ko">한국어</button>
+      <button type="button" data-set="en">English</button>
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="hero" style="padding:0">
+  <img class="bg" src="assets/hero.webp" alt="" width="1672" height="941" fetchpriority="high" />
+  <div class="wrap">
+    <img class="wordmark" src="assets/wordmark.webp" alt="Still Breathing" width="1052" height="380" />
+    <h1 lang="ko">그날 닫은 문 너머에서,<br />무전이 다시 울렸다.</h1>
+    <h1 lang="en">Behind the door he closed,<br />the radio is calling again.</h1>
+    <p class="sub" lang="ko">손전등 하나로 어둠을 밀어내며 좀비로 가득한 격리 구역을 지나는 탑다운 슈터. 남겨 두고 온 사람들을 데리러 돌아갑니다.</p>
+    <p class="sub" lang="en">A top-down shooter where a flashlight is all that holds back the dark. Cross the quarantine zone and bring back the people you left behind.</p>
+    <div class="cta">
+      <span class="badge"><span class="dot"></span><span lang="ko">Google Play 출시 준비 중</span><span lang="en">Coming soon to Google Play</span></span>
+      <span class="note" lang="ko">광고 없음 · 가입 없음</span>
+      <span class="note" lang="en">No ads · No sign-up</span>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap story">
+    <div>
+      <p class="eyebrow" lang="ko">이야기</p>
+      <p class="eyebrow" lang="en">The story</p>
+      <h2 lang="ko">“다시 올게.”<br />그 약속을 지키러.</h2>
+      <h2 lang="en">“I’ll come back.”<br />He meant it.</h2>
+      <p lang="ko">감염이 번진 연구 단지에서 대피를 이끌던 밤, 그는 앞선 사람들을 살리려고 비상문을 닫았습니다. 몇 주 뒤, 꺼져 있던 구역 채널에서 두 번 끊어 누르는 신호가 반복해서 잡힙니다. 그가 마지막으로 남긴 말에 대한 대답입니다.</p>
+      <p lang="en">The night the research park fell, he led the evacuation — and shut the emergency door to save the people ahead. Weeks later, a dead channel in the zone starts to crackle: two short presses, over and over. Someone is answering the last thing he said.</p>
+      <blockquote lang="ko">들리면 한 번 더 눌러.</blockquote>
+      <blockquote lang="en">If you can hear me, press it once more.</blockquote>
+    </div>
+    <figure><img src="assets/chapter-01.webp" alt="" width="1000" height="563" loading="lazy" /></figure>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <p class="eyebrow" lang="ko">플레이</p>
+    <p class="eyebrow" lang="en">Gameplay</p>
+    <h2 lang="ko">빛이 닿는 만큼만 보인다</h2>
+    <h2 lang="en">You only see as far as the light reaches</h2>
+    <p lang="ko" style="color:var(--muted);max-width:640px">시야는 내 주변과 손전등 빛, 벽에 달린 작업등, 짧은 총구 섬광이 전부입니다. 발소리를 죽여 지나갈지, 총성을 울려 길을 뚫을지 정하세요.</p>
+    <p lang="en" style="color:var(--muted);max-width:640px">Your view is your flashlight, the work lights on the walls, and the brief flash of your own muzzle. Sneak past on quiet feet, or open fire and draw the whole floor to you.</p>
+    <div class="shots">
+      <figure><img src="assets/play-medkits.webp" alt="" width="1280" height="720" loading="lazy" />
+        <figcaption lang="ko">무너진 상가에서 응급 상자 찾기</figcaption><figcaption lang="en">Hunting for medkits in the ruined shops</figcaption></figure>
+      <figure><img src="assets/play-keycards.webp" alt="" width="1280" height="720" loading="lazy" />
+        <figcaption lang="ko">꺼진 연구동에서 출입 카드 모으기</figcaption><figcaption lang="en">Collecting keycards in the dark lab offices</figcaption></figure>
+      <figure><img src="assets/play-lab.webp" alt="" width="1280" height="720" loading="lazy" />
+        <figcaption lang="ko">실험 구역 깊은 곳의 연구원 찾기</figcaption><figcaption lang="en">Searching the test area for a researcher</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <p class="eyebrow" lang="ko">게임 안에 담긴 것</p>
+    <p class="eyebrow" lang="en">What’s inside</p>
+    <h2 lang="ko">혼자서도, 넷이서도</h2>
+    <h2 lang="en">Alone, or four together</h2>
+    <div class="features">
+      <div class="feat"><div class="k">40</div>
+        <h3 lang="ko">다섯 장의 미션</h3><h3 lang="en">Missions in five chapters</h3>
+        <p lang="ko">17개 스토리 미션과 곁가지 작전. 구조, 수집, 방어, 탈출, 대장전까지 미션마다 목표가 다릅니다.</p>
+        <p lang="en">17 story missions plus side operations — rescues, salvage runs, holdouts, escapes and boss fights.</p></div>
+      <div class="feat"><div class="k">4</div>
+        <h3 lang="ko">Wi-Fi 협동</h3><h3 lang="en">Player Wi-Fi co-op</h3>
+        <p lang="ko">같은 Wi-Fi에 있는 친구와 최대 넷이서 함께 출격합니다. 서버도 계정도 필요 없습니다.</p>
+        <p lang="en">Team up with up to three friends on the same Wi-Fi. No servers, no accounts.</p></div>
+      <div class="feat"><div class="k">7</div>
+        <h3 lang="ko">무기와 장비</h3><h3 lang="en">Weapons to carry</h3>
+        <p lang="ko">권총부터 산탄총, 소총, 로켓 발사기, 화염방사기까지. 세 칸에 골라 들고 강화하세요.</p>
+        <p lang="en">From pistols to shotguns, rifles, a rocket launcher and a flamethrower. Pick three, upgrade them, gear up.</p></div>
+      <div class="feat"><div class="k">★</div>
+        <h3 lang="ko">별로 키우는 스킬 트리</h3><h3 lang="en">A skill tree grown on stars</h3>
+        <p lang="ko">레벨 대신 미션에서 얻은 별로 노드를 배우고, 발동형 기술 13종 가운데 둘을 들고 나갑니다.</p>
+        <p lang="en">No levels — spend the stars you earn on a branching tree and take two of 13 active skills into battle.</p></div>
+      <div class="feat"><div class="k">∞</div>
+        <h3 lang="ko">무한 웨이브 · 시간 생존</h3><h3 lang="en">Endless waves &amp; survival</h3>
+        <p lang="ko">다섯 웨이브마다 대장이 나오는 무한 웨이브, 20초마다 거세지는 시간 생존으로 기록에 도전하세요.</p>
+        <p lang="en">Endless waves with a boss every fifth, and a survival mode that ramps up every 20 seconds.</p></div>
+      <div class="feat"><div class="k">0</div>
+        <h3 lang="ko">광고 없음</h3><h3 lang="en">Ads, ever</h3>
+        <p lang="ko">광고도, 가입도 없습니다. 진행 데이터는 기기에만 저장됩니다.</p>
+        <p lang="en">No ads and no sign-up. Your progress stays on your device.</p></div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <p class="eyebrow" lang="ko">다섯 장</p>
+    <p class="eyebrow" lang="en">Five chapters</p>
+    <h2 lang="ko">외곽 점검 구역에서 지상까지</h2>
+    <h2 lang="en">From the outer checkpoint to the surface</h2>
+    <div class="chapters">
+      <figure><img src="assets/chapter-01.webp" alt="" loading="lazy" width="1000" height="563" />
+        <figcaption><span>CH 1</span><b lang="ko">캐노피 연구 단지</b><b lang="en">Canopy Research Park</b></figcaption></figure>
+      <figure><img src="assets/chapter-02.webp" alt="" loading="lazy" width="1000" height="563" />
+        <figcaption><span>CH 2</span><b lang="ko">폭스 할로우 시가지</b><b lang="en">Fox Hollow Streets</b></figcaption></figure>
+      <figure><img src="assets/chapter-03.webp" alt="" loading="lazy" width="1000" height="563" />
+        <figcaption><span>CH 3</span><b lang="ko">연구동</b><b lang="en">Research Wing</b></figcaption></figure>
+      <figure><img src="assets/chapter-04.webp" alt="" loading="lazy" width="1000" height="563" />
+        <figcaption><span>CH 4</span><b lang="ko">지하 통로</b><b lang="en">Underground Route</b></figcaption></figure>
+      <figure><img src="assets/chapter-05.webp" alt="" loading="lazy" width="1000" height="563" />
+        <figcaption><span>CH 5</span><b lang="ko">지상</b><b lang="en">The Surface</b></figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="closing">
+  <div class="wrap">
+    <img class="icon" src="assets/app_icon-512.png" alt="Still Breathing" width="96" height="96" loading="lazy" />
+    <h2 lang="ko">아직, 숨 쉬고 있다면</h2>
+    <h2 lang="en">If you’re still breathing</h2>
+    <p lang="ko" style="color:var(--muted)">Android와 iPhone · 한국어, English, 日本語, 简体中文, 繁體中文</p>
+    <p lang="en" style="color:var(--muted)">Android and iPhone · Korean, English, Japanese, Simplified and Traditional Chinese</p>
+    <div class="cta">
+      <span class="badge"><span class="dot"></span><span lang="ko">Google Play 출시 준비 중</span><span lang="en">Coming soon to Google Play</span></span>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 <a href="https://zacolabs.github.io/">Zaco Labs</a></span>
+    <nav>
+      <a href="privacy/" lang="ko">개인정보처리방침</a><a href="privacy/#en" lang="en">Privacy Policy</a>
+      <a href="mailto:zaco.labs@gmail.com" lang="ko">문의</a><a href="mailto:zaco.labs@gmail.com" lang="en">Contact</a>
+    </nav>
+  </div>
+</footer>
+
+<script>
+  (function () {
+    var root = document.documentElement;
+    var btns = document.querySelectorAll(".langs button");
+    function sync() { btns.forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.set === root.dataset.lang)); }); }
+    btns.forEach(function (b) {
+      b.addEventListener("click", function () {
+        root.dataset.lang = root.lang = b.dataset.set;
+        try { localStorage.setItem("sb-lang", b.dataset.set); } catch (e) {}
+        sync();
+      });
+    });
+    sync();
+  })();
+</script>
+</body>
+</html>
