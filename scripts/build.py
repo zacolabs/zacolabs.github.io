@@ -612,6 +612,7 @@ def llms(en):
 - [{en["catcaptain_name"]} (냥반장)]({SITE}{catcaptain_landing.PATH}): {en["catcaptain_body"]} In Korea only; the page is in Korean. [App Store]({CATCAPTAIN_APPLE}). [Google Play]({CATCAPTAIN_PLAY}). [Privacy policy]({SITE}/catcaptain/privacy.html).
 - Cat in Room: {en["catinroom_title"]}. {en["catinroom_body"]} For Android and iOS. Coming soon.
 - [8 Billion]({SITE}/8billion/): {en["eightbillion_body"]} For Android and iOS. Coming soon. [한국어]({SITE}/8billion/ko/). [日本語]({SITE}/8billion/ja/). [简体中文]({SITE}/8billion/zh-hans/). [繁體中文]({SITE}/8billion/zh-hant/). [Privacy policy]({SITE}/8billion/privacy.html).
+- [Still Breathing]({SITE}/still-breathing/): A top-down shooter where a flashlight is all that holds back the dark. Cross the quarantine zone and bring back the people you left behind. 17 story missions in five chapters, Wi-Fi co-op for up to four players, no ads and no sign-up. For Android and iOS. Coming soon to Google Play. [Privacy policy]({SITE}/still-breathing/privacy/).
 - [{en["duire_ld_name"]}]({DUIRE_EN}): {en["duire_body"]}
 - [Store Bridge]({BRIDGE_EN}): A free tool by DUIRE that makes one short link for Google Play and the App Store, sending each visitor to the store for their device.
 
@@ -670,6 +671,22 @@ def llms_full(en):
 - Privacy policy: {SITE}/8billion/privacy.html
 - Type: mobile game for iOS and Android
 - Status: coming soon
+
+## Still Breathing
+
+A top-down shooter where a flashlight is all that holds back the dark. Cross the quarantine zone and bring back the people you left behind. The night the research park fell, he led the evacuation and shut the emergency door to save the people ahead. Weeks later, a dead channel in the zone starts to crackle: two short presses, over and over.
+
+- Type: mobile game for Android and iOS
+- Status: coming soon to Google Play
+- Page: {SITE}/still-breathing/
+- Privacy policy: {SITE}/still-breathing/privacy/
+- Languages: Korean, English, Japanese, Simplified Chinese, Traditional Chinese
+- 17 story missions across five chapters, plus side operations: rescues, salvage runs, holdouts, escapes and boss fights
+- Wi-Fi co-op for up to four players on the same network, with no servers and no accounts
+- Weapons from pistols to shotguns, rifles, a rocket launcher and a flamethrower; carry three and upgrade them
+- No levels: earned stars are spent on a branching skill tree, and two of 13 active skills go into each battle
+- Endless waves with a boss every fifth wave, and a survival mode that ramps up every 20 seconds
+- No ads and no sign-up; progress stays on the device
 
 ## {en["duire_ld_name"]}
 

@@ -111,6 +111,22 @@ One life among eight billion. A life simulation game. Be born in a random countr
 - Type: mobile game for iOS and Android
 - Status: coming soon
 
+## Still Breathing
+
+A top-down shooter where a flashlight is all that holds back the dark. Cross the quarantine zone and bring back the people you left behind. The night the research park fell, he led the evacuation and shut the emergency door to save the people ahead. Weeks later, a dead channel in the zone starts to crackle: two short presses, over and over.
+
+- Type: mobile game for Android and iOS
+- Status: coming soon to Google Play
+- Page: https://zacolabs.github.io/still-breathing/
+- Privacy policy: https://zacolabs.github.io/still-breathing/privacy/
+- Languages: Korean, English, Japanese, Simplified Chinese, Traditional Chinese
+- 17 story missions across five chapters, plus side operations: rescues, salvage runs, holdouts, escapes and boss fights
+- Wi-Fi co-op for up to four players on the same network, with no servers and no accounts
+- Weapons from pistols to shotguns, rifles, a rocket launcher and a flamethrower; carry three and upgrade them
+- No levels: earned stars are spent on a branching skill tree, and two of 13 active skills go into each battle
+- Endless waves with a boss every fifth wave, and a survival mode that ramps up every 20 seconds
+- No ads and no sign-up; progress stays on the device
+
 ## DUIRE
 
 We meet Google Play's closed testing requirement of 12 testers for 14 days with real Android devices, and keep every daily run in a final report.
