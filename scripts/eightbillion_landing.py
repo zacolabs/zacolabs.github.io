@@ -59,7 +59,10 @@ def release(t):
         f'<a class="badge store" href="{link}" target="_blank" rel="noopener">'
         f'<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="{path}"/></svg>{name}</a>'
         for name, link, path in stores)
-    note = t['available'] if APPLE else t['availableAndroid']  # App Store 가 아직이면 "iOS 준비 중"
+    if not APPLE:  # App Store 주소가 아직 없으면 링크 없는 "출시 예정" 버튼 자리를 둔다
+        buttons += (f'<span class="badge store soon"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="{APPLE_PATH}"/></svg>'
+                    f'App Store<small>{e(t["soon"])}</small></span>')
+    note = t['available'] if APPLE else t['availableAndroid']
     return f'<div class="release">{buttons}<span class="platforms">{e(note)}</span></div>'
 
 
