@@ -56,7 +56,15 @@ def release(t):
         f'<a class="badge store" href="{link}" target="_blank" rel="noopener">'
         f'<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="{path}"/></svg>{name}</a>'
         for name, link, path in stores)
-    return f'<div class="release">{buttons}<span class="platforms">{e(t["available"])}</span></div>'
+    note = t['available'] if APPLE else t['availableAndroid']  # App Store 가 아직이면 "iOS 준비 중"
+    return f'<div class="release">{buttons}<span class="platforms">{e(note)}</span></div>'
+
+
+def faq_items(t):
+    """FAQ 문답. 받는 곳의 답은 App Store 주소가 있는지에 따라 고른다(faqStore: 질문, Android 만, 둘 다)."""
+    q, android_only, both = t['faqStore']
+    store = [(q, both if APPLE else android_only)] if PLAY or APPLE else []
+    return [t['faqs'][0], *store, *t['faqs'][1:], t['faqLang']]
 
 
 def page(code):
@@ -77,7 +85,11 @@ def page(code):
     for year in (1950, 1975, 2000, 2026, 2050, 2075, 2100, 2125, 2150, 2175, 2200):
         label = t['worldLabels'][1 if year == 2026 else 0 if year < 2026 else 2 if year <= 2100 else 3]
         worlds.append(f'<div class="world{" start" if year == 2026 else ""}"><span class="year">{year}</span><small>{e(label)}</small></div>')
-    faqs = ''.join(f'<details><summary>{e(q)}</summary><p>{e(a)}</p></details>' for q, a in t['faqs'])
+    faqs = ''.join(f'<details><summary>{e(q)}</summary><p>{e(a)}</p></details>' for q, a in faq_items(t))
+    paths = ''.join(f'<div class="path"><span class="path-no">{i:02d}</span><h3>{e(name)}</h3><p>{e(desc)}</p></div>'
+                    for i, (name, desc) in enumerate(t['pathItems'], 1))
+    health = ''.join(f'<li><span class="age">{e(age)}</span>{e(text)}</li>' for age, text in t['healthTimeline'])
+    highlights = ''.join(f'<div><dt>{e(year)}</dt><dd>{e(text)}</dd></div>' for year, text in t['worldHighlights'])
     alternates = ''.join(f'<link rel="alternate" hreflang="{LANG_TAGS[lang]}" href="{SITE}{landing_path(lang)}">' for lang in LANGS)
     graph = {
         '@context': 'https://schema.org', '@graph': [
@@ -100,7 +112,7 @@ def page(code):
              'publisher': {'@id': SITE + '/#organization'}},
             {'@type': 'FAQPage', 'inLanguage': LANG_TAGS[code], 'mainEntity': [
                 {'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': a}}
-                for q, a in t['faqs']]},
+                for q, a in faq_items(t)]},
         ]}
     return f'''<!doctype html>
 <html lang="{LANG_TAGS[code]}">
@@ -150,7 +162,9 @@ def page(code):
 {section_copy(t, 'choice')}
 <div><div class="choice-scene" aria-hidden="true">{person('adult-female-1')}{person('adult-male-0')}{person('elder-female-0')}</div><div class="panel"><p class="panel-label pixel">{e(t['choiceAge'])}</p><p class="choice-prompt">{e(t['choicePrompt'])}</p><div class="option">{e(t['choiceOptions'][0])}</div><div class="option">{e(t['choiceOptions'][1])}</div></div><p class="choice-note">{e(t['choiceNote'])}</p></div>
 </div><div class="stats"><div><h3>{e(t['statsTitle'])}</h3><p>{e(t['statsBody'])}</p></div><div>{stats}</div></div></div></section>
-<section class="section worlds" id="worlds"><div class="wrap"><div class="world-heading"><div><p class="kicker">{e(t['worlds'][0])}</p><h2>{t['worlds'][1]}</h2></div><p>{e(t['worlds'][2])}</p></div><div class="world-grid">{''.join(worlds)}</div><p class="world-note">{e(t['worldNote'])}</p></div></section>
+<section class="section paths" id="paths"><div class="wrap"><div class="world-heading"><div><p class="kicker">{e(t['paths'][0])}</p><h2>{t['paths'][1]}</h2></div><p>{e(t['paths'][2])}</p></div><div class="path-grid">{paths}</div><p class="world-note">{e(t['pathNote'])}</p></div></section>
+<section class="section moments"><div class="wrap split"><div><div class="panel"><p class="panel-label pixel">{e(t['healthLabel'])}</p><ol class="timeline">{health}</ol></div><p class="sample">{e(t['sample'])}</p></div>{section_copy(t, 'health')}</div></section>
+<section class="section worlds" id="worlds"><div class="wrap"><div class="world-heading"><div><p class="kicker">{e(t['worlds'][0])}</p><h2>{t['worlds'][1]}</h2></div><p>{e(t['worlds'][2])}</p></div><div class="world-grid">{''.join(worlds)}</div><dl class="world-highlights">{highlights}</dl><p class="world-note">{e(t['worldNote'])}</p></div></section>
 <section class="section"><div class="wrap split">{section_copy(t, 'archive')}<div class="archive-art" aria-hidden="true">{person('baby-female-0')}{person('child-female-0')}{person('adult-female-1')}{person('elder-female-0')}</div></div></section>
 <section class="section" id="faq"><div class="wrap"><div class="faq-wrap"><h2>{e(t['faqTitle'])}</h2>{faqs}</div></div></section>
 <section class="wrap closing">{person('adult-male-0')}<h2 class="closing-title">{t['closing']}</h2><p>{e(t['closingBody'])}</p>{release(t)}</section>
