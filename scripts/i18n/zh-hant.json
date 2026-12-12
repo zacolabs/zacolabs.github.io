@@ -30,6 +30,8 @@
   "eightbillion_kind": "行動遊戲 · iOS · Android",
   "eightbillion_title": "八十億人中的一段人生",
   "eightbillion_body": "一款人生模擬遊戲。隨機出生在某個國家、某個年代，從出生到落幕，完整地活過一生。",
+  "stillbreathing_title": "黑暗隔離區裡的救援行動",
+  "stillbreathing_body": "只憑手電筒與槍口火光，重返喪屍橫行的隔離區，救出那一夜被留在門後的人們。一款俯視角喪屍射擊遊戲。",
   "duire_name": "DUIRE",
   "duire_ld_name": "DUIRE",
   "duire_kind": "網路服務 · 適用於 App 開發者",
@@ -45,6 +47,7 @@
   "catcaptain_icon_alt": "Cat Captain App 圖示",
   "catinroom_icon_alt": "Cat in Room App 圖示",
   "eightbillion_icon_alt": "8 Billion App 圖示",
+  "stillbreathing_icon_alt": "Still Breathing 應用程式圖示",
   "duire_icon_alt": "DUIRE 圖示",
   "rights": "保留所有權利。"
 }

@@ -30,6 +30,8 @@
   "eightbillion_kind": "Мобильная игра · iOS · Android",
   "eightbillion_title": "Одна жизнь из восьми миллиардов",
   "eightbillion_body": "Симулятор жизни. Родитесь в случайной стране и эпохе и проживите целую жизнь — от первых мгновений до истории, которую вы оставите после себя.",
+  "stillbreathing_title": "Спасательная операция в тёмной зоне карантина",
+  "stillbreathing_body": "Вернитесь в кишащую зомби зону карантина, где видно лишь в свете фонарика и вспышек выстрелов, и спасите людей, оставшихся в ту ночь за дверью. Зомби-шутер с видом сверху.",
   "duire_name": "DUIRE",
   "duire_ld_name": "DUIRE",
   "duire_kind": "Веб-сервис · Для разработчиков приложений",
@@ -45,6 +47,7 @@
   "catcaptain_icon_alt": "Значок приложения Cat Captain",
   "catinroom_icon_alt": "Значок приложения Cat in Room",
   "eightbillion_icon_alt": "Значок приложения 8 Billion",
+  "stillbreathing_icon_alt": "Значок приложения Still Breathing",
   "duire_icon_alt": "Значок DUIRE",
   "rights": "Все права защищены."
 }

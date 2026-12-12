@@ -30,6 +30,8 @@
   "eightbillion_kind": "移动游戏 · iOS · Android",
   "eightbillion_title": "八十亿人中的一段人生",
   "eightbillion_body": "一款人生模拟游戏。随机出生在某个国家、某个年代，从出生到落幕，完整地活过一生。",
+  "stillbreathing_title": "黑暗隔离区里的营救行动",
+  "stillbreathing_body": "只凭手电筒和枪口火光，重返丧尸横行的隔离区，救出那一夜被留在门后的人们。一款俯视角丧尸射击游戏。",
   "duire_name": "DUIRE",
   "duire_ld_name": "DUIRE",
   "duire_kind": "网络服务 · 面向应用开发者",
@@ -45,6 +47,7 @@
   "catcaptain_icon_alt": "Cat Captain 应用图标",
   "catinroom_icon_alt": "Cat in Room 应用图标",
   "eightbillion_icon_alt": "8 Billion 应用图标",
+  "stillbreathing_icon_alt": "Still Breathing 应用图标",
   "duire_icon_alt": "DUIRE 图标",
   "rights": "保留所有权利。"
 }

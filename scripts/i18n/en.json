@@ -30,6 +30,8 @@
   "eightbillion_kind": "Mobile game · iOS · Android",
   "eightbillion_title": "One life among eight billion",
   "eightbillion_body": "A life simulation game. Be born in a random country and era, and live one whole life from your first moments to the story you leave behind.",
+  "stillbreathing_title": "A rescue mission in the dark quarantine zone",
+  "stillbreathing_body": "A top-down shooter where a flashlight is all that holds back the dark. Cross the quarantine zone and bring back the people you left behind.",
   "duire_name": "DUIRE",
   "duire_ld_name": "DUIRE",
   "duire_kind": "Web service · For app developers",
@@ -45,6 +47,7 @@
   "catcaptain_icon_alt": "Cat Captain app icon",
   "catinroom_icon_alt": "Cat in Room app icon",
   "eightbillion_icon_alt": "8 Billion app icon",
+  "stillbreathing_icon_alt": "Still Breathing app icon",
   "duire_icon_alt": "DUIRE icon",
   "rights": "All rights reserved."
 }

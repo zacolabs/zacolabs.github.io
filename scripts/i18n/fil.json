@@ -30,6 +30,8 @@
   "eightbillion_kind": "Mobile game · iOS · Android",
   "eightbillion_title": "Isang buhay sa walong bilyon",
   "eightbillion_body": "Isang life simulation game. Ipanganak sa random na bansa at panahon, at isabuhay ang isang buong buhay mula sa unang sandali hanggang sa kuwentong maiiwan mo.",
+  "stillbreathing_title": "Isang rescue mission sa madilim na quarantine zone",
+  "stillbreathing_body": "Bumalik sa quarantine zone na puno ng zombie, flashlight at kislap ng baril lang ang ilaw, at iligtas ang mga taong naiwan sa likod ng pinto noong gabing iyon. Isang top-down na zombie shooter.",
   "duire_name": "DUIRE",
   "duire_ld_name": "DUIRE",
   "duire_kind": "Web service · Para sa mga app developer",
@@ -45,6 +47,7 @@
   "catcaptain_icon_alt": "Icon ng Cat Captain app",
   "catinroom_icon_alt": "Icon ng Cat in Room app",
   "eightbillion_icon_alt": "Icon ng 8 Billion app",
+  "stillbreathing_icon_alt": "App icon ng Still Breathing",
   "duire_icon_alt": "Icon ng DUIRE",
   "rights": "Nakalaan ang lahat ng karapatan."
 }

@@ -63,7 +63,7 @@ Focus for 25 minutes while your cat sits on the chair beside you, then rest for 
 
 <sub>Mobile app · iOS · Android</sub>
 
-Coming soon
+[Google Play](https://play.google.com/store/apps/details?id=com.zacolabs.catinroom) · [App Store](https://apps.apple.com/app/id6824928237)
 
 ### <img src="https://zacolabs.github.io/zacolabs-assets/8billion_icon-104.webp" width="28" height="28" alt="" align="center"> 8 Billion
 
@@ -73,7 +73,17 @@ A life simulation game. Be born in a random country and era, and live one whole 
 
 <sub>Mobile game · iOS · Android</sub>
 
-[Website](https://zacolabs.github.io/8billion/) · Coming soon
+[Website](https://zacolabs.github.io/8billion/) · [Google Play](https://play.google.com/store/apps/details?id=com.zacolabs.onein8Billion)
+
+### <img src="https://zacolabs.github.io/zacolabs-assets/stillbreathing_icon-104.webp" width="28" height="28" alt="" align="center"> Still Breathing
+
+**A rescue mission in the dark quarantine zone**
+
+A top-down shooter where a flashlight is all that holds back the dark. Cross the quarantine zone and bring back the people you left behind.
+
+<sub>Mobile game · iOS · Android</sub>
+
+[Website](https://zacolabs.github.io/still-breathing/) · Coming soon
 
 ---
 

@@ -30,6 +30,8 @@
   "eightbillion_kind": "モバイルゲーム · iOS · Android",
   "eightbillion_title": "80億人の中の、ひとりの一生",
   "eightbillion_body": "どの国、どの時代に生まれるかわからない誰かになって、生まれてから最期までの一生を生きる人生シミュレーションゲームです。",
+  "stillbreathing_title": "闇に沈んだ隔離区域での救出作戦",
+  "stillbreathing_body": "懐中電灯とマズルフラッシュだけを頼りにゾンビがうごめく隔離区域へ戻り、あの夜扉の向こうに残してきた人々を救い出す、見下ろし型ゾンビシューティングです。",
   "duire_name": "DUIRE",
   "duire_ld_name": "DUIRE",
   "duire_kind": "Webサービス · アプリ開発者向け",
@@ -45,6 +47,7 @@
   "catcaptain_icon_alt": "Cat Captainアプリのアイコン",
   "catinroom_icon_alt": "Cat in Roomアプリのアイコン",
   "eightbillion_icon_alt": "8 Billionアプリのアイコン",
+  "stillbreathing_icon_alt": "Still Breathingアプリのアイコン",
   "duire_icon_alt": "DUIREのアイコン",
   "rights": "All rights reserved."
 }

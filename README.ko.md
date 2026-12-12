@@ -61,7 +61,7 @@ Zaco Labs 는 직접 겪은 불편에서 출발하는 작은 소프트웨어 스
 
 <sub>모바일 앱 · iOS · Android</sub>
 
-출시 예정
+[Google Play](https://play.google.com/store/apps/details?id=com.zacolabs.catinroom) · [App Store](https://apps.apple.com/app/id6824928237)
 
 ### <img src="https://zacolabs.github.io/zacolabs-assets/8billion_icon-104.webp" width="28" height="28" alt="" align="center"> 8 Billion
 
@@ -71,7 +71,17 @@ Zaco Labs 는 직접 겪은 불편에서 출발하는 작은 소프트웨어 스
 
 <sub>모바일 게임 · iOS · Android</sub>
 
-[웹사이트](https://zacolabs.github.io/8billion/ko/) · 출시 예정
+[웹사이트](https://zacolabs.github.io/8billion/ko/) · [Google Play](https://play.google.com/store/apps/details?id=com.zacolabs.onein8Billion)
+
+### <img src="https://zacolabs.github.io/zacolabs-assets/stillbreathing_icon-104.webp" width="28" height="28" alt="" align="center"> Still Breathing
+
+**어둠 속 격리 구역의 구조 작전**
+
+손전등 하나로 어둠을 밀어내며 좀비로 가득한 격리 구역을 지나는 탑다운 슈터. 남겨 두고 온 사람들을 데리러 돌아갑니다.
+
+<sub>모바일 게임 · iOS · Android</sub>
+
+[웹사이트](https://zacolabs.github.io/still-breathing/) · 출시 예정
 
 ---
 

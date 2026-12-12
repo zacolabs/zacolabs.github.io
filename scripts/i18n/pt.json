@@ -30,6 +30,8 @@
   "eightbillion_kind": "Jogo móvel · iOS · Android",
   "eightbillion_title": "Uma vida entre oito bilhões",
   "eightbillion_body": "Um jogo de simulação de vida. Nasça em um país e em uma época ao acaso e viva uma vida inteira, dos primeiros momentos até a história que você deixa.",
+  "stillbreathing_title": "Uma missão de resgate na zona de quarentena às escuras",
+  "stillbreathing_body": "Volte a uma zona de quarentena infestada de zumbis, só com uma lanterna e os clarões da arma para enxergar, e resgate as pessoas deixadas atrás da porta naquela noite. Um jogo de tiro de zumbis com visão de cima.",
   "duire_name": "DUIRE",
   "duire_ld_name": "DUIRE",
   "duire_kind": "Serviço web · Para desenvolvedores de apps",
@@ -45,6 +47,7 @@
   "catcaptain_icon_alt": "Ícone do app Cat Captain",
   "catinroom_icon_alt": "Ícone do app Cat in Room",
   "eightbillion_icon_alt": "Ícone do app 8 Billion",
+  "stillbreathing_icon_alt": "Ícone do app Still Breathing",
   "duire_icon_alt": "Ícone do DUIRE",
   "rights": "Todos os direitos reservados."
 }

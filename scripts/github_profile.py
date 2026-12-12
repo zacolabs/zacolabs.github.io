@@ -74,6 +74,8 @@ def readme(code):
         product("8billion_icon-104.webp", "8 Billion", t["eightbillion_kind"], t["eightbillion_title"],
                 t["eightbillion_body"],
                 stores(SITE + eightbillion_landing.landing_path(code), build.EIGHTBILLION_PLAY, build.EIGHTBILLION_APPLE)),
+        product("stillbreathing_icon-104.webp", "Still Breathing", t["eightbillion_kind"], t["stillbreathing_title"],
+                t["stillbreathing_body"], stores(SITE + "/still-breathing/", build.STILLBREATHING_PLAY, build.STILLBREATHING_APPLE)),
     ]
     about = "<br>\n".join(t["about"])
     return f"""<!-- scripts/github_profile.py 가 만든다 — 직접 고치지 말 것 (빌드 문서: scripts/README.md) -->

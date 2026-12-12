@@ -30,6 +30,8 @@
   "eightbillion_kind": "모바일 게임 · iOS · Android",
   "eightbillion_title": "80억 명 중 한 사람의 일생",
   "eightbillion_body": "어느 나라, 어느 시대에 태어날지 모르는 한 사람이 되어 태어나서 끝날 때까지의 일생을 살아 보는 인생 시뮬레이션 게임입니다.",
+  "stillbreathing_title": "어둠 속 격리 구역의 구조 작전",
+  "stillbreathing_body": "손전등 하나로 어둠을 밀어내며 좀비로 가득한 격리 구역을 지나는 탑다운 슈터. 남겨 두고 온 사람들을 데리러 돌아갑니다.",
   "duire_name": "두이레",
   "duire_ld_name": "두이레 (DUIRE)",
   "duire_kind": "웹 서비스 · 앱 개발자용",
@@ -45,6 +47,7 @@
   "catcaptain_icon_alt": "냥반장 앱 아이콘",
   "catinroom_icon_alt": "Cat in Room 앱 아이콘",
   "eightbillion_icon_alt": "8 Billion 앱 아이콘",
+  "stillbreathing_icon_alt": "Still Breathing 앱 아이콘",
   "duire_icon_alt": "두이레 아이콘",
   "rights": "All rights reserved."
 }

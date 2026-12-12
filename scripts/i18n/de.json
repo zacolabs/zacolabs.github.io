@@ -30,6 +30,8 @@
   "eightbillion_kind": "Mobile Game · iOS · Android",
   "eightbillion_title": "Ein Leben unter acht Milliarden",
   "eightbillion_body": "Eine Lebenssimulation. Werde in einem zufälligen Land und einer zufälligen Zeit geboren und lebe ein ganzes Leben – von den ersten Momenten bis zu der Geschichte, die du hinterlässt.",
+  "stillbreathing_title": "Eine Rettungsmission in der dunklen Sperrzone",
+  "stillbreathing_body": "Kehre nur mit Taschenlampe und Mündungsfeuer als Licht in eine von Zombies verseuchte Sperrzone zurück und rette die Menschen, die in jener Nacht hinter der Tür zurückblieben. Ein Top-down-Zombie-Shooter.",
   "duire_name": "DUIRE",
   "duire_ld_name": "DUIRE",
   "duire_kind": "Webdienst · Für App-Entwickler",
@@ -45,6 +47,7 @@
   "catcaptain_icon_alt": "App-Symbol von Cat Captain",
   "catinroom_icon_alt": "App-Symbol von Cat in Room",
   "eightbillion_icon_alt": "App-Symbol von 8 Billion",
+  "stillbreathing_icon_alt": "App-Symbol von Still Breathing",
   "duire_icon_alt": "Symbol von DUIRE",
   "rights": "Alle Rechte vorbehalten."
 }

@@ -102,12 +102,15 @@ DAYLINE_APP_LINK = dayline_landing.APP_LINK
 CATCAPTAIN_PLAY = catcaptain_landing.PLAY
 CATCAPTAIN_APPLE = catcaptain_landing.APPLE
 CATCAPTAIN_APP_LINK = catcaptain_landing.APP_LINK
-# Cat in Room · 8 Billion 은 아직 스토어에 공개되지 않았다 (Play 비공개 테스트 · App Store 심사 전후).
-# 공개되면 주소를 넣는다 — 넣은 스토어의 버튼만 나오고, 둘 다 없으면 카드에 "출시 예정"이 나온다.
-CATINROOM_PLAY = None     # https://play.google.com/store/apps/details?id=com.zacolabs.catinroom
-CATINROOM_APPLE = None
-EIGHTBILLION_PLAY = None  # https://play.google.com/store/apps/details?id=com.zacolabs.onein8Billion
-EIGHTBILLION_APPLE = None
+# Cat in Room · 8 Billion 은 Google Play · App Store 에 나왔다 (2026-12). 넣은 스토어의 버튼만 나오고,
+# 둘 다 없으면 카드에 "출시 예정"이 나온다. App Store 주소는 App Store Connect 의 Apple ID(숫자)로 만든다.
+CATINROOM_PLAY = "https://play.google.com/store/apps/details?id=com.zacolabs.catinroom"
+CATINROOM_APPLE = "https://apps.apple.com/app/id6824928237"
+EIGHTBILLION_PLAY = eightbillion_landing.PLAY
+EIGHTBILLION_APPLE = eightbillion_landing.APPLE
+# Still Breathing(좀비 슈팅, zombie_shooting 저장소)은 개발 중이다 — 스토어 주소가 없어 카드에 "출시 예정"이 나온다.
+STILLBREATHING_PLAY = None   # https://play.google.com/store/apps/details?id=com.zacolabs.zombieshooting
+STILLBREATHING_APPLE = None
 DUIRE_KO = "https://www.duire.kr"
 DUIRE_EN = "https://www.duire.kr/en"  # 두이레는 한국어 · 영어뿐이라 나머지 언어는 영어로 보낸다
 # 스토어 브릿지 — 두이레가 만든 무료 도구 (Google Play · App Store 를 링크 하나로). 전용 도메인에 있고 두이레처럼 한국어 · 영어뿐이다.
@@ -168,6 +171,12 @@ def waky_url(t):
 
 def duire_url(code):
     return DUIRE_KO if code == "ko" else DUIRE_EN
+
+
+def still_breathing_url(code):
+    """Still Breathing 소개 페이지는 한국어 · 영어 한 파일이다 — 한국어는 ?lang=ko 로 고정하고,
+    다른 언어는 페이지가 기기 언어로 고르게 둔다(한국어가 아니면 영어)."""
+    return "/still-breathing/?lang=ko" if code == "ko" else "/still-breathing/"
 
 
 def bridge_url(code):
@@ -286,6 +295,16 @@ def json_ld(t, code):
                 "operatingSystem": "Android, iOS",
                 "description": t["eightbillion_body"],
                 "url": SITE + eightbillion_landing.landing_path(code),
+            },
+        }, {
+            "@type": "Offer",
+            "itemOffered": {
+                "@type": "SoftwareApplication",
+                "name": "Still Breathing",
+                "applicationCategory": "GameApplication",
+                "operatingSystem": "Android, iOS",
+                "description": t["stillbreathing_body"],
+                "url": SITE + "/still-breathing/",
             },
         }, {
             "@type": "Offer",
@@ -517,6 +536,21 @@ def page(langs, code, css):
                     {store_badges(t, EIGHTBILLION_PLAY, EIGHTBILLION_APPLE)}
                 </div>
             </article>
+            <article class="card">
+                <div class="card-head">
+                    <img class="card-ico" src="/zacolabs-assets/stillbreathing_icon-104.webp" loading="lazy" decoding="async" alt="{e(t["stillbreathing_icon_alt"])}" width="52" height="52" />
+                    <div class="card-name">
+                        <h3>Still Breathing</h3>
+                        <p class="kind">{e(t["eightbillion_kind"])}</p>
+                    </div>
+                    <a class="card-more" href="{still_breathing_url(code)}" target="_blank" rel="noopener">{e(t["learn_more"])}</a>
+                </div>
+                <p class="card-title">{e(t["stillbreathing_title"])}</p>
+                <p class="card-body">{e(t["stillbreathing_body"])}</p>
+                <div class="card-actions">
+                    {store_badges(t, STILLBREATHING_PLAY, STILLBREATHING_APPLE)}
+                </div>
+            </article>
         </div>
     </section>
 </main>
@@ -597,6 +631,18 @@ def sitemap(langs):
 '''
 
 
+def llms_stores(play, apple):
+    """llms.txt 한 줄 소개 끝의 스토어 링크. 하나도 없으면 Coming soon."""
+    links = [f"[{name}]({link})." for name, link in (("Google Play", play), ("App Store", apple)) if link]
+    return " ".join(links) or "Coming soon."
+
+
+def llms_full_stores(play, apple):
+    """llms-full.txt 의 스토어 줄. 하나도 없으면 Status: coming soon."""
+    rows = [f"- {name}: {link}" for name, link in (("Google Play", play), ("App Store", apple)) if link]
+    return "\n".join(rows) or "- Status: coming soon"
+
+
 def llms(en):
     """/llms.txt — AI 검색 · 에이전트에게 주는 사이트 안내 (llmstxt.org 의 형식). 영어로 쓴다."""
     return f"""# Zaco Labs
@@ -610,8 +656,8 @@ def llms(en):
 - [Waky]({WAKY_LANDING}/en/): {en["waky_ld"]} Free on iOS and Android.
 {dayline_landing.llms_links()}
 - [{en["catcaptain_name"]} (냥반장)]({SITE}{catcaptain_landing.PATH}): {en["catcaptain_body"]} In Korea only; the page is in Korean. [App Store]({CATCAPTAIN_APPLE}). [Google Play]({CATCAPTAIN_PLAY}). [Privacy policy]({SITE}/catcaptain/privacy.html).
-- Cat in Room: {en["catinroom_title"]}. {en["catinroom_body"]} For Android and iOS. Coming soon.
-- [8 Billion]({SITE}/8billion/): {en["eightbillion_body"]} For Android and iOS. Coming soon. [한국어]({SITE}/8billion/ko/). [日本語]({SITE}/8billion/ja/). [简体中文]({SITE}/8billion/zh-hans/). [繁體中文]({SITE}/8billion/zh-hant/). [Privacy policy]({SITE}/8billion/privacy.html).
+- Cat in Room: {en["catinroom_title"]}. {en["catinroom_body"]} For Android and iOS. {llms_stores(CATINROOM_PLAY, CATINROOM_APPLE)} [Privacy policy]({SITE}/catinroom/privacy.html).
+- [8 Billion]({SITE}/8billion/): {en["eightbillion_body"]} For Android and iOS. {llms_stores(EIGHTBILLION_PLAY, EIGHTBILLION_APPLE)} [한국어]({SITE}/8billion/ko/). [日本語]({SITE}/8billion/ja/). [简体中文]({SITE}/8billion/zh-hans/). [繁體中文]({SITE}/8billion/zh-hant/). [Privacy policy]({SITE}/8billion/privacy.html).
 - [Still Breathing]({SITE}/still-breathing/): A top-down shooter where a flashlight is all that holds back the dark. Cross the quarantine zone and bring back the people you left behind. 17 story missions in five chapters, Wi-Fi co-op for up to four players, no ads and no sign-up. For Android and iOS. Coming soon to Google Play. [Privacy policy]({SITE}/still-breathing/privacy/).
 - [{en["duire_ld_name"]}]({DUIRE_EN}): {en["duire_body"]}
 - [Store Bridge]({BRIDGE_EN}): A free tool by DUIRE that makes one short link for Google Play and the App Store, sending each visitor to the store for their device.
@@ -661,7 +707,8 @@ def llms_full(en):
 {en["catinroom_title"]}. {en["catinroom_body"]}
 
 - Type: mobile app for iOS and Android
-- Status: coming soon
+{llms_full_stores(CATINROOM_PLAY, CATINROOM_APPLE)}
+- Privacy policy: {SITE}/catinroom/privacy.html
 
 ## 8 Billion
 
@@ -670,7 +717,7 @@ def llms_full(en):
 - Marketing page: {SITE}/8billion/ (English), {SITE}/8billion/ko/ (Korean), {SITE}/8billion/ja/ (Japanese), {SITE}/8billion/zh-hans/ (Simplified Chinese), {SITE}/8billion/zh-hant/ (Traditional Chinese)
 - Privacy policy: {SITE}/8billion/privacy.html
 - Type: mobile game for iOS and Android
-- Status: coming soon
+{llms_full_stores(EIGHTBILLION_PLAY, EIGHTBILLION_APPLE)}
 
 ## Still Breathing
 

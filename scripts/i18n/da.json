@@ -30,6 +30,8 @@
   "eightbillion_kind": "Mobilspil · iOS · Android",
   "eightbillion_title": "Ét liv blandt otte milliarder",
   "eightbillion_body": "Et livssimulationsspil. Bliv født i et tilfældigt land og en tilfældig tid, og lev et helt liv – fra de første øjeblikke til den historie, du efterlader.",
+  "stillbreathing_title": "En redningsmission i den mørke karantænezone",
+  "stillbreathing_body": "Vend tilbage til en karantænezone fuld af zombier med kun en lommelygte og mundingsglimt at se ved, og red de mennesker, der blev efterladt bag døren den nat. Et zombieskydespil set ovenfra.",
   "duire_name": "DUIRE",
   "duire_ld_name": "DUIRE",
   "duire_kind": "Webtjeneste · Til app-udviklere",
@@ -45,6 +47,7 @@
   "catcaptain_icon_alt": "Cat Captain-appikon",
   "catinroom_icon_alt": "Cat in Room-appikon",
   "eightbillion_icon_alt": "8 Billion-appikon",
+  "stillbreathing_icon_alt": "Appikon for Still Breathing",
   "duire_icon_alt": "DUIRE-ikon",
   "rights": "Alle rettigheder forbeholdes."
 }

@@ -30,6 +30,8 @@
   "eightbillion_kind": "لعبة جوال · iOS · Android",
   "eightbillion_title": "حياة واحدة بين ثمانية مليارات",
   "eightbillion_body": "لعبة محاكاة حياة. تولد في بلد وزمن عشوائيين، وتعيش حياة كاملة من لحظاتك الأولى حتى الحكاية التي تتركها خلفك.",
+  "stillbreathing_title": "مهمة إنقاذ في منطقة الحجر المظلمة",
+  "stillbreathing_body": "عُد إلى منطقة حجر صحي تعجّ بالزومبي، لا يضيء طريقك سوى مصباح يدوي وومضات فوهة سلاحك، وأنقذ الأشخاص الذين تُركوا خلف الباب في تلك الليلة. لعبة إطلاق نار على الزومبي بمنظور علوي.",
   "duire_name": "DUIRE",
   "duire_ld_name": "DUIRE",
   "duire_kind": "خدمة ويب · لمطوّري التطبيقات",
@@ -45,6 +47,7 @@
   "catcaptain_icon_alt": "أيقونة تطبيق Cat Captain",
   "catinroom_icon_alt": "أيقونة تطبيق Cat in Room",
   "eightbillion_icon_alt": "أيقونة تطبيق 8 Billion",
+  "stillbreathing_icon_alt": "أيقونة تطبيق Still Breathing",
   "duire_icon_alt": "أيقونة DUIRE",
   "rights": "جميع الحقوق محفوظة."
 }
