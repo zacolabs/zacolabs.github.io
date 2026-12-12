@@ -12,16 +12,17 @@ function visit({languages=['en-US'],saved=null,path='/8billion/',search='',hash=
  return {target,storage,choose(lang){const a={dataset:{lang},href:lang==='system'?'/8billion/':lang==='en'?'/8billion/':`/8billion/${lang}/`};click({target:{closest:()=>a}});return a.href}};
 }
 test('uses browser language and supported fallback preferences',()=>{
- for(const [languages,expected] of [[['ko-KR'],'ko'],[['ja-JP'],'ja'],[['zh-CN'],'zh-hans'],[['zh-SG'],'zh-hans'],[['zh-TW'],'zh-hant'],[['zh-HK'],'zh-hant'],[['zh-MO'],'zh-hant'],[['zh-Hans-TW'],'zh-hans'],[['zh-Hant-CN'],'zh-hant'],[['fr-FR','ja'],'ja']]){
+ for(const [languages,expected] of [[['ko-KR'],'ko'],[['ja-JP'],'ja'],[['ru-RU'],'ru'],[['es-ES'],'es'],[['es-419'],'es'],[['es-MX'],'es'],[['fr-FR','ja'],'ja'],[['zh-CN','ru'],'ru']]){
   assert.equal(visit({languages}).target,`/8billion/${expected}/`,languages.join(','));
  }
  assert.equal(visit({languages:['en-GB']}).target,null);
  assert.equal(visit({languages:['fr']}).target,null);
+ assert.equal(visit({languages:['zh-TW']}).target,null);
 });
 test('manual choice overrides browser and persists',()=>{
  assert.equal(visit({languages:['ko'],saved:'ja'}).target,'/8billion/ja/');
  assert.equal(visit({languages:['ko'],saved:'en'}).target,null);
- const state=visit();state.choose('zh-hant');assert.equal(state.storage.value,'zh-hant');
+ const state=visit();state.choose('es');assert.equal(state.storage.value,'es');
 });
 test('system setting clears manual preference',()=>{
  const state=visit({saved:'ja',path:'/8billion/ja/'});assert.equal(state.choose('system'),'/8billion/');assert.equal(state.storage.value,null);
@@ -35,4 +36,6 @@ test('blocked storage still allows detection and explicit English selection',()=
  assert.equal(visit({languages:['ko'],blocked:true}).target,'/8billion/ko/');
  assert.equal(visit({languages:['ko'],blocked:true}).choose('en'),'/8billion/?lang=en');
  assert.equal(visit({languages:['ko'],saved:'bogus'}).target,'/8billion/ko/');
+ // 빠진 언어(중국어)를 저장해 둔 방문자는 브라우저 언어로 돌아간다
+ assert.equal(visit({languages:['ko'],saved:'zh-hant'}).target,'/8billion/ko/');
 });

@@ -2,17 +2,12 @@
 // Language-specific URLs stay shareable and never redirect automatically.
 (() => {
   const key = '8billion-lang';
-  const supported = ['ko', 'en', 'ja', 'zh-hans', 'zh-hant'];
+  const supported = ['ko', 'en', 'ja', 'ru', 'es'];
   const pathFor = lang => '/8billion/' + (lang === 'en' ? '' : lang + '/');
   function resolve(tag) {
     const value = String(tag || '').toLowerCase().replace(/_/g, '-');
     if (supported.includes(value)) return value;
     const parts = value.split('-');
-    if (parts[0] === 'zh') {
-      if (parts.includes('hant')) return 'zh-hant';
-      if (parts.includes('hans')) return 'zh-hans';
-      return parts.some(p => ['tw', 'hk', 'mo'].includes(p)) ? 'zh-hant' : 'zh-hans';
-    }
     return supported.includes(parts[0]) ? parts[0] : null;
   }
 

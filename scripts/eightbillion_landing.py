@@ -12,10 +12,13 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 SOURCE = Path(__file__).resolve().parent / '8billion'
 SITE = 'https://zacolabs.github.io'
-LANGS = ('ko', 'en', 'ja', 'zh-hans', 'zh-hant')
-LANG_NAMES = dict(zip(LANGS, ('한국어', 'English', '日本語', '简体中文', '繁體中文')))
-LANG_TAGS = dict(zip(LANGS, ('ko', 'en', 'ja', 'zh-Hans', 'zh-Hant')))
-LOCALES = dict(zip(LANGS, ('ko_KR', 'en_US', 'ja_JP', 'zh_CN', 'zh_TW')))
+LANGS = ('ko', 'en', 'ja', 'ru', 'es')
+LANG_NAMES = dict(zip(LANGS, ('한국어', 'English', '日本語', 'Русский', 'Español')))
+LANG_TAGS = dict(zip(LANGS, ('ko', 'en', 'ja', 'ru', 'es')))
+LOCALES = dict(zip(LANGS, ('ko_KR', 'en_US', 'ja_JP', 'ru_RU', 'es_ES')))
+# 2026-12 에 언어를 한국어 · 영어 · 일본어 · 러시아어 · 스페인어로 바꿨다. 빠진 언어의 옛 주소는
+# 이미 공유된 링크가 끊기지 않게 영어 랜딩으로 넘기는 짧은 페이지로 남긴다(검색엔진에는 감춘다).
+RETIRED = ('zh-hans', 'zh-hant')
 
 
 def landing_path(code):
@@ -175,6 +178,23 @@ def page(code):
 '''
 
 
+def retired_page():
+    target = SITE + '/8billion/'
+    return f'''<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>8 Billion: Another Life</title>
+<meta name="robots" content="noindex">
+<link rel="canonical" href="{target}">
+<meta http-equiv="refresh" content="0; url=/8billion/">
+<script>location.replace('/8billion/' + location.search + location.hash)</script>
+</head>
+<body><p><a href="/8billion/">8 Billion: Another Life</a></p></body>
+</html>
+'''
+
+
 def sitemap_urls(today):
     links = ''.join(f'<xhtml:link rel="alternate" hreflang="{LANG_TAGS[code]}" href="{SITE}{landing_path(code)}" />' for code in LANGS)
     links += f'<xhtml:link rel="alternate" hreflang="x-default" href="{SITE}/8billion/" />'
@@ -189,6 +209,10 @@ def build():
         path = ROOT / landing_path(code).lstrip('/') / 'index.html'
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(page(code), encoding='utf-8')
+    for code in RETIRED:
+        path = ROOT / f'8billion/{code}/index.html'
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(retired_page(), encoding='utf-8')
     (ROOT / '8billion/assets/style.css').write_text((SOURCE / 'style.css').read_text(), encoding='utf-8')
     (ROOT / '8billion/assets/language.js').write_text((SOURCE / 'language.js').read_text(), encoding='utf-8')
     return len(LANGS)

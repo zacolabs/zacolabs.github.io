@@ -657,7 +657,7 @@ def llms(en):
 {dayline_landing.llms_links()}
 - [{en["catcaptain_name"]} (냥반장)]({SITE}{catcaptain_landing.PATH}): {en["catcaptain_body"]} In Korea only; the page is in Korean. [App Store]({CATCAPTAIN_APPLE}). [Google Play]({CATCAPTAIN_PLAY}). [Privacy policy]({SITE}/catcaptain/privacy.html).
 - Cat in Room: {en["catinroom_title"]}. {en["catinroom_body"]} For Android and iOS. {llms_stores(CATINROOM_PLAY, CATINROOM_APPLE)} [Privacy policy]({SITE}/catinroom/privacy.html).
-- [8 Billion]({SITE}/8billion/): {en["eightbillion_body"]} For Android and iOS. {llms_stores(EIGHTBILLION_PLAY, EIGHTBILLION_APPLE)} [한국어]({SITE}/8billion/ko/). [日本語]({SITE}/8billion/ja/). [简体中文]({SITE}/8billion/zh-hans/). [繁體中文]({SITE}/8billion/zh-hant/). [Privacy policy]({SITE}/8billion/privacy.html).
+- [8 Billion]({SITE}/8billion/): {en["eightbillion_body"]} For Android and iOS. {llms_stores(EIGHTBILLION_PLAY, EIGHTBILLION_APPLE)} [한국어]({SITE}/8billion/ko/). [日本語]({SITE}/8billion/ja/). [Русский]({SITE}/8billion/ru/). [Español]({SITE}/8billion/es/). [Privacy policy]({SITE}/8billion/privacy.html).
 - [Still Breathing]({SITE}/still-breathing/): A top-down shooter where a flashlight is all that holds back the dark. Cross the quarantine zone and bring back the people you left behind. 17 story missions in five chapters, Wi-Fi co-op for up to four players, no ads and no sign-up. For Android and iOS. Coming soon to Google Play. [Privacy policy]({SITE}/still-breathing/privacy/).
 - [{en["duire_ld_name"]}]({DUIRE_EN}): {en["duire_body"]}
 - [Store Bridge]({BRIDGE_EN}): A free tool by DUIRE that makes one short link for Google Play and the App Store, sending each visitor to the store for their device.
@@ -714,7 +714,7 @@ def llms_full(en):
 
 {en["eightbillion_title"]}. {en["eightbillion_body"]}
 
-- Marketing page: {SITE}/8billion/ (English), {SITE}/8billion/ko/ (Korean), {SITE}/8billion/ja/ (Japanese), {SITE}/8billion/zh-hans/ (Simplified Chinese), {SITE}/8billion/zh-hant/ (Traditional Chinese)
+- Marketing page: {SITE}/8billion/ (English), {SITE}/8billion/ko/ (Korean), {SITE}/8billion/ja/ (Japanese), {SITE}/8billion/ru/ (Russian), {SITE}/8billion/es/ (Spanish)
 - Privacy policy: {SITE}/8billion/privacy.html
 - Type: mobile game for iOS and Android
 {llms_full_stores(EIGHTBILLION_PLAY, EIGHTBILLION_APPLE)}
