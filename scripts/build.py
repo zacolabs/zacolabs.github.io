@@ -183,10 +183,19 @@ def bridge_url(code):
     return BRIDGE_KO if code == "ko" else BRIDGE_EN
 
 
-def store_badges(t, play, apple, app_link=None, apple_soon=False):
+def soon_badge(t, name, path, size_text):
+    """아직 나오지 않은 스토어의 링크 없는 "출시 예정" 버튼 자리. 보이지 않는 size_text 로
+    실제 버튼과 너비를 같게 해, 카드가 좁으면 실제 버튼처럼 다음 줄로 내려간다."""
+    return f'''<span class="badge badge-soon">
+                        <svg class="badge-ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="{path}"/></svg>
+                        <span class="badge-txt"><small>{e(t["coming_soon"])}</small><strong>{name}</strong><small class="badge-size" aria-hidden="true">{size_text}</small></span>
+                    </span>'''
+
+
+def store_badges(t, play, apple, app_link=None, soon=False):
     """앱 카드 아래의 스토어 버튼. 주소가 있는 스토어만 내고, 하나도 없으면 "출시 예정"을 낸다.
     app_link: 안드로이드에서 Google Play 버튼이 대신 여는 앱 실행 주소 (dayline_landing.APP_LINK_SCRIPT 가 바꾼다)
-    apple_soon: App Store 주소가 아직 없으면 링크 없는 "출시 예정" App Store 버튼 자리를 낸다"""
+    soon: 주소가 아직 없는 스토어 자리에 링크 없는 "출시 예정" 버튼을 낸다"""
     badges = []
     if play:
         app = f' data-app="{app_link}"' if app_link else ""
@@ -194,16 +203,15 @@ def store_badges(t, play, apple, app_link=None, apple_soon=False):
                         <svg class="badge-ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="{PLAY_PATH}"/></svg>
                         <span class="badge-txt"><small>GET IT ON</small><strong>Google Play</strong></span>
                     </a>''')
+    elif soon:
+        badges.append(soon_badge(t, "Google Play", PLAY_PATH, "GET IT ON"))
     if apple:
         badges.append(f'''<a class="badge" href="{apple}" target="_blank" rel="noopener">
                         <svg class="badge-ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="{APPLE_PATH}"/></svg>
                         <span class="badge-txt"><small>Download on the</small><strong>App Store</strong></span>
                     </a>''')
-    elif apple_soon and badges:
-        badges.append(f'''<span class="badge badge-soon">
-                        <svg class="badge-ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="{APPLE_PATH}"/></svg>
-                        <span class="badge-txt"><small>{e(t["coming_soon"])}</small><strong>App Store</strong><small class="badge-size" aria-hidden="true">Download on the</small></span>
-                    </span>''')
+    elif soon:
+        badges.append(soon_badge(t, "App Store", APPLE_PATH, "Download on the"))
     if not badges:
         return f'<span class="soon">{e(t["coming_soon"])}</span>'
     return "\n                    ".join(badges)
@@ -539,7 +547,7 @@ def page(langs, code, css):
                 <p class="card-title">{e(t["eightbillion_title"])}</p>
                 <p class="card-body">{e(t["eightbillion_body"])}</p>
                 <div class="card-actions">
-                    {store_badges(t, EIGHTBILLION_PLAY, EIGHTBILLION_APPLE, apple_soon=True)}
+                    {store_badges(t, EIGHTBILLION_PLAY, EIGHTBILLION_APPLE, soon=True)}
                 </div>
             </article>
             <article class="card">
@@ -554,7 +562,7 @@ def page(langs, code, css):
                 <p class="card-title">{e(t["stillbreathing_title"])}</p>
                 <p class="card-body">{e(t["stillbreathing_body"])}</p>
                 <div class="card-actions">
-                    {store_badges(t, STILLBREATHING_PLAY, STILLBREATHING_APPLE)}
+                    {store_badges(t, STILLBREATHING_PLAY, STILLBREATHING_APPLE, soon=True)}
                 </div>
             </article>
         </div>
