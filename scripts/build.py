@@ -202,7 +202,7 @@ def store_badges(t, play, apple, app_link=None, apple_soon=False):
     elif apple_soon and badges:
         badges.append(f'''<span class="badge badge-soon">
                         <svg class="badge-ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="{APPLE_PATH}"/></svg>
-                        <span class="badge-txt"><small>{e(t["coming_soon"])}</small><strong>App Store</strong></span>
+                        <span class="badge-txt"><small>{e(t["coming_soon"])}</small><strong>App Store</strong><small class="badge-size" aria-hidden="true">Download on the</small></span>
                     </span>''')
     if not badges:
         return f'<span class="soon">{e(t["coming_soon"])}</span>'
