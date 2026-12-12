@@ -183,9 +183,10 @@ def bridge_url(code):
     return BRIDGE_KO if code == "ko" else BRIDGE_EN
 
 
-def store_badges(t, play, apple, app_link=None):
+def store_badges(t, play, apple, app_link=None, apple_soon=False):
     """앱 카드 아래의 스토어 버튼. 주소가 있는 스토어만 내고, 하나도 없으면 "출시 예정"을 낸다.
-    app_link: 안드로이드에서 Google Play 버튼이 대신 여는 앱 실행 주소 (dayline_landing.APP_LINK_SCRIPT 가 바꾼다)"""
+    app_link: 안드로이드에서 Google Play 버튼이 대신 여는 앱 실행 주소 (dayline_landing.APP_LINK_SCRIPT 가 바꾼다)
+    apple_soon: App Store 주소가 아직 없으면 링크 없는 "출시 예정" App Store 버튼 자리를 낸다"""
     badges = []
     if play:
         app = f' data-app="{app_link}"' if app_link else ""
@@ -198,6 +199,11 @@ def store_badges(t, play, apple, app_link=None):
                         <svg class="badge-ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="{APPLE_PATH}"/></svg>
                         <span class="badge-txt"><small>Download on the</small><strong>App Store</strong></span>
                     </a>''')
+    elif apple_soon and badges:
+        badges.append(f'''<span class="badge badge-soon">
+                        <svg class="badge-ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="{APPLE_PATH}"/></svg>
+                        <span class="badge-txt"><small>{e(t["coming_soon"])}</small><strong>App Store</strong></span>
+                    </span>''')
     if not badges:
         return f'<span class="soon">{e(t["coming_soon"])}</span>'
     return "\n                    ".join(badges)
@@ -533,7 +539,7 @@ def page(langs, code, css):
                 <p class="card-title">{e(t["eightbillion_title"])}</p>
                 <p class="card-body">{e(t["eightbillion_body"])}</p>
                 <div class="card-actions">
-                    {store_badges(t, EIGHTBILLION_PLAY, EIGHTBILLION_APPLE)}
+                    {store_badges(t, EIGHTBILLION_PLAY, EIGHTBILLION_APPLE, apple_soon=True)}
                 </div>
             </article>
             <article class="card">
