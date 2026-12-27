@@ -79,6 +79,13 @@
   .eyebrow { color: var(--amber); font-size: .8rem; letter-spacing: .14em; text-transform: uppercase; font-weight: 700; margin: 0 0 12px; }
   h2 { font-size: clamp(1.6rem, 3.4vw, 2.3rem); line-height: 1.3; margin: 0 0 20px; }
 
+  #release-notes { padding-top: 0; scroll-margin-top: 48px; }
+  .release { border-block: 1px solid var(--line); padding: 28px 0; display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 330px), 1fr)); gap: 16px 40px; }
+  .release h3 { margin: 0; font-size: 1.35rem; }
+  .release ul { margin: 0; padding-inline-start: 1.2em; line-height: 1.65; }
+  .release li::marker { color: var(--amber); }
+  .release li + li { margin-top: 10px; }
   .story { display: grid; grid-template-columns: 1.1fr 1fr; gap: 56px; align-items: center; }
   .story figure { margin: 0; border-radius: 14px; overflow: hidden; border: 1px solid var(--line); }
   .story blockquote { margin: 24px 0 0; padding: 14px 18px; border-left: 3px solid var(--amber); background: var(--panel);
@@ -166,6 +173,8 @@
       <span class="badge"><span class="dot"></span><span lang="ko">Google Play 출시 준비 중</span><span lang="en">Coming soon to Google Play</span></span>
       <span class="note" lang="ko">광고 없음 · 가입 없음</span>
       <span class="note" lang="en">No ads · No sign-up</span>
+      <a href="#release-notes" lang="ko">1.0.0 릴리즈 노트 ↓</a>
+      <a href="#release-notes" lang="en">1.0.0 release notes ↓</a>
     </div>
   </div>
 </section>
@@ -261,13 +270,39 @@
   </div>
 </section>
 
+<section id="release-notes">
+  <div class="wrap">
+    <h2 lang="ko">릴리즈 노트</h2>
+    <h2 lang="en">Release notes</h2>
+    <article class="release">
+      <div>
+        <p class="eyebrow">Android · 1.0.0</p>
+        <h3 lang="ko">첫 번째 출격</h3>
+        <h3 lang="en">First deployment</h3>
+      </div>
+      <ul lang="ko">
+        <li>5개 챕터에 걸친 40개 미션에서 생존자를 구출하고 마지막 송신소까지 길을 여세요.</li>
+        <li>혼자서는 오프라인으로, 같은 Wi-Fi에서는 최대 4명이 함께 플레이할 수 있어요.</li>
+        <li>재장전 중 버튼을 한 번 더 누르면 체력을 소모해 가까운 좀비를 밀쳐낼 수 있어요.</li>
+        <li>미션에서 모은 별로 스킬을 배우고 무한 웨이브와 시간 생존에 도전하세요.</li>
+      </ul>
+      <ul lang="en">
+        <li>Rescue survivors and reach the final transmitter across 40 missions in five chapters.</li>
+        <li>Play solo offline or play in a group of up to four on the same Wi-Fi network.</li>
+        <li>Tap reload again while reloading to spend health and shove nearby zombies back.</li>
+        <li>Spend mission stars on skills, then test your build in Endless Waves and Timed Survival.</li>
+      </ul>
+    </article>
+  </div>
+</section>
+
 <section class="closing">
   <div class="wrap">
     <img class="icon" src="assets/app_icon-512.png" alt="Still Breathing" width="96" height="96" loading="lazy" />
     <h2 lang="ko">아직, 숨 쉬고 있다면</h2>
     <h2 lang="en">If you’re still breathing</h2>
-    <p lang="ko" style="color:var(--muted)">Android와 iPhone · 한국어, English, 日本語, 简体中文, 繁體中文</p>
-    <p lang="en" style="color:var(--muted)">Android and iPhone · Korean, English, Japanese, Simplified and Traditional Chinese</p>
+    <p lang="ko" style="color:var(--muted)">Android와 iPhone · 한국어, English, 日本語, 简体中文, 繁體中文, Deutsch, Français, Português (Brasil)</p>
+    <p lang="en" style="color:var(--muted)">Android and iPhone · Korean, English, Japanese, Simplified Chinese, Traditional Chinese, German, French and Brazilian Portuguese</p>
     <div class="cta">
       <span class="badge"><span class="dot"></span><span lang="ko">Google Play 출시 준비 중</span><span lang="en">Coming soon to Google Play</span></span>
     </div>
