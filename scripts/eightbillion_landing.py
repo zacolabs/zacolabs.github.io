@@ -73,6 +73,17 @@ def faq_items(t):
     return [t['faqs'][0], *store, *t['faqs'][1:], t['faqLang']]
 
 
+def release_notes(t):
+    entries = []
+    for index, (version, (title, *changes)) in enumerate(t['notes'].items()):
+        items = ''.join(f'<li>{e(change)}</li>' for change in changes)
+        opened = ' open' if index == 0 else ''
+        entries.append(
+            f'<details{opened}><summary><span class="pixel">v{e(version)}</span>'
+            f'<strong>{e(title)}</strong></summary><ul>{items}</ul></details>')
+    return ''.join(entries)
+
+
 def page(code):
     t = load(code)
     canonical = SITE + landing_path(code)
@@ -156,7 +167,7 @@ def page(code):
 </div></header>
 <main id="main">
 <section class="wrap hero">
-<div><p class="eyebrow">{e(t['eyebrow'])}</p><h1>{t['headline']}</h1><p class="intro">{t['intro']}</p>{release(t)}<a class="explore" href="#life">{e(t['explore'])}</a></div>
+<div><p class="eyebrow">{e(t['eyebrow'])}</p><h1>{t['headline']}</h1><p class="intro">{t['intro']}</p>{release(t)}<a class="explore" href="#life">{e(t['explore'])}</a> <a class="explore notes-link" href="#release-notes">{e(t['notesTitle'])} ↓</a></div>
 <figure class="hero-art"><img src="/8billion/assets/hero.webp" width="1024" height="1024" alt="{e(t['heroAlt'])}" fetchpriority="high"><figcaption>{e(t['caption'])}</figcaption></figure>
 </section>
 <section class="section" id="life"><div class="wrap split">
@@ -172,6 +183,9 @@ def page(code):
 <section class="section moments"><div class="wrap split"><div><div class="panel"><p class="panel-label pixel">{e(t['healthLabel'])}</p><ol class="timeline">{health}</ol></div><p class="sample">{e(t['sample'])}</p></div>{section_copy(t, 'health')}</div></section>
 <section class="section worlds" id="worlds"><div class="wrap"><div class="world-heading"><div><p class="kicker">{e(t['worlds'][0])}</p><h2>{t['worlds'][1]}</h2></div><p>{e(t['worlds'][2])}</p></div><div class="world-grid">{''.join(worlds)}</div><dl class="world-highlights">{highlights}</dl><p class="world-note">{e(t['worldNote'])}</p></div></section>
 <section class="section"><div class="wrap split">{section_copy(t, 'archive')}<div class="archive-art" aria-hidden="true">{person('baby-female-0')}{person('child-female-0')}{person('adult-female-1')}{person('elder-female-0')}</div></div></section>
+<section class="section" id="release-notes"><div class="wrap faq-wrap notes">
+<h2>{e(t['notesTitle'])}</h2>{release_notes(t)}
+</div></section>
 <section class="section" id="faq"><div class="wrap"><div class="faq-wrap"><h2>{e(t['faqTitle'])}</h2>{faqs}</div></div></section>
 <section class="wrap closing">{person('adult-male-0')}<h2 class="closing-title">{t['closing']}</h2><p>{e(t['closingBody'])}</p>{release(t)}</section>
 </main>
@@ -205,9 +219,12 @@ def sitemap_urls(today):
 
 
 def build():
-    keys = set(load('en'))
+    reference = load('en')
     for code in LANGS:
-        if set(load(code)) != keys:
+        t = load(code)
+        if list(t['notes']) != list(reference['notes']):
+            raise ValueError(f'{code}: release versions do not match English')
+        if set(t) != set(reference):
             raise ValueError(f'{code}: translation keys do not match English')
         path = ROOT / landing_path(code).lstrip('/') / 'index.html'
         path.parent.mkdir(parents=True, exist_ok=True)

@@ -11,6 +11,27 @@
   "platforms": "En desarrollo para iOS y Android",
   "available": "Gratis en iOS y Android",
   "availableAndroid": "Ya gratis en Android",
+  "notesTitle": "Notas de versión",
+  "notes": {
+    "1.3.0": [
+      "Vivienda y jubilación anticipada",
+      "Ahorra o invierte, compra una casa con una hipoteca o alquílala a otra persona. El mercado también puede desplomarse.",
+      "Las herencias y los divorcios cambian el patrimonio familiar.",
+      "Usa tus ahorros para ayudar a tus hijos a independizarse, financiar una beca, hacer un viaje largo, abrir una tienda o jubilarte antes.",
+      "Redibujamos las escenas de nacimiento y despedida. La familia ahora viste de luto."
+    ],
+    "1.2.0": [
+      "Cartas de nacimiento y vidas paralelas",
+      "Desliza el dedo para ver las cuatro cartas ilustradas. Dales la vuelta para descubrir dónde empieza cada historia y elige tu próxima vida.",
+      "Al terminar una vida, compárala con otra que empezó en las mismas circunstancias.",
+      "Renovamos los rostros, redibujamos al bebé y añadimos doce conjuntos de ropa de diario."
+    ],
+    "1.1.0": [
+      "Cinco nuevas profesiones",
+      "Dedícate al K-pop, los deportes electrónicos, la creación de contenido, la investigación o la cocina. Cada carrera tiene cinco etapas con decisiones, éxitos y tropiezos.",
+      "Descubre nuevos escenarios de pixel art en la sala de baile, el estadio de deportes electrónicos, el estudio de grabación, el laboratorio y la cocina del restaurante."
+    ]
+  },
   "explore": "¿Qué vida te espera? ↓",
   "heroAlt": "Una persona entre una multitud de personajes pixelados",
   "caption": "De cerca, una tragedia. De lejos, una comedia.",
@@ -28,7 +49,7 @@
   "statsTitle": "Una vida no tiene una sola puntuación.",
   "statsBody": "Salud, felicidad, conocimiento, relaciones y el presupuesto del mes. Puedes ser rico y estar solo, o tener poco dinero y aun así vivir días felices.",
   "stats": ["Salud", "Felicidad", "Conocimiento", "Relaciones"],
-  "paths": ["04 / Cinco caminos", "Vive una vida<br>que nunca viviste.", "Decisión tras decisión puedes llegar de una primera oportunidad a la cima, con caídas y tiempo robado a tus seres queridos por el camino."],
+  "paths": ["04 / Profesiones", "Vive una vida<br>que nunca viviste.", "Decisión tras decisión puedes llegar de una primera oportunidad a la cima, con caídas y tiempo robado a tus seres queridos por el camino."],
   "pathItems": [["Emprendedor", "Levanta un negocio en uno de veinte sectores."], ["Actor", "Empieza con un primer papel y sube al escenario y a la pantalla."], ["Cantante", "Hazte un nombre con tu voz y llega a escenarios más grandes."], ["Político", "Gánate los votos de la gente y aspira a un cargo más alto."], ["Deportista", "Fútbol, béisbol o baloncesto: elige tu deporte."]],
   "pathNote": "Cuando falta el dinero, una mano amiga o un momento difícil pueden ser el inicio de una remontada. Nuevos lugares de trabajo y cinco tipos de hogar muestran esos cambios.",
   "health": ["05 / Sin garantías", "Sin garantías,<br>ni siquiera en la medicina.", "Las revisiones periódicas pueden detectar una enfermedad a tiempo, pero el tratamiento no siempre funciona. Poder pagarlo y el lugar donde vives también cambian las probabilidades. Y algunas vidas terminan sin aviso."],

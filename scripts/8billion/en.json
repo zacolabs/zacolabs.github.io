@@ -11,6 +11,27 @@
   "platforms": "In development for iOS & Android",
   "available": "Free to start on iOS & Android",
   "availableAndroid": "Free on Android now",
+  "notesTitle": "Release notes",
+  "notes": {
+    "1.3.0": [
+      "Home ownership and early retirement",
+      "Save or invest, take out a mortgage or rent out a home. Markets can crash, too.",
+      "Inheritance and divorce now change what your family owns.",
+      "Help a child get started, fund a scholarship, take a long trip, open a little shop or retire early.",
+      "We redrew the birth and farewell scenes. Family members now wear mourning clothes."
+    ],
+    "1.2.0": [
+      "Birth cards and parallel lives",
+      "Swipe through four illustrated birth cards. Flip one to see where your story starts and choose your next life.",
+      "After a life ends, compare it with a parallel life that began the same way.",
+      "Look for new faces, a redrawn baby and twelve new everyday outfits."
+    ],
+    "1.1.0": [
+      "Five new careers",
+      "Become a K-pop idol, pro gamer, creator, scholar or chef. Each career has five stages with its own choices, breakthroughs and setbacks.",
+      "New pixel art takes you inside a dance studio, esports arena, recording studio, research lab and restaurant kitchen."
+    ]
+  },
   "explore": "What life is waiting for you? ↓",
   "heroAlt": "One person standing among a crowd of pixel characters",
   "caption": "Up close, a tragedy. From afar, a comedy.",
@@ -28,7 +49,7 @@
   "statsTitle": "No single score for a life.",
   "statsBody": "Health, happiness, knowledge, relationships and the monthly budget. You can be wealthy and lonely, or short on money and still have joyful days.",
   "stats": ["Health", "Happiness", "Knowledge", "Relationships"],
-  "paths": ["04 / Five paths", "Live a life<br>you never lived.", "Repeated choices can take you from a first chance to the summit, with setbacks and time away from loved ones along the way."],
+  "paths": ["04 / Career paths", "Live a life<br>you never lived.", "Repeated choices can take you from a first chance to the summit, with setbacks and time away from loved ones along the way."],
   "pathItems": [["Entrepreneur", "Build a business in one of twenty industries."], ["Actor", "Start with a first role, then step onto stage and screen."], ["Singer", "Make a name with your voice and reach bigger stages."], ["Politician", "Win people's votes and run for higher office."], ["Athlete", "Football, baseball or basketball: pick your sport."]],
   "pathNote": "When money runs short, a helping hand or a difficult moment can become the start of a comeback. New workplaces and five kinds of home bring those changes into view.",
   "health": ["05 / No guarantees", "No guarantees,<br>not even in medicine.", "Regular checkups can catch an illness early, but treatment doesn't always work. Whether you can pay for it and where you live change the odds too. And some lives end without warning."],

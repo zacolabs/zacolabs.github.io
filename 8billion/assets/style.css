@@ -17,3 +17,11 @@ header{position:relative;z-index:2;border-bottom:1px solid var(--line)}.header-i
 @media(max-width:900px){.path-grid{grid-template-columns:repeat(3,1fr)}.world-highlights{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:640px){.path-grid{grid-template-columns:1fr 1fr;gap:8px;margin-top:32px}.path{padding:18px 14px}.world-highlights{grid-template-columns:1fr}}
 @media(max-width:640px){.release{gap:10px}.release .badge.store{padding:10px 12px;gap:6px}}
+.notes-link{margin-left:14px;color:var(--amber)}
+.notes summary{align-items:baseline}
+.notes .pixel{color:var(--amber);font-size:14px;white-space:nowrap}
+.notes strong{flex:1}
+.notes ul{margin:16px 0 0;padding-left:1.3em;color:var(--muted);font-size:15px;line-height:1.8}
+.notes li+li{margin-top:8px}
+.notes li::marker{color:var(--amber)}
+@media(max-width:640px){.notes summary{gap:10px}.notes .pixel{font-size:12px}.notes ul{font-size:14px}}
