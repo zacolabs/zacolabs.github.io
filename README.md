@@ -83,7 +83,7 @@ A top-down shooter where a flashlight is all that holds back the dark. Cross the
 
 <sub>Mobile game · iOS · Android</sub>
 
-[Website](https://zacolabs.github.io/still-breathing/) · Coming soon
+[Website](https://zacolabs.github.io/still-breathing/) · [Google Play](https://play.google.com/store/apps/details?id=com.zacolabs.zombieshooting) · [App Store](https://apps.apple.com/app/id6845576421)
 
 ---
 

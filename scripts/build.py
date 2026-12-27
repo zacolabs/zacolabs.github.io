@@ -108,9 +108,8 @@ CATINROOM_PLAY = "https://play.google.com/store/apps/details?id=com.zacolabs.cat
 CATINROOM_APPLE = "https://apps.apple.com/app/id6824928237"
 EIGHTBILLION_PLAY = eightbillion_landing.PLAY
 EIGHTBILLION_APPLE = eightbillion_landing.APPLE
-# Still Breathing(좀비 슈팅, zombie_shooting 저장소)은 개발 중이다 — 스토어 주소가 없어 카드에 "출시 예정"이 나온다.
-STILLBREATHING_PLAY = None   # https://play.google.com/store/apps/details?id=com.zacolabs.zombieshooting
-STILLBREATHING_APPLE = None
+STILLBREATHING_PLAY = "https://play.google.com/store/apps/details?id=com.zacolabs.zombieshooting"
+STILLBREATHING_APPLE = "https://apps.apple.com/app/id6845576421"
 DUIRE_KO = "https://www.duire.kr"
 DUIRE_EN = "https://www.duire.kr/en"  # 두이레는 한국어 · 영어뿐이라 나머지 언어는 영어로 보낸다
 # 스토어 브릿지 — 두이레가 만든 무료 도구 (Google Play · App Store 를 링크 하나로). 전용 도메인에 있고 두이레처럼 한국어 · 영어뿐이다.
@@ -562,7 +561,7 @@ def page(langs, code, css):
                 <p class="card-title">{e(t["stillbreathing_title"])}</p>
                 <p class="card-body">{e(t["stillbreathing_body"])}</p>
                 <div class="card-actions">
-                    {store_badges(t, STILLBREATHING_PLAY, STILLBREATHING_APPLE, soon=True)}
+                    {store_badges(t, STILLBREATHING_PLAY, STILLBREATHING_APPLE)}
                 </div>
             </article>
         </div>
@@ -672,7 +671,7 @@ def llms(en):
 - [{en["catcaptain_name"]} (냥반장)]({SITE}{catcaptain_landing.PATH}): {en["catcaptain_body"]} In Korea only; the page is in Korean. [App Store]({CATCAPTAIN_APPLE}). [Google Play]({CATCAPTAIN_PLAY}). [Privacy policy]({SITE}/catcaptain/privacy.html).
 - Cat in Room: {en["catinroom_title"]}. {en["catinroom_body"]} For Android and iOS. {llms_stores(CATINROOM_PLAY, CATINROOM_APPLE)} [Privacy policy]({SITE}/catinroom/privacy.html).
 - [8 Billion]({SITE}/8billion/): {en["eightbillion_body"]} For Android and iOS. {llms_stores(EIGHTBILLION_PLAY, EIGHTBILLION_APPLE)} [한국어]({SITE}/8billion/ko/). [日本語]({SITE}/8billion/ja/). [Русский]({SITE}/8billion/ru/). [Español]({SITE}/8billion/es/). [Privacy policy]({SITE}/8billion/privacy.html).
-- [Still Breathing]({SITE}/still-breathing/): A top-down shooter where a flashlight is all that holds back the dark. Cross the quarantine zone and bring back the people you left behind. 17 story missions in five chapters, Wi-Fi co-op for up to four players, no ads and no sign-up. For Android and iOS. Coming soon to Google Play. [Privacy policy]({SITE}/still-breathing/privacy/).
+- [Still Breathing]({SITE}/still-breathing/): A top-down shooter where a flashlight is all that holds back the dark. Cross the quarantine zone and bring back the people you left behind. 40 missions in five chapters and local Wi-Fi co-op for up to four players. Buy once. No ads or in-app purchases. {llms_stores(STILLBREATHING_PLAY, STILLBREATHING_APPLE)} [Privacy policy]({SITE}/still-breathing/privacy/).
 - [{en["duire_ld_name"]}]({DUIRE_EN}): {en["duire_body"]}
 - [Store Bridge]({BRIDGE_EN}): A free tool by DUIRE that makes one short link for Google Play and the App Store, sending each visitor to the store for their device.
 
@@ -738,16 +737,16 @@ def llms_full(en):
 A top-down shooter where a flashlight is all that holds back the dark. Cross the quarantine zone and bring back the people you left behind. The night the research park fell, he led the evacuation and shut the emergency door to save the people ahead. Weeks later, a dead channel in the zone starts to crackle: two short presses, over and over.
 
 - Type: mobile game for Android and iOS
-- Status: coming soon to Google Play
+{llms_full_stores(STILLBREATHING_PLAY, STILLBREATHING_APPLE)}
 - Page: {SITE}/still-breathing/
 - Privacy policy: {SITE}/still-breathing/privacy/
-- Languages: Korean, English, Japanese, Simplified Chinese, Traditional Chinese
-- 17 story missions across five chapters, plus side operations: rescues, salvage runs, holdouts, escapes and boss fights
+- Languages: Korean, English, Japanese, Simplified Chinese, Traditional Chinese, German, French, Brazilian Portuguese
+- 40 missions across five chapters: rescues, salvage runs, holdouts, escapes and boss fights
 - Wi-Fi co-op for up to four players on the same network, with no servers and no accounts
 - Weapons from pistols to shotguns, rifles, a rocket launcher and a flamethrower; carry three and upgrade them
 - No levels: earned stars are spent on a branching skill tree, and two of 13 active skills go into each battle
 - Endless waves with a boss every fifth wave, and a survival mode that ramps up every 20 seconds
-- No ads and no sign-up; progress stays on the device
+- One purchase covers the full game. No ads, in-app purchases or sign-up. Progress stays on the device.
 
 ## {en["duire_ld_name"]}
 

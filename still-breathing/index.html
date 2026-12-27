@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Still Breathing · 어둠 속 탑다운 좀비 슈터</title>
-<meta name="description" content="그날 닫은 문 너머에서 무전이 다시 울렸다. 손전등과 작업등에 기대 어둠을 헤치는 탑다운 좀비 슈터, Still Breathing. 스토리 미션 40개, Wi-Fi 협동, 광고 없음." />
+<meta name="description" content="그날 닫은 문 너머에서 무전이 다시 울렸다. 손전등과 작업등에 기대 어둠을 헤치는 탑다운 좀비 슈터, Still Breathing. 40개 미션, Wi-Fi 협동. 한 번 구매로 광고와 인앱 결제 없이 즐기세요." />
 <link rel="canonical" href="https://zacolabs.github.io/still-breathing/" />
 <link rel="icon" type="image/png" sizes="512x512" href="assets/app_icon-512.png" />
 <link rel="apple-touch-icon" href="assets/app_icon-180.png" />
@@ -12,7 +12,7 @@
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="Zaco Labs" />
 <meta property="og:title" content="Still Breathing" />
-<meta property="og:description" content="Behind the door he closed, the radio is calling again. A top-down zombie shooter in the dark." />
+<meta property="og:description" content="Buy once. No ads or in-app purchases. Take on 40 missions offline or play with friends over Wi-Fi." />
 <meta property="og:url" content="https://zacolabs.github.io/still-breathing/" />
 <meta property="og:image" content="https://zacolabs.github.io/still-breathing/assets/og-image-1200x630.jpg" />
 <meta property="og:image:width" content="1200" />
@@ -25,8 +25,9 @@
   "name": "Still Breathing",
   "url": "https://zacolabs.github.io/still-breathing/",
   "image": "https://zacolabs.github.io/still-breathing/assets/og-image-1200x630.jpg",
-  "description": "A top-down twin-stick zombie shooter set in the dark: 40 missions across five chapters, a star-based skill tree, endless and survival modes, and local Wi-Fi co-op for up to four players. No ads, no sign-up.",
+  "description": "A top-down twin-stick zombie shooter set in the dark: 40 missions across five chapters, a star-based skill tree, endless and survival modes, and local Wi-Fi co-op for up to four players. One purchase. No ads or in-app purchases.",
   "genre": ["Action", "Shooter"],
+  "installUrl": ["https://apps.apple.com/app/id6845576421", "https://play.google.com/store/apps/details?id=com.zacolabs.zombieshooting"],
   "gamePlatform": ["Android", "iOS"],
   "playMode": ["SinglePlayer", "CoOp"],
   "numberOfPlayers": {"@type": "QuantitativeValue", "minValue": 1, "maxValue": 4},
@@ -58,7 +59,7 @@
   .offer { margin: 0 0 20px; padding: 14px 18px; width: fit-content; max-width: min(100%, 580px);
     border-left: 4px solid var(--amber); background: linear-gradient(110deg,#302415f5,#111419ed);
     border-radius: 0 10px 10px 0; line-height: 1.45; text-wrap: pretty; }
-  .offer h2 { display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: center;
+  .offer h2:not([hidden]) { display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: center;
     margin: 0 0 7px; font-size: clamp(1.13rem, 2.1vw, 1.45rem); color: var(--amber-2); }
   .offer strong { background: var(--amber-2); color: #191307; padding: 4px 9px; font-size: .9rem; border-radius: 4px; }
   .offer p, .benefits { font-size: 1rem; font-weight: 600; margin: 0; color: #fff7e8; }
@@ -73,11 +74,13 @@
   .hero h1 { font-size: clamp(1.35rem, 3vw, 1.9rem); line-height: 1.45; font-weight: 600; margin: 0 0 12px; max-width: 520px; }
   .hero p.sub { color: var(--muted); max-width: 480px; margin: 0 0 20px; }
   .cta { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
-  .badge { display: inline-flex; align-items: center; gap: 10px; padding: 12px 20px; border-radius: 12px;
-    border: 1px solid rgba(224,162,59,.55); background: rgba(224,162,59,.1); color: var(--amber-2); font-weight: 600; }
-  .badge .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--green); box-shadow: 0 0 10px var(--green); animation: blink 2.4s infinite; }
-  @keyframes blink { 0%, 70%, 100% { opacity: 1 } 80%, 90% { opacity: .2 } }
-
+  .badge { display: inline-flex; align-items: center; justify-content: center; gap: 9px;
+    min-height: 50px; padding: 10px 19px; border-radius: 10px; text-decoration: none;
+    background: #111419; border: 1px solid #ffffff70; color: white; font-weight: 700; }
+  .badge:first-child { background: var(--amber-2); border-color: transparent; color: #191307; }
+  .badge:hover, .badge:focus-visible { outline: 2px solid white; outline-offset: 3px; }
+  .store-link { display: inline-flex; align-items: center; min-height: 44px; margin-top: 8px;
+    text-underline-offset: 4px; font-weight: 600; font-size: .92rem; }
 
   section { padding: 96px 0; }
   .eyebrow { color: var(--amber); font-size: .8rem; letter-spacing: .14em; text-transform: uppercase; font-weight: 700; margin: 0 0 12px; }
@@ -136,13 +139,14 @@
     .features { grid-template-columns: 1fr; }
     .hero .wordmark { width: min(320px, 72vw); margin-bottom: 16px; }
     .offer { padding: 12px; }
+    .badge { flex: 1 0 auto; font-size: .94rem; padding-inline: 10px; gap: 6px; }
     .offer p { font-size: .93rem; }
     .wrap { padding-inline: 16px; }
     .hero > img.bg { object-position: 78% center; }
     .hero::after { background: linear-gradient(0deg, var(--bg) 0%, rgba(11,13,16,.75) 55%, rgba(11,13,16,.45) 100%); }
     footer nav a { margin: 0 18px 0 0; }
   }
-  @media (prefers-reduced-motion: reduce) { .badge .dot { animation: none; } .chapters img { transition: none; } }
+  @media (prefers-reduced-motion: reduce) { .chapters img { transition: none; } }
 </style>
 </head>
 <body>
@@ -172,11 +176,12 @@
 무전이 다시 울렸다.</h1>
     <p class="sub" data-copy="intro">손전등 하나로 어둠을 밀어내며 좀비로 가득한 격리 구역을 지나는 탑다운 슈터. 남겨 두고 온 사람들을 데리러 돌아갑니다.</p>
     <aside class="offer">
-      <h2><span data-copy="duration">출시 기념 단 14일간</span><strong data-copy="discount">25% 할인 예정</strong></h2>
+      <h2 id="launch-sale" hidden><span data-copy="discount">iPhone 출시 기념 할인</span><strong data-copy="duration">1월 9일까지</strong></h2>
       <p data-copy="benefits">광고 없음 · 인앱결제 없음 · 한 번 구매로 모든 콘텐츠 이용</p>
     </aside>
     <div class="cta">
-      <span class="badge"><span class="dot"></span><span data-copy="soon">Google Play 출시 준비 중</span></span>
+      <a class="badge" href="https://apps.apple.com/app/id6845576421"><svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg>App Store</a>
+      <a class="badge" href="https://play.google.com/store/apps/details?id=com.zacolabs.zombieshooting"><svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M22.018 13.298l-3.919 2.218-3.515-3.493 3.543-3.521 3.891 2.202a1.49 1.49 0 0 1 0 2.594zM1.337.924a1.486 1.486 0 0 0-.112.568v21.017c0 .217.045.419.124.6l11.155-11.087L1.337.924zm12.208 10.065l3.258-3.238L3.45.195a1.466 1.466 0 0 0-.946-.179l11.041 10.973zm0 2.067l-11 10.933c.298.036.612-.016.906-.183l13.324-7.54-3.23-3.21z"/></svg>Google Play</a>
       <a href="#release-notes" data-copy="notesLink">1.0.0 릴리즈 노트 ↓</a>
     </div>
   </div>
@@ -217,11 +222,13 @@
     <h2 data-copy="group">혼자서도, 넷이서도</h2>
     <div class="features">
       <div class="feat"><div class="k">40</div>
-        <h3 data-copy="missions">다섯 장의 미션</h3>
-        <p data-copy="missionText">17개 스토리 미션과 곁가지 작전. 구조, 수집, 방어, 탈출, 대장전까지 미션마다 목표가 다릅니다.</p></div>
+        <h3 id="missionText-title" data-copy="missions">다섯 장의 미션</h3>
+        <p data-copy="missionText">생존자를 구하고, 거점을 지키고, 포위망을 탈출하세요. 다섯 챕터에 40개 미션이 기다립니다.</p>
+        <a class="store-link" href="https://apps.apple.com/app/id6845576421?ppid=164a950a-edfa-49b9-bf9c-dd7008da3bc7" aria-labelledby="missionText-title missionText-link" id="missionText-link">App Store ↗</a></div>
       <div class="feat"><div class="k">4</div>
-        <h3 data-copy="coop">Wi-Fi 협동</h3>
-        <p data-copy="coopText">같은 Wi-Fi에 있는 친구와 최대 넷이서 함께 출격합니다. 서버도 계정도 필요 없습니다.</p></div>
+        <h3 id="coopText-title" data-copy="coop">Wi-Fi 협동</h3>
+        <p data-copy="coopText">같은 Wi-Fi에 있는 친구와 최대 넷이서 함께 출격합니다. 서버도 계정도 필요 없습니다.</p>
+        <a class="store-link" href="https://apps.apple.com/app/id6845576421?ppid=279f767e-9135-4e34-8aeb-b72c91442ae5" aria-labelledby="coopText-title coopText-link" id="coopText-link">App Store ↗</a></div>
       <div class="feat"><div class="k">7</div>
         <h3 data-copy="weapons">무기와 장비</h3>
         <p data-copy="gear">권총부터 산탄총, 소총, 로켓 발사기, 화염방사기까지. 세 칸에 골라 들고 강화하세요.</p></div>
@@ -232,8 +239,9 @@
         <h3 data-copy="survival">무한 웨이브 · 시간 생존</h3>
         <p data-copy="waves">다섯 웨이브마다 대장이 나오는 무한 웨이브, 20초마다 거세지는 시간 생존으로 기록에 도전하세요.</p></div>
       <div class="feat"><div class="k">0</div>
-        <h3 data-copy="ads">광고 없음</h3>
-        <p data-copy="save">광고도, 가입도 없습니다. 진행 데이터는 기기에만 저장됩니다.</p></div>
+        <h3 id="save-title" data-copy="ads">한 번 구매로 끝까지</h3>
+        <p data-copy="save">광고도, 가입도 없습니다. 진행 데이터는 기기에만 저장됩니다.</p>
+        <a class="store-link" href="https://apps.apple.com/app/id6845576421?ppid=1e4bae30-fa46-4218-975f-e31fa2d7cdb7" aria-labelledby="save-title save-link" id="save-link">App Store ↗</a></div>
     </div>
   </div>
 </section>
@@ -282,7 +290,8 @@
     <p style="color:var(--muted)">Android · iPhone<br />한국어 · English · 日本語 · 简体中文 · 繁體中文 · Deutsch · Français · Português (Brasil)</p>
     <p class="benefits" data-copy="benefits">광고 없음 · 인앱결제 없음 · 한 번 구매로 모든 콘텐츠 이용</p>
     <div class="cta">
-      <span class="badge"><span class="dot"></span><span data-copy="soon">Google Play 출시 준비 중</span></span>
+      <a class="badge" href="https://apps.apple.com/app/id6845576421"><svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg>App Store</a>
+      <a class="badge" href="https://play.google.com/store/apps/details?id=com.zacolabs.zombieshooting"><svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M22.018 13.298l-3.919 2.218-3.515-3.493 3.543-3.521 3.891 2.202a1.49 1.49 0 0 1 0 2.594zM1.337.924a1.486 1.486 0 0 0-.112.568v21.017c0 .217.045.419.124.6l11.155-11.087L1.337.924zm12.208 10.065l3.258-3.238L3.45.195a1.466 1.466 0 0 0-.946-.179l11.041 10.973zm0 2.067l-11 10.933c.298.036.612-.016.906-.183l13.324-7.54-3.23-3.21z"/></svg>Google Play</a>
     </div>
   </div>
 </section>
@@ -298,9 +307,20 @@
   </div>
 </footer>
 
-<script src="translations.js"></script>
+<script src="translations.js?v=20261227"></script>
 <script>
   (() => {
+    function updateSale() {
+      const now = new Date();
+      document.querySelector('#launch-sale').hidden =
+        now < new Date(2026, 11, 27) || now >= new Date(2027, 0, 10);
+    }
+    updateSale();
+    window.addEventListener('pageshow', updateSale);
+    document.addEventListener('visibilitychange', updateSale);
+    if (!document.querySelector('#launch-sale').hidden) {
+      setTimeout(updateSale, new Date(2027, 0, 10) - Date.now());
+    }
     const picker = document.querySelector('#language');
     const url = new URL(location.href);
     function matchLocale(input) {
@@ -316,8 +336,8 @@
       const copy = translations[lang];
       document.documentElement.lang = picker.value = lang;
       document.title = copy.title;
-      document.querySelector('meta[name="description"]').content = copy.intro;
-      document.querySelector('meta[property="og:description"]').content = copy.intro;
+      document.querySelector('meta[name="description"]').content = copy.intro + ' ' + copy.benefits;
+      document.querySelector('meta[property="og:description"]').content = copy.intro + ' ' + copy.benefits;
       document.querySelectorAll('[data-copy]').forEach(el => {
         el.textContent = copy[el.dataset.copy];
       });

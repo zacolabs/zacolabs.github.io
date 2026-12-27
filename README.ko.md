@@ -81,7 +81,7 @@ Zaco Labs 는 직접 겪은 불편에서 출발하는 작은 소프트웨어 스
 
 <sub>모바일 게임 · iOS · Android</sub>
 
-[웹사이트](https://zacolabs.github.io/still-breathing/) · 출시 예정
+[웹사이트](https://zacolabs.github.io/still-breathing/) · [Google Play](https://play.google.com/store/apps/details?id=com.zacolabs.zombieshooting) · [App Store](https://apps.apple.com/app/id6845576421)
 
 ---
 
