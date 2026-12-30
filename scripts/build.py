@@ -23,6 +23,7 @@ import dayline_landing
 import dayline_legal
 import dayline_timeline
 import eightbillion_landing
+import guides
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.normpath(os.path.join(HERE, ".."))
@@ -569,7 +570,7 @@ def page(langs, code, css):
 </main>
 
 <footer>
-    <div class="row"><a href="mailto:zaco.labs@gmail.com">zaco.labs@gmail.com</a></div>
+    <div class="row"><a href="mailto:zaco.labs@gmail.com">zaco.labs@gmail.com</a>{' · <a href="/guides/ko/">사용 가이드</a>' if code == 'ko' else ' · <a href="/guides/ko/" lang="ko">Guides (한국어)</a>' if code == 'en' else ''}</div>
     <div class="row">© <span id="year">{datetime.date.today().year}</span> Zaco Labs. {e(t["rights"])}</div>
 </footer>
 
@@ -640,6 +641,7 @@ def sitemap(langs):
 {catcaptain_landing.sitemap_urls(today)}
 {eightbillion_landing.sitemap_urls(today)}
 {still_breathing_sitemap(today)}
+{guides.sitemap_urls()}
 </urlset>
 '''
 
@@ -765,6 +767,7 @@ A free tool by DUIRE. Enter a Google Play package name and an App Store app ID t
 
 
 def main():
+    print(f"built {guides.build()} guide pages")
     langs = {c: load(c) for c in ORDER}
     keys = set(langs[DEFAULT])
     for c, t in langs.items():

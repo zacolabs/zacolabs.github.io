@@ -1,5 +1,16 @@
 # zacolabs.github.io — 빌드 · 운영 문서
 
+## 제품 사용 가이드
+
+`/guides/ko/`는 한국어 앱 선택·사용 가이드다. 원문은 `scripts/guides/*.json`,
+생성기는 `scripts/guides.py`다. `python3 scripts/build.py`가 가이드와 사이트맵을
+함께 갱신한다. 생성 HTML은 직접 고치지 않는다. `python3 scripts/guides.py --check`로
+원문과 결과의 일치 여부, 출처·날짜·필수 항목을 검사한다. 본문은 HTML로 해석하지 않고
+이스케이프하므로 평문으로 작성한다. 자사 제품 안내라는 점과 근거 URL·확인 날짜를 표시한다.
+새 글은 주 1개 이내로 발행하며, 출처가 부족하거나 기존 글과 중복되면 건너뛴다.
+검색 순위·생성형 검색 인용을 보장하지 않는다. 사이트 운영용 에이전트 상태와 인증은
+이 공개 저장소에 저장하지 않는다.
+
 이 저장소 맨 앞의 `README.md` · `README.<언어>.md` 는 GitHub 에서 보이는 회사 · 제품 소개다(`scripts/github_profile.py` 가 만든다). 이 문서는 사이트를 만들고 고치는 법을 적는다.
 
 `https://zacolabs.github.io/` 도메인 맨 앞에 두어야 하는 파일과, 따로 저장소를 두지 않은 Dayline 의 랜딩 · 약관 페이지를 둔다. Waky 랜딩 페이지는 `zacolabs/waky-landing` 저장소(`/waky-landing/`)에 있다.
