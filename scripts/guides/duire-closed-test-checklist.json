@@ -1,0 +1,160 @@
+{
+  "slug": "duire-closed-test-checklist",
+  "language": "en",
+  "title": "Recruit your own Google Play testers or use DUIRE? A 14-day checklist",
+  "description": "See which follow-ups DUIRE handles during a closed test, what customers valued and when you still need to talk to people who use your app.",
+  "answer": "If you expect to spend two weeks chasing replies about who joined and which version they opened, DUIRE can take much of that work off your plate. It provides a tester group and records what runs on each device. Keep time for a few conversations with people who use your app, especially if you want to know where they get stuck.",
+  "sections": [
+    {
+      "heading": "Check whether the closed test requirement applies to you",
+      "paragraphs": [
+        "Select your app in Play Console and look for production access on the dashboard. For personal developer accounts created after November 13, 2023, Google requires at least 12 testers who have stayed opted in for the previous 14 consecutive days when you apply. Sending 12 invitations alone won’t meet that requirement.",
+        "A closed test gives a smaller group a chance to try the app while you can still address problems before a wider release. Google also asks what feedback you received and what you changed."
+      ]
+    },
+    {
+      "heading": "Before day one, decide who will handle the invitations",
+      "paragraphs": [
+        "When you recruit testers yourself, you find volunteers, send the link and help anyone who has trouble joining. If you already have a community of interested users, those conversations can give you an early sense of what they want to try.",
+        "With DUIRE, register your app, add the tester group shown in the instructions and select “Check installability.” You can see whether DUIRE’s phones can install your app before you pay. That saves you from waiting for each volunteer to confirm the installation."
+      ]
+    },
+    {
+      "heading": "On update day, check the version before you check the screenshot",
+      "paragraphs": [
+        "Imagine you changed the welcome screen on Wednesday. A friend messages you that the app opens fine. You still have a question. Did they see the old screen or the new one?",
+        "DUIRE runs the app automatically on real Android devices each day. When you get a new version notification, check when a particular phone picked up the update. Look at the next run and the screenshot for that day. If the new welcome screen appears, you have evidence that the change reached that phone."
+      ]
+    },
+    {
+      "heading": "What two customers appreciated",
+      "paragraphs": [
+        "In a December 30, 2026 review on Kmong, a customer selected two highlights for DUIRE’s closed testing service. It saved them work time and kept to the agreed schedule.",
+        "Another customer wrote on December 16 that they appreciated having a deliverable or a test site to refer to. Both comments describe the experience of hiring DUIRE. They don’t describe how testers felt about the apps under test."
+      ]
+    },
+    {
+      "heading": "At the end, separate what ran from what felt confusing",
+      "paragraphs": [
+        "If you run the test yourself, you might spend the last afternoon sorting screenshots and messages by date. DUIRE collects the device runs and update history in a final PDF. That gives you a record of which screens opened on which devices.",
+        "To find out whether the welcome screen made sense, ask someone who tried it, “Where did you hesitate before your first tap?” Keep their answer next to a note about what you changed. You can then describe both the device results and the feedback in your own words. Google decides whether to grant production access."
+      ]
+    }
+  ],
+  "product": {
+    "label": "Check whether DUIRE can install your app",
+    "url": "https://www.duire.kr/en"
+  },
+  "sources": [
+    {
+      "title": "Google Play testing requirements",
+      "url": "https://support.google.com/googleplay/android-developer/answer/14151465?hl=en",
+      "supports": "Account eligibility, continuous participation and the review process",
+      "checked": "2027-01-01"
+    },
+    {
+      "title": "How DUIRE works",
+      "url": "https://www.duire.kr/en",
+      "supports": "Tester group, device checks and automatic updates",
+      "checked": "2027-01-01"
+    },
+    {
+      "title": "DUIRE service details",
+      "url": "https://www.duire.kr/en/pricing",
+      "supports": "Daily screenshots, notifications and version history",
+      "checked": "2027-01-01"
+    },
+    {
+      "title": "Inside a DUIRE test report",
+      "url": "https://www.duire.kr/en/blog/test-report",
+      "supports": "What automated runs can tell you",
+      "checked": "2027-01-01"
+    },
+    {
+      "title": "DUIRE customer reviews on Kmong (Korean)",
+      "url": "https://kmong.com/%40%EB%91%90%EC%9D%B4%EB%A0%88",
+      "supports": "December 16 and 30, 2026. English summaries of two customer reviews.",
+      "checked": "2027-01-01"
+    }
+  ],
+  "ko": {
+    "title": "구글 플레이 비공개 테스트, 직접 모집할 때보다 두이레가 편한 점은?",
+    "description": "테스터에게 참여를 부탁하는 날부터 결과를 정리하는 날까지, 직접 모집할 때와 두이레를 이용할 때 달라지는 일을 실제 고객 후기와 함께 살펴봅니다.",
+    "answer": "“참여 링크 눌렀어?” “새 버전도 받아 봤어?” 비공개 테스트를 앞두고 이런 연락을 여러 명에게 반복할 일이 걱정된다면 두이레를 이용해 보세요. 테스터 그룹이 준비돼 있고, 기기별로 어떤 버전이 실행됐는지 기록이 남습니다. 반면 처음 쓰는 사람이 어느 화면에서 망설이는지 알고 싶다면 실제 사용자에게 직접 물어보는 시간도 필요합니다.",
+    "sections": [
+      {
+        "heading": "먼저 내 계정에 비공개 테스트가 필요한지 확인하세요",
+        "paragraphs": [
+          "Play Console에서 앱을 선택하고 대시보드의 프로덕션 액세스 항목을 확인하세요. 2023년 11월 13일 이후에 만든 개인 개발자 계정에는 비공개 테스트 요건이 적용됩니다. 신청 시점에 최소 12명이 직전 14일 동안 연속으로 테스트 참여를 유지해야 합니다. 초대 메시지를 12명에게 보낸 것만으로는 이 조건을 채울 수 없습니다.",
+          "비공개 테스트는 앱을 널리 공개하기 전에 제한된 사람들과 먼저 써 보고, 문제가 있는 부분을 고칠 기회입니다. Google은 테스트에서 어떤 의견을 받았고 무엇을 개선했는지도 묻습니다."
+        ]
+      },
+      {
+        "heading": "시작할 때 줄어드는 일은 참여자에게 일일이 연락하는 일입니다",
+        "paragraphs": [
+          "직접 모집한다면 참여할 사람을 찾고 링크를 보낸 뒤, 참여가 어렵다는 사람에게 다시 안내해야 합니다. 이미 앱을 써 보고 싶어 하는 모임이 있다면 이 과정에서 좋은 질문도 받을 수 있습니다.",
+          "두이레에서는 앱을 등록하고 안내에 따라 두이레 테스터 그룹을 추가합니다. 이어서 ‘설치 가능 조회’ 결과를 확인하세요. 결제 전에 두이레 기기에서 앱을 설치할 수 있는지 알 수 있어, 첫날부터 여러 사람에게 설치 여부를 물어볼 필요가 줄어듭니다."
+        ]
+      },
+      {
+        "heading": "업데이트한 날에는 기기별 기록을 확인하세요",
+        "paragraphs": [
+          "수요일에 앱의 첫 화면을 바꿨다고 가정해 볼게요. 직접 진행한다면 “잘 열려요”라는 답을 받아도 예전 화면을 본 건지 새 화면을 본 건지 다시 물어봐야 할 수 있습니다.",
+          "두이레는 실제 안드로이드 기기에서 매일 앱을 자동 실행합니다. 새 버전 알림이 오면 기기별 업데이트 이력에서 버전이 바뀐 시점을 찾고, 그 이후의 실행 기록과 화면을 확인하세요. 새 화면이 보인다면 적어도 그 기기에서 변경된 화면이 열렸다는 사실을 확인할 수 있습니다."
+        ]
+      },
+      {
+        "heading": "실제 고객은 시간과 결과 확인을 어떻게 평가했을까요?",
+        "paragraphs": [
+          "2026년 12월 30일 크몽에 등록된 두이레 비공개 테스트 평가에서 한 고객은 업무 시간이 줄었고 약속한 일정을 지켰다는 두 항목을 선택했습니다.",
+          "12월 16일 다른 고객은 “산출물이나 테스트 사이트가 있어서 좋았습니다”라고 남겼습니다. 두 후기는 서비스를 의뢰한 고객의 경험입니다. 테스트 대상 앱을 사용한 사람의 평가와는 구분해서 읽어 주세요."
+        ]
+      },
+      {
+        "heading": "마지막 날, 보고서로 확인할 것과 사람에게 물어볼 것",
+        "paragraphs": [
+          "직접 모은 캡처와 메시지를 날짜순으로 정리하는 대신 두이레에서는 최종 PDF에서 기기별 실행 기록과 업데이트 이력을 확인할 수 있습니다. 다만 화면이 열렸다는 기록만으로 처음 온 사람이 다음 버튼을 쉽게 찾았는지는 알 수 없습니다.",
+          "이럴 때는 실제 사용자에게 “처음 화면을 보고 어디를 눌러야 할지 망설인 곳이 있었나요?”라고 물어보세요. 답변과 그에 따라 바꾼 내용을 따로 적어 두면, 테스트를 마칠 때 기기에서 확인한 사실과 사람이 느낀 불편을 각각 설명할 수 있습니다. 프로덕션 액세스 승인 여부는 Google이 결정합니다."
+        ]
+      }
+    ],
+    "product": {
+      "label": "두이레에서 설치 가능 여부 확인하기",
+      "url": "https://www.duire.kr/"
+    },
+    "sources": [
+      {
+        "title": "Google Play 비공개 테스트 요건",
+        "url": "https://support.google.com/googleplay/android-developer/answer/14151465?hl=ko",
+        "supports": "적용 대상, 연속 참여 기간과 심사 절차",
+        "checked": "2027-01-01"
+      },
+      {
+        "title": "두이레 이용 방법",
+        "url": "https://www.duire.kr/",
+        "supports": "테스터 그룹, 설치 가능 조회와 자동 업데이트",
+        "checked": "2027-01-01"
+      },
+      {
+        "title": "두이레 서비스 제공 항목",
+        "url": "https://www.duire.kr/pricing",
+        "supports": "실행 화면, 진행 알림과 버전 이력",
+        "checked": "2027-01-01"
+      },
+      {
+        "title": "두이레 결과보고서 안내",
+        "url": "https://www.duire.kr/blog/test-report",
+        "supports": "자동 실행 기록의 범위와 한계",
+        "checked": "2027-01-01"
+      },
+      {
+        "title": "크몽 두이레 고객 후기",
+        "url": "https://kmong.com/%40%EB%91%90%EC%9D%B4%EB%A0%88",
+        "supports": "2026년 12월 16일 후기와 12월 30일 14시 11분 평가",
+        "checked": "2027-01-01"
+      }
+    ]
+  },
+  "published": "2027-01-01",
+  "updated": "2027-01-01"
+}

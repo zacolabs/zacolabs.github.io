@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="ko"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>구글 플레이 비공개 테스트, 직접 모집할 때보다 두이레가 편한 점은?</title><meta name="description" content="테스터에게 참여를 부탁하는 날부터 결과를 정리하는 날까지, 직접 모집할 때와 두이레를 이용할 때 달라지는 일을 실제 고객 후기와 함께 살펴봅니다.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://zacolabs.github.io/duire/ko/guides/duire-closed-test-checklist/">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="DUIRE"><meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="구글 플레이 비공개 테스트, 직접 모집할 때보다 두이레가 편한 점은?"><meta property="og:description" content="테스터에게 참여를 부탁하는 날부터 결과를 정리하는 날까지, 직접 모집할 때와 두이레를 이용할 때 달라지는 일을 실제 고객 후기와 함께 살펴봅니다.">
+<meta property="og:url" content="https://zacolabs.github.io/duire/ko/guides/duire-closed-test-checklist/"><meta property="og:image" content="https://zacolabs.github.io/zacolabs-assets/og-image-1200x630.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/zacolabs-assets/duire_icon.png"><link rel="apple-touch-icon" href="/zacolabs-assets/duire_icon.png">
+
+<style>body { word-break:keep-all; overflow-wrap:anywhere; }
+.dayline { --rule:var(--divider); --accent:var(--ink); --panel:var(--card); }
+.eight { --rule:var(--line); --accent:var(--amber); --panel:var(--surface); }
+.guide-head { display:flex; align-items:center; justify-content:space-between; gap:12px; }
+.guide-back { font-size:14px; font-weight:600; color:var(--accent); }
+.guide-back:hover, .refs a, .guide-footer a:hover { text-decoration:underline; text-underline-offset:4px; }
+.guide-hero { display:grid; grid-template-columns:1fr 32%; align-items:center; gap:8%; padding:56px 0; }
+.guide-hero h1 { text-wrap:balance; }
+.guide-hero .intro-copy { margin:18px 0 0; font-size:17px; max-width:31em; color:var(--muted); }
+.dayline .guide-hero .eyebrow { display:inline-block; padding:3px 12px; background:var(--yellow); border-radius:8px; }
+.eight .guide-hero { padding:32px 0; grid-template-columns:1fr 39%; }
+.eight .guide-hero .eyebrow { margin-bottom:14px; }
+.eight .guide-hero img { display:block; width:100%; image-rendering:pixelated; }
+.guide-group { padding:36px 0 56px; border-top:1px solid var(--rule); }
+.guide-group h2 { margin-bottom:22px; font-size:24px; }
+.guide-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px; }
+.guide-panel { display:block; padding:24px; background:var(--panel); }
+.dayline .guide-panel { border:var(--edge) solid var(--ink); border-radius:var(--radius); box-shadow:4px 4px 0 var(--ink); }
+.eight .guide-panel { border:1px solid var(--line); border-radius:8px; }
+.guide-panel:only-child { grid-column:1/-1; }
+.dayline a.guide-panel:hover { background:var(--block); }
+.eight a.guide-panel:hover { border-color:var(--amber); }
+.guide-panel .row-title { display:flex; justify-content:space-between; gap:16px; align-items:center; font-size:19px; line-height:1.55; }
+.guide-panel .arrow { font-size:22px; color:var(--accent); }
+.guide-panel .summary { display:block; margin-top:8px; font-size:15px; color:var(--muted); }
+.guide-panel .label { display:block; margin-bottom:10px; font-size:13px; font-weight:700; color:var(--accent); }
+.dayline .guide-panel .label::before { content:""; display:inline-block; width:20px; height:10px; background:var(--walk); border-radius:8px; margin-right:10px; }
+.dayline .guide-panel:nth-child(2) .label::before { background:var(--run); }
+.eight .label { font-family:Galmuri,monospace; font-weight:400; }
+.guide-footer { padding:30px 0; border-top:1px solid var(--rule); color:var(--muted); font-size:14px; }
+.guide-footer .wrap { display:flex; flex-wrap:wrap; justify-content:space-between; gap:16px; }
+.reading { max-width:800px; padding-block:60px 72px; }
+.reading h1 { font-size:clamp(27px,4.4vw,41px); line-height:1.4; text-wrap:balance; margin:18px 0; }
+.reading time { white-space:nowrap; }
+.reading .meta { color:var(--muted); font-size:14px; }
+.reading .answer { margin:32px 0; font-size:18px; line-height:1.85; }
+.dayline .reading .answer { background:var(--block); }
+.reading section { padding:32px 0; }
+.reading h2 { font-size:clamp(20px,3vw,25px); margin-bottom:14px; line-height:1.5; }
+.reading section p, .reading li { font-size:17px; line-height:1.9; color:var(--muted); }
+.reading p + p { margin-top:14px; }
+.reading ul { padding-inline-start:20px; margin:18px 0 0; }
+.reading li + li { margin-top:10px; }
+.reading .checklist { padding:20px 24px 20px 40px; }
+.reading .checklist li::marker { color:var(--accent); }
+.reading .product-link { display:flex; align-items:center; gap:14px; font-weight:700; margin:12px 0 18px; }
+.product-link img { width:44px; height:44px; border-radius:11px; }
+.product-link .arrow { margin-left:auto; }
+.dayline .product-link { background:var(--yellow); }
+.reading .refs :is(p,li) { font-size:14px; }
+.refs a { color:var(--accent); }
+@media(max-width:700px) {
+    .guide-hero, .eight .guide-hero { display:flex; flex-direction:column; gap:24px; padding:36px 0; align-items:start; }
+    .guide-hero .hero-art { width:min(66%,235px); margin:0 auto; }
+    .eight .guide-hero img { width:min(90%,300px); margin:-16px auto; }
+    .guide-hero .intro-copy { font-size:16px; margin-top:12px; }
+    .guide-grid { grid-template-columns:1fr; gap:16px; }
+    .guide-panel { padding:18px; }
+    .guide-panel .row-title { font-size:17px; }
+    .guide-group { padding:28px 0 38px; }
+    .guide-back { font-size:13px; }
+    .guide-group h2 { font-size:21px; }
+    .reading { padding-block:36px 50px; }
+    .reading .answer, .reading section p, .reading li { font-size:16px; }
+    .reading section { padding:24px 0; }
+}
+
+:lang(en) body { word-break:normal; }
+:lang(en) .guide-hero .card-ico { width:84px; height:84px; border-radius:20px; justify-self:end; }
+.duire { --accent:#1f554c; --rule:#dbded6; --panel:#fcfbf6; --muted:#485853;
+    margin:0; color:#152b26; background:#fff; font:16px/1.7 system-ui,sans-serif; }
+.duire * { box-sizing:border-box; }
+.duire .wrap { max-width:1024px; margin:auto; padding-inline:24px; }
+.duire .reading { max-width:800px; }
+.duire a { color:var(--accent); text-decoration:none; }
+.duire .brand { display:flex; gap:12px; align-items:center; font-weight:750; }
+.duire .brand img { border-radius:10px; }
+.duire .guide-head { min-height:76px; }
+.duire header { border-bottom:1px solid var(--rule); }
+.duire .guide-panel { border:1px solid var(--rule); border-radius:16px; }
+.duire a.guide-panel:hover { border-color:var(--accent); }
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "구글 플레이 비공개 테스트, 직접 모집할 때보다 두이레가 편한 점은?", "description": "테스터에게 참여를 부탁하는 날부터 결과를 정리하는 날까지, 직접 모집할 때와 두이레를 이용할 때 달라지는 일을 실제 고객 후기와 함께 살펴봅니다.", "datePublished": "2027-01-01", "dateModified": "2027-01-01", "mainEntityOfPage": "https://zacolabs.github.io/duire/ko/guides/duire-closed-test-checklist/", "inLanguage": "ko", "author": {"@type": "Organization", "name": "Zaco Labs", "url": "https://zacolabs.github.io/ko/"}, "publisher": {"@type": "Organization", "name": "Zaco Labs", "url": "https://zacolabs.github.io"}, "citation": ["https://support.google.com/googleplay/android-developer/answer/14151465?hl=ko", "https://www.duire.kr/", "https://www.duire.kr/pricing", "https://www.duire.kr/blog/test-report", "https://kmong.com/%40%EB%91%90%EC%9D%B4%EB%A0%88"]}</script>
+<link rel="alternate" hreflang="en" href="https://zacolabs.github.io/duire/en/guides/duire-closed-test-checklist/"><link rel="alternate" hreflang="ko" href="https://zacolabs.github.io/duire/ko/guides/duire-closed-test-checklist/"></head><body class="duire">
+<header class="service"><div class="wrap guide-head header-inner">
+<a class="brand" href="https://www.duire.kr/"><img src="/zacolabs-assets/duire_icon.png" alt="" width="38" height="38"><span>DUIRE</span></a>
+<a class="guide-back" href="/duire/ko/guides/">← 가이드 목록</a>
+</div></header>
+<main class="wrap reading"><article>
+<a class="guide-back" href="/duire/ko/guides/">DUIRE 가이드</a>
+ · <a class="guide-back" lang="en" hreflang="en" href="/duire/en/guides/duire-closed-test-checklist/">English</a><h1>구글 플레이 비공개 테스트, 직접 모집할 때보다 두이레가 편한 점은?</h1>
+<div class="meta">Zaco Labs 편집 · 게시 <time>2027-01-01</time></div>
+<p class="guide-panel answer">“참여 링크 눌렀어?” “새 버전도 받아 봤어?” 비공개 테스트를 앞두고 이런 연락을 여러 명에게 반복할 일이 걱정된다면 두이레를 이용해 보세요. 테스터 그룹이 준비돼 있고, 기기별로 어떤 버전이 실행됐는지 기록이 남습니다. 반면 처음 쓰는 사람이 어느 화면에서 망설이는지 알고 싶다면 실제 사용자에게 직접 물어보는 시간도 필요합니다.</p>
+<section><h2>먼저 내 계정에 비공개 테스트가 필요한지 확인하세요</h2><p>Play Console에서 앱을 선택하고 대시보드의 프로덕션 액세스 항목을 확인하세요. 2023년 11월 13일 이후에 만든 개인 개발자 계정에는 비공개 테스트 요건이 적용됩니다. 신청 시점에 최소 12명이 직전 14일 동안 연속으로 테스트 참여를 유지해야 합니다. 초대 메시지를 12명에게 보낸 것만으로는 이 조건을 채울 수 없습니다.</p><p>비공개 테스트는 앱을 널리 공개하기 전에 제한된 사람들과 먼저 써 보고, 문제가 있는 부분을 고칠 기회입니다. Google은 테스트에서 어떤 의견을 받았고 무엇을 개선했는지도 묻습니다.</p></section><section><h2>시작할 때 줄어드는 일은 참여자에게 일일이 연락하는 일입니다</h2><p>직접 모집한다면 참여할 사람을 찾고 링크를 보낸 뒤, 참여가 어렵다는 사람에게 다시 안내해야 합니다. 이미 앱을 써 보고 싶어 하는 모임이 있다면 이 과정에서 좋은 질문도 받을 수 있습니다.</p><p>두이레에서는 앱을 등록하고 안내에 따라 두이레 테스터 그룹을 추가합니다. 이어서 ‘설치 가능 조회’ 결과를 확인하세요. 결제 전에 두이레 기기에서 앱을 설치할 수 있는지 알 수 있어, 첫날부터 여러 사람에게 설치 여부를 물어볼 필요가 줄어듭니다.</p></section><section><h2>업데이트한 날에는 기기별 기록을 확인하세요</h2><p>수요일에 앱의 첫 화면을 바꿨다고 가정해 볼게요. 직접 진행한다면 “잘 열려요”라는 답을 받아도 예전 화면을 본 건지 새 화면을 본 건지 다시 물어봐야 할 수 있습니다.</p><p>두이레는 실제 안드로이드 기기에서 매일 앱을 자동 실행합니다. 새 버전 알림이 오면 기기별 업데이트 이력에서 버전이 바뀐 시점을 찾고, 그 이후의 실행 기록과 화면을 확인하세요. 새 화면이 보인다면 적어도 그 기기에서 변경된 화면이 열렸다는 사실을 확인할 수 있습니다.</p></section><section><h2>실제 고객은 시간과 결과 확인을 어떻게 평가했을까요?</h2><p>2026년 12월 30일 크몽에 등록된 두이레 비공개 테스트 평가에서 한 고객은 업무 시간이 줄었고 약속한 일정을 지켰다는 두 항목을 선택했습니다.</p><p>12월 16일 다른 고객은 “산출물이나 테스트 사이트가 있어서 좋았습니다”라고 남겼습니다. 두 후기는 서비스를 의뢰한 고객의 경험입니다. 테스트 대상 앱을 사용한 사람의 평가와는 구분해서 읽어 주세요.</p></section><section><h2>마지막 날, 보고서로 확인할 것과 사람에게 물어볼 것</h2><p>직접 모은 캡처와 메시지를 날짜순으로 정리하는 대신 두이레에서는 최종 PDF에서 기기별 실행 기록과 업데이트 이력을 확인할 수 있습니다. 다만 화면이 열렸다는 기록만으로 처음 온 사람이 다음 버튼을 쉽게 찾았는지는 알 수 없습니다.</p><p>이럴 때는 실제 사용자에게 “처음 화면을 보고 어디를 눌러야 할지 망설인 곳이 있었나요?”라고 물어보세요. 답변과 그에 따라 바꾼 내용을 따로 적어 두면, 테스트를 마칠 때 기기에서 확인한 사실과 사람이 느낀 불편을 각각 설명할 수 있습니다. 프로덕션 액세스 승인 여부는 Google이 결정합니다.</p></section>
+<a class="guide-panel product-link" href="https://www.duire.kr/">
+    <img class="card-ico" src="/zacolabs-assets/duire_icon-104.webp" alt="" width="52" height="52"><span>두이레에서 설치 가능 여부 확인하기</span><span class="arrow" aria-hidden="true">→</span>
+</a>
+<section class="refs"><h2>출처와 확인 범위</h2><p>이 글은 Zaco Labs가 자사 제품 안내를 바탕으로 작성했습니다. 독립적인 성능 비교나 모든 기기의 동작을 검증한 결과는 아닙니다.</p><ul><li><a href="https://support.google.com/googleplay/android-developer/answer/14151465?hl=ko">Google Play 비공개 테스트 요건</a> — 적용 대상, 연속 참여 기간과 심사 절차 (확인: 2027-01-01)</li><li><a href="https://www.duire.kr/">두이레 이용 방법</a> — 테스터 그룹, 설치 가능 조회와 자동 업데이트 (확인: 2027-01-01)</li><li><a href="https://www.duire.kr/pricing">두이레 서비스 제공 항목</a> — 실행 화면, 진행 알림과 버전 이력 (확인: 2027-01-01)</li><li><a href="https://www.duire.kr/blog/test-report">두이레 결과보고서 안내</a> — 자동 실행 기록의 범위와 한계 (확인: 2027-01-01)</li><li><a href="https://kmong.com/%40%EB%91%90%EC%9D%B4%EB%A0%88">크몽 두이레 고객 후기</a> — 2026년 12월 16일 후기와 12월 30일 14시 11분 평가 (확인: 2027-01-01)</li></ul></section>
+<a class="guide-back" href="/duire/ko/guides/">← DUIRE 가이드 목록</a>
+</article></main>
+<footer class="guide-footer"><div class="wrap">
+<a href="https://www.duire.kr/">DUIRE 제품 소개</a><a href="/guides/ko/">전체 가이드</a><a href="/ko/">Zaco Labs</a>
+</div></footer>
+
+</body></html>
