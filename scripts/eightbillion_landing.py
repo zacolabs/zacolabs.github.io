@@ -136,6 +136,7 @@ def page(code):
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="/dayline/search-visit.js?v=2" data-product="8billion"></script>
 <script src="/8billion/assets/language.js"></script>
 <title>{e(t['title'])}</title>
 <meta name="description" content="{e(t['description'])}">

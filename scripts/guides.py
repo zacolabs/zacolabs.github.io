@@ -60,6 +60,8 @@ def article(a):
     schema = {'@context': 'https://schema.org', '@type': 'Article', 'headline': a['title'], 'description': a['description'], 'datePublished': a['published'], 'dateModified': a['updated'], 'mainEntityOfPage': url, 'inLanguage': 'ko', 'author': {'@type': 'Organization', 'name': 'Zaco Labs', 'url': SITE + '/ko/'}, 'publisher': {'@type': 'Organization', 'name': 'Zaco Labs', 'url': SITE}, 'citation': [s['url'] for s in a['sources']]}
     if cta['url'].startswith(SITE + '/dayline/'):
         body += '\n<script src="/dayline/search-visit.js"></script>'
+    elif cta['url'].startswith(SITE + '/8billion/'):
+        body += '\n<script src="/dayline/search-visit.js?v=2" data-product="8billion"></script>'
     return shell(a['title'], a['description'], url, body, schema)
 
 def outputs():
