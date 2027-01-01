@@ -168,7 +168,7 @@ def page(code):
 </div></header>
 <main id="main">
 <section class="wrap hero">
-<div><p class="eyebrow">{e(t['eyebrow'])}</p><h1>{t['headline']}</h1><p class="intro">{t['intro']}</p>{release(t)}<a class="explore" href="#life">{e(t['explore'])}</a> <a class="explore notes-link" href="#release-notes">{e(t['notesTitle'])} ↓</a></div>
+<div><p class="eyebrow">{e(t['eyebrow'])}</p><h1>{t['headline']}</h1><p class="intro">{t['intro']}</p>{release(t)}<a class="explore" href="#life">{e(t['explore'])}</a> <a class="explore notes-link" href="#release-notes">{e(t['notesTitle'])} ↓</a>{' <a class="explore notes-link" href="/8billion/ko/guides/">게임 가이드 →</a>' if code == 'ko' else ''}</div>
 <figure class="hero-art"><img src="/8billion/assets/hero.webp" width="1024" height="1024" alt="{e(t['heroAlt'])}" fetchpriority="high"><figcaption>{e(t['caption'])}</figcaption></figure>
 </section>
 <section class="section" id="life"><div class="wrap split">
@@ -187,7 +187,7 @@ def page(code):
 <section class="section" id="release-notes"><div class="wrap faq-wrap notes">
 <h2>{e(t['notesTitle'])}</h2>{release_notes(t)}
 </div></section>
-<section class="section" id="faq"><div class="wrap"><div class="faq-wrap"><h2>{e(t['faqTitle'])}</h2>{faqs}</div></div></section>
+{'<section class="section" id="guides"><div class="wrap panel"><h2>8 Billion 게임 가이드</h2><p class="intro">첫 탄생부터 직업 선택, 11개의 세계까지 궁금한 주제를 찾아보세요.</p><a class="explore notes-link" href="/8billion/ko/guides/">게임 가이드 보기 →</a></div></section>' if code == 'ko' else ''}<section class="section" id="faq"><div class="wrap"><div class="faq-wrap"><h2>{e(t['faqTitle'])}</h2>{faqs}</div></div></section>
 <section class="wrap closing">{person('adult-male-0')}<h2 class="closing-title">{t['closing']}</h2><p>{e(t['closingBody'])}</p>{release(t)}</section>
 </main>
 <footer><div class="wrap footer-inner"><span>© 2026 Zaco Labs</span><div class="footer-links"><a href="/8billion/privacy.html">{e(t['privacy'])}</a><a href="mailto:zaco.labs@gmail.com">{e(t['contact'])}</a><a href="{company}">{e(t['company'])}</a></div></div></footer>

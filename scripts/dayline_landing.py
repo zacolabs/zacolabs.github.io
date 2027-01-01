@@ -454,7 +454,7 @@ def page(d, langs, css, legal):
                 <h1>{e(d["h1"])}</h1>
                 <p class="lede">{e(d["lede"])}</p>
                 {badges(d)}
-                <p class="note">{e(d["note"])}</p>
+                <p class="note">{e(d["note"])}{' · <a href="/dayline/ko/guides/"><u>사용 가이드 →</u></a>' if code == 'ko' else ''}</p>
             </div>
             <div class="hero-art">
                 {art("hero", d["hero_alt"], HERO_SIZE, 'fetchpriority="high"')}
@@ -483,7 +483,7 @@ def page(d, langs, css, legal):
             </ol>
         </section>
 
-        <section id="faq">
+        {'<section id="guides"><h2>Dayline 사용 가이드</h2><p class="section-lede">이동 기록의 저장 위치와 공유 범위를 확인하고 나에게 맞는 기록 방식을 찾아보세요.</p><div class="stores"><a class="badge" href="/dayline/ko/guides/">가이드 보기 →</a></div></section>' if code == 'ko' else ''}<section id="faq">
             <h2>{e(d["faq_title"])}</h2>
             <p class="section-lede">{e(d["faq_lede"])}</p>
             <div class="faq-list">
@@ -676,9 +676,11 @@ def sitemap_urls(today):
 def sitemap(today):
     """/dayline/sitemap.xml — 서치 콘솔 · Bing 에 /dayline/ 을 사이트로 따로 올렸을 때 내는 사이트맵.
     그런 사이트에는 그 주소 아래의 사이트맵만 낼 수 있다. 도메인 맨 앞의 sitemap.xml 에도 같은 주소가 실린다."""
+    import guides
     return f'''<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
 {sitemap_urls(today)}
+{guides.sitemap_urls('dayline')}
 </urlset>
 '''
 

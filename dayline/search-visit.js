@@ -5,7 +5,8 @@
         navigator.globalPrivacyControl || navigator.doNotTrack === "1") return;
     const eight = document.currentScript?.dataset?.product === "8billion";
     const key = eight ? "8billion.search.v1" : "dayline.search.v1";
-    const guide = location.pathname.startsWith("/guides/");
+    const guide = location.pathname.startsWith("/guides/") ||
+      location.pathname.startsWith(eight ? "/8billion/ko/guides/" : "/dayline/ko/guides/");
     const ref = document.referrer && new URL(document.referrer);
     const query = new URLSearchParams(location.search);
     const paid = [...query.keys()].some(k =>

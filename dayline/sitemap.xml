@@ -828,4 +828,6 @@
     <xhtml:link rel="alternate" hreflang="fil" href="https://zacolabs.github.io/dayline/fil/google-timeline-alternative/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://zacolabs.github.io/dayline/en/google-timeline-alternative/" />
   </url>
+  <url><loc>https://zacolabs.github.io/dayline/ko/guides/</loc></url>
+  <url><loc>https://zacolabs.github.io/dayline/ko/guides/automatic-location-history-checklist/</loc><lastmod>2026-12-30</lastmod></url>
 </urlset>

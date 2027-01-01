@@ -4,7 +4,11 @@
 
 `/guides/ko/`는 한국어 앱 선택·사용 가이드다. 원문은 `scripts/guides/*.json`,
 생성기는 `scripts/guides.py`다. 회사 소개의 `scripts/style.css`와 한국어 글꼴을 공유하고
-목록과 본문의 추가 스타일은 `scripts/guides/style.css`에서 관리한다.
+통합 목록의 추가 스타일은 `scripts/guides/style.css`에서 관리한다.
+제품별 목록은 `/dayline/ko/guides/`, `/8billion/ko/guides/`에 있다. 원문의 `product.url`은
+해당 제품의 한국어 소개 페이지 절대 주소로 지정한다. 새 글은 제품별 목록 아래에만 생성된다.
+제품 랜딩 CSS와 `scripts/guides/product.css`를 함께 사용한다. 이전에 발행한 주소는
+`guides.py`의 LEGACY에서만 관리하며 사이트맵에는 새 주소만 넣는다.
 공통 스타일을 바꾸면 가이드도 다시 생성한다. 가이드만 갱신할 때는 `python3 scripts/guides.py`를 실행한다.
 `python3 scripts/build.py`가 가이드와 사이트맵을
 함께 갱신한다. 생성 HTML은 직접 고치지 않는다. `python3 scripts/guides.py --check`로
