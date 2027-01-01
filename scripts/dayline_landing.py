@@ -513,6 +513,7 @@ def page(d, langs, css, legal):
 
 {PAGE_SCRIPT}
 {APP_LINK_SCRIPT}
+<script src="/dayline/search-visit.js"></script>
 </body>
 </html>
 '''
@@ -551,6 +552,7 @@ def entry_page(langs):
 <meta name="twitter:card" content="summary_large_image" />
 <link rel="icon" href="{ICON}" />
 {alternates(langs)}
+<script src="/dayline/search-visit.js"></script>
 <script>
     (function () {{
         var CODES = {json.dumps([x["code"] for x in langs])};

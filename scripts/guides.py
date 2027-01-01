@@ -58,6 +58,8 @@ def article(a):
 <p class="answer">{ESC(a['answer'])}</p>{sections}<section><h2>제품에서 직접 확인하기</h2><p><a href="{ESC(cta['url'])}">{ESC(cta['label'])}</a></p></section>
 <section><h2>출처와 확인 범위</h2><p>이 글은 Zaco Labs가 자사 제품 안내를 바탕으로 작성했습니다. 독립적인 성능 비교나 모든 기기의 동작을 검증한 결과는 아닙니다.</p><ul>{sources}</ul></section></article>'''
     schema = {'@context': 'https://schema.org', '@type': 'Article', 'headline': a['title'], 'description': a['description'], 'datePublished': a['published'], 'dateModified': a['updated'], 'mainEntityOfPage': url, 'inLanguage': 'ko', 'author': {'@type': 'Organization', 'name': 'Zaco Labs', 'url': SITE + '/ko/'}, 'publisher': {'@type': 'Organization', 'name': 'Zaco Labs', 'url': SITE}, 'citation': [s['url'] for s in a['sources']]}
+    if cta['url'].startswith(SITE + '/dayline/'):
+        body += '\n<script src="/dayline/search-visit.js"></script>'
     return shell(a['title'], a['description'], url, body, schema)
 
 def outputs():
