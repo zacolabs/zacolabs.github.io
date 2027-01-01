@@ -24,6 +24,7 @@ LOGO = '/zacolabs-assets/logo-256.webp'
 
 
 PRODUCTS = {
+    'duire': ('DUIRE', '비공개 테스트를 요청하고 진행 상황과 업데이트 결과를 확인하는 방법을 알아보세요.'),
     'dayline': ('Dayline', '이동 기록을 시작하기 전에 저장 위치와 공유 범위를 확인하고, 하루의 경로를 읽는 방법을 알아보세요.'),
     '8billion': ('8 Billion', '첫 탄생부터 직업 선택, 새로운 세계를 여는 방법까지 게임 소개에서 궁금한 부분을 바로 찾아보세요.'),
 }
@@ -44,8 +45,10 @@ def key(a):
                 return product
         raise ValueError('Unknown English product URL')
     assert a.get('language', 'ko') == 'ko', 'Unknown language'
+    if a['product']['url'] == 'https://www.duire.kr/':
+        return 'duire'
     product = a['product']['url'].removeprefix(SITE + '/').split('/')[0]
-    assert product in PRODUCTS and a['product']['url'] == f'{SITE}/{product}/ko/', 'Unknown Korean product'
+    assert product in ('dayline', '8billion') and a['product']['url'] == f'{SITE}/{product}/ko/', 'Unknown Korean product'
     return product
 
 
@@ -73,6 +76,8 @@ def product_page(product, title, desc, path, content, schema):
     en = lang == 'en'
     name = ENGLISH[product][0]
     home = ENGLISH[product][1] if en else f'/{product}/ko/'
+    if product == 'duire' and not en:
+        home = 'https://www.duire.kr/'
     index = route(product, lang)
     listing = path == index
     hub = f'/guides/{lang}/'
@@ -141,6 +146,10 @@ def collection(product, articles):
             ('#features', '이동 기록 살펴보기', '지도와 타임라인에서 확인할 수 있는 정보를 알아보세요.'),
             ('#faq', '자주 묻는 질문', '기록과 공유에 관한 궁금증을 확인하세요.'),
         ]
+    elif product == 'duire':
+        title = 'DUIRE 사용 가이드'
+        art = icon('/zacolabs-assets/duire_icon-104.webp')
+        topics = []
     else:
         art = '<img src="/8billion/assets/hero.webp" alt="" width="1024" height="1024" fetchpriority="high">'
         topics = [
@@ -149,13 +158,15 @@ def collection(product, articles):
             ('#worlds', '11개의 세계 열기', '한 생을 마친 뒤 만날 수 있는 시대를 살펴보세요.'),
             ('#faq', '시작하기 전에', '계정과 무료 이용에 관한 질문을 확인하세요.'),
         ]
-    intro = f'''<div class="guide-hero"><div><p class="eyebrow">{'자동 이동 기록' if product == 'dayline' else '인생 시뮬레이션'}</p>
+    intro = f'''<div class="guide-hero"><div><p class="eyebrow">{'자동 이동 기록' if product == 'dayline' else ('비공개 테스트' if product == 'duire' else '인생 시뮬레이션')}</p>
 <h1>{title}</h1><p class="intro-copy">{desc}</p></div>{art}</div>'''
     entries = [panel(permalink(a), a['published'], a['title'], a['description']) for a in articles]
     if entries:
         intro += '<section class="guide-group"><h2>가이드 읽기</h2><div class="guide-grid">' + '\n'.join(entries) + '</div></section>'
     links = [panel(f'/{product}/ko/{suffix}', f'{i:02}', heading, text)
              for i, (suffix, heading, text) in enumerate(topics, 1)]
+    if product == 'duire':
+        links = [panel('https://www.duire.kr/', 'DUIRE', '비공개 테스트 살펴보기', '테스트 진행 방법과 자주 묻는 질문을 확인하세요.')]
     intro += '<section class="guide-group"><h2>주제별 바로가기</h2><div class="guide-grid">' + '\n'.join(links) + '</div></section>'
     schema = {'@context': 'https://schema.org', '@type': 'CollectionPage', 'name': title,
               'url': SITE + path, 'inLanguage': 'ko', 'hasPart': [
@@ -192,26 +203,44 @@ def guide_card(a):
 </a>'''
 
 
+def editions(path):
+    base = json.loads(path.read_text())
+    ko = base.pop('ko', None)
+    if ko is None:
+        return [base]
+    assert base['language'] == 'en' and isinstance(ko, dict), 'English source and Korean edition required'
+    assert set(ko) == {'title', 'description', 'answer', 'sections', 'product', 'sources'}, 'Korean edition fields'
+    korean = dict(ko, language='ko', slug=base['slug'], published=base['published'], updated=base['updated'])
+    assert key(base) == key(korean), 'Mismatched products'
+    for edition, pattern in [(base, '[a-zA-Z]'), (korean, '[가-힣]')]:
+        for field in ('title', 'answer', 'description'):
+            assert re.search(pattern, edition[field]), 'Missing localized ' + field
+        for section in edition['sections']:
+            assert re.search(pattern, section['heading']) and all(re.search(pattern, t) for t in section['paragraphs']), 'Missing localized section'
+        edition['_paired'] = True
+    return [base, korean]
+
+
 def load():
     articles = []
     for path in sorted(SOURCE.glob('*.json')):
-        a = json.loads(path.read_text())
-        assert re.fullmatch(r'[a-z0-9]+(?:-[a-z0-9]+)*', a['slug']), path
-        assert path.stem == a['slug'], path
-        key(a)
-        assert 5 <= len(a['title']) <= (90 if a.get('language') == 'en' else 60), 'Title length'
-        assert 30 <= len(a['description']) <= 160, 'Description length'
-        assert len(a['answer']) >= 70 and len(a['sections']) >= 4, 'Insufficient useful content'
-        assert dt.date.fromisoformat(a['published']) <= dt.date.today(), 'Future publication date'
-        assert dt.date.fromisoformat(a['updated']) >= dt.date.fromisoformat(a['published']), 'Dates'
-        assert len(a['sources']) >= 2, 'Need source evidence'
-        for source in a['sources']:
-            assert source['url'].startswith('https://') and source['supports'] and source['title'], 'Source'
-            assert dt.date.fromisoformat(source['checked']) <= dt.date.today(), 'Source date'
-        for section in a['sections']:
-            assert section['heading'] and section['paragraphs'], 'Section content'
-        articles.append(a)
-    assert len({a['slug'] for a in articles}) == len(articles), 'Duplicate slugs'
+        for a in editions(path):
+            assert re.fullmatch(r'[a-z0-9]+(?:-[a-z0-9]+)*', a['slug']), path
+            assert path.stem == a['slug'], path
+            key(a)
+            assert 5 <= len(a['title']) <= (90 if a.get('language') == 'en' else 60), 'Title length'
+            assert 30 <= len(a['description']) <= 160, 'Description length'
+            assert len(a['answer']) >= 70 and len(a['sections']) >= 4, 'Insufficient useful content'
+            assert dt.date.fromisoformat(a['published']) <= dt.date.today(), 'Future publication date'
+            assert dt.date.fromisoformat(a['updated']) >= dt.date.fromisoformat(a['published']), 'Dates'
+            assert len(a['sources']) >= 2, 'Need source evidence'
+            for source in a['sources']:
+                assert source['url'].startswith('https://') and source['supports'] and source['title'], 'Source'
+                assert dt.date.fromisoformat(source['checked']) <= dt.date.today(), 'Source date'
+            for section in a['sections']:
+                assert section['heading'] and section['paragraphs'], 'Section content'
+            articles.append(a)
+    assert len({permalink(a) for a in articles}) == len(articles), 'Duplicate slugs'
     return articles
 
 def shell(title, description, canonical, body, schema):
@@ -269,7 +298,15 @@ def article(a):
 <a class="guide-back" href="{route(product, lang)}">← {name} {'guides' if en else '가이드 목록'}</a>
 </article>'''
     schema = {'@context': 'https://schema.org', '@type': 'Article', 'headline': a['title'], 'description': a['description'], 'datePublished': a['published'], 'dateModified': a['updated'], 'mainEntityOfPage': url, 'inLanguage': lang, 'author': {'@type': 'Organization', 'name': 'Zaco Labs', 'url': SITE + ('/' if en else '/ko/')}, 'publisher': {'@type': 'Organization', 'name': 'Zaco Labs', 'url': SITE}, 'citation': [s['url'] for s in a['sources']]}
-    return product_page(product, a['title'], a['description'], permalink(a), body, schema)
+    alternates = ''
+    if a.get('_paired'):
+        urls = {code: route(product, code) + a['slug'] + '/' for code in ('en', 'ko')}
+        alternates = ''.join(f'<link rel="alternate" hreflang="{code}" href="{SITE}{target}">' for code, target in urls.items())
+        other, label = ('ko','한국어') if en else ('en','English')
+        switch = f'<a class="guide-back" lang="{other}" hreflang="{other}" href="{urls[other]}">{label}</a>'
+        body = body.replace('<h1>', ' · ' + switch + '<h1>', 1)
+    page = product_page(product, a['title'], a['description'], permalink(a), body, schema)
+    return page.replace('</head>', alternates + '</head>', 1)
 
 
 def english_pages(articles):
@@ -310,18 +347,21 @@ def outputs():
     english = [a for a in articles if a.get('language') == 'en']
     out = english_pages(english)
     korean = [a for a in articles if a.get('language','ko') == 'ko']
-    for product in PRODUCTS:
+    products = [p for p in PRODUCTS if p != 'duire' or any(key(a) == p for a in korean)]
+    for product in products:
         subset = [a for a in korean if key(a) == product]
         out[route(product).lstrip('/') + 'index.html'] = collection(product, subset)
     for a in articles:
         out[permalink(a).lstrip('/') + 'index.html'] = article(a)
-        if a['slug'] in LEGACY:
+        if a['slug'] in LEGACY and a.get('language','ko') == 'ko':
             assert key(a) == LEGACY[a['slug']]
             out[f"guides/ko/{a['slug']}/index.html"] = redirect(a)
     hubs = ''.join(f'<a class="back" href="{route(k)}">{name} 가이드 →</a>'
-                   for k, (name, _) in PRODUCTS.items())
+                   for k, (name, _) in PRODUCTS.items() if k in products)
     title = 'Zaco Labs 사용 가이드 — 앱 선택과 활용 방법'
     desc = 'Dayline의 이동 기록과 8 Billion의 게임 진행 방법을 제품별 가이드에서 확인하세요.'
+    if 'duire' in products:
+        desc = 'Dayline, 8 Billion, DUIRE 사용법과 자주 묻는 질문을 제품별로 살펴보세요.'
     cards = '\n'.join(guide_card(a) for a in korean)
     body = f'''<a class="mark" href="/ko/" aria-label="Zaco Labs 홈"><img src="{LOGO}" alt="" width="128" height="128"></a>
 <h1 class="wordmark">Zaco Labs 사용 가이드</h1>
@@ -335,7 +375,7 @@ def outputs():
 def sitemap_urls(product=None):
     articles = [a for a in load() if not product or key(a) == product]
     urls = ([SITE + route(product)] if product else
-            [SITE + '/guides/ko/'] + [SITE + route(k) for k in PRODUCTS])
+            [SITE + '/guides/ko/'] + [SITE + route(k) for k in PRODUCTS if k != 'duire' or any(key(a)==k and a.get('language','ko')=='ko' for a in articles)])
     if not product:
         urls.append(SITE + '/guides/en/')
     urls.extend(sorted({SITE + route(key(a), 'en') for a in articles if a.get('language') == 'en'}))

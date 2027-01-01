@@ -106,3 +106,13 @@
   - `catcaptain_icon.png` · `catinroom_icon.png` · `8billion_icon.png` — 냥반장 · Cat in Room · 8 Billion 앱 아이콘 512px (`catcaptain-android` · `catinroom-android` `store/play/icon-512.png`, `onelife` `app/assets/branding/play-store-icon-512.png`)
   - `dayline_icon.png` — Dayline 앱 아이콘. 회사 소개의 카드와 Dayline 랜딩이 같이 쓴다 (`dayline-ios` `Assets.xcassets/AppIcon.appiconset/AppIcon.png` 를 512px 로 줄인 것)
   - `og-image-1200x630.png` — 공유 미리보기 그림(모든 언어 공용). `scripts/og-image.html` 을 크롬에서 1200×630 으로 찍은 것
+
+### 영어와 한국어 동시 발행
+
+새 주제마다 JSON 파일을 하나 만든다. 기존 영문 원문 형식에 `ko` 객체를 추가한다.
+`ko`에는 한국어 `title`, `description`, `answer`, `sections`, `product`, `sources`만 넣는다.
+두 판은 영문 원문의 `slug`, `published`, `updated`를 공유한다. 한국어 제품 주소는
+`https://zacolabs.github.io/dayline/ko/`, `https://zacolabs.github.io/8billion/ko/`,
+`https://www.duire.kr/` 중 영문과 같은 제품을 사용한다. 각 언어의 출처와 화면 용어를
+확인한다. 생성기는 언어별 URL과 상호 링크, hreflang, 목록과 사이트맵을 만든다.
+기존 단일 언어 글은 유지한다. DUIRE 한국어 목록은 첫 한국어 글과 함께 생성한다.
