@@ -64,3 +64,18 @@ body { word-break:keep-all; overflow-wrap:anywhere; }
     .reading .answer, .reading section p, .reading li { font-size:16px; }
     .reading section { padding:24px 0; }
 }
+
+:lang(en) body { word-break:normal; }
+:lang(en) .guide-hero .card-ico { width:84px; height:84px; border-radius:20px; justify-self:end; }
+.duire { --accent:#1f554c; --rule:#dbded6; --panel:#fcfbf6; --muted:#485853;
+    margin:0; color:#152b26; background:#fff; font:16px/1.7 system-ui,sans-serif; }
+.duire * { box-sizing:border-box; }
+.duire .wrap { max-width:1024px; margin:auto; padding-inline:24px; }
+.duire .reading { max-width:800px; }
+.duire a { color:var(--accent); text-decoration:none; }
+.duire .brand { display:flex; gap:12px; align-items:center; font-weight:750; }
+.duire .brand img { border-radius:10px; }
+.duire .guide-head { min-height:76px; }
+.duire header { border-bottom:1px solid var(--rule); }
+.duire .guide-panel { border:1px solid var(--rule); border-radius:16px; }
+.duire a.guide-panel:hover { border-color:var(--accent); }

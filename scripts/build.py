@@ -570,7 +570,7 @@ def page(langs, code, css):
 </main>
 
 <footer>
-    <div class="row"><a href="mailto:zaco.labs@gmail.com">zaco.labs@gmail.com</a>{' · <a href="/guides/ko/">사용 가이드</a>' if code == 'ko' else ' · <a href="/guides/ko/" lang="ko">Guides (한국어)</a>' if code == 'en' else ''}</div>
+    <div class="row"><a href="mailto:zaco.labs@gmail.com">zaco.labs@gmail.com</a>{' · <a href="/guides/ko/">사용 가이드</a>' if code == 'ko' else ' · <a href="/guides/en/">Guides</a>' if code == 'en' else ''}</div>
     <div class="row">© <span id="year">{datetime.date.today().year}</span> Zaco Labs. {e(t["rights"])}</div>
 </footer>
 

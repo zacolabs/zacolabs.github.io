@@ -6,7 +6,8 @@
     const eight = document.currentScript?.dataset?.product === "8billion";
     const key = eight ? "8billion.search.v1" : "dayline.search.v1";
     const guide = location.pathname.startsWith("/guides/") ||
-      location.pathname.startsWith(eight ? "/8billion/ko/guides/" : "/dayline/ko/guides/");
+      ["ko", "en"].some(lang =>
+        location.pathname.startsWith("/" + (eight ? "8billion" : "dayline") + "/" + lang + "/guides/"));
     const ref = document.referrer && new URL(document.referrer);
     const query = new URLSearchParams(location.search);
     const paid = [...query.keys()].some(k =>

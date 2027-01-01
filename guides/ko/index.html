@@ -345,6 +345,10 @@ a:focus-visible { outline: 2px solid var(--fg); outline-offset: 5px; }
     .guide-index .wordmark { font-size:clamp(24px,7.5vw,34px); }
     .card-head { gap:10px; }
 }
+
+html[lang=en] .guide-index .cards { grid-template-columns:repeat(auto-fit,minmax(min(270px,100%),1fr)); }
+html[lang=en] .guide-index .card-title { margin-top:auto; padding-top:20px; }
+html[lang=en] .guide-index .card-body { margin-top:16px; }
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "CollectionPage", "name": "Zaco Labs 사용 가이드 — 앱 선택과 활용 방법", "url": "https://zacolabs.github.io/guides/ko/", "inLanguage": "ko"}</script></head>
 <body>
@@ -353,7 +357,7 @@ a:focus-visible { outline: 2px solid var(--fg); outline-offset: 5px; }
 <main class="guide-index"><a class="mark" href="/ko/" aria-label="Zaco Labs 홈"><img src="/zacolabs-assets/logo-256.webp" alt="" width="128" height="128"></a>
 <h1 class="wordmark">Zaco Labs 사용 가이드</h1>
 <p class="tagline">앱을 선택하기 전에 확인할 것과 일상에서 활용하는 방법을 정리합니다.</p>
-<nav class="guide-links" aria-label="제품별 가이드"><a class="back" href="/dayline/ko/guides/">Dayline 가이드 →</a><a class="back" href="/8billion/ko/guides/">8 Billion 가이드 →</a></nav>
+<nav class="guide-links" aria-label="제품별 가이드"><a class="back" href="/dayline/ko/guides/">Dayline 가이드 →</a><a class="back" href="/8billion/ko/guides/">8 Billion 가이드 →</a><a class="back" href="/guides/en/" lang="en">English →</a></nav>
 <div class="cards"><a class="card" href="/dayline/ko/guides/automatic-location-history-checklist/">
     <div class="card-head"><img class="card-ico" src="/zacolabs-assets/dayline_icon-104.webp" alt="" width="52" height="52">
         <div class="card-name"><strong>Dayline</strong><time class="kind" datetime="2026-12-30">2026-12-30</time></div>
