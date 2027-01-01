@@ -289,6 +289,7 @@ def page(d, langs, css, legal):
 
 {PAGE_SCRIPT}
 {dl.APP_LINK_SCRIPT}
+<script src="/dayline/search-visit.js"></script>
 </body>
 </html>
 '''
