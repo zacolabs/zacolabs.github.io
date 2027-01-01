@@ -3,7 +3,10 @@
 ## 제품 사용 가이드
 
 `/guides/ko/`는 한국어 앱 선택·사용 가이드다. 원문은 `scripts/guides/*.json`,
-생성기는 `scripts/guides.py`다. `python3 scripts/build.py`가 가이드와 사이트맵을
+생성기는 `scripts/guides.py`다. 회사 소개의 `scripts/style.css`와 한국어 글꼴을 공유하고
+목록과 본문의 추가 스타일은 `scripts/guides/style.css`에서 관리한다.
+공통 스타일을 바꾸면 가이드도 다시 생성한다. 가이드만 갱신할 때는 `python3 scripts/guides.py`를 실행한다.
+`python3 scripts/build.py`가 가이드와 사이트맵을
 함께 갱신한다. 생성 HTML은 직접 고치지 않는다. `python3 scripts/guides.py --check`로
 원문과 결과의 일치 여부, 출처·날짜·필수 항목을 검사한다. 본문은 HTML로 해석하지 않고
 이스케이프하므로 평문으로 작성한다. 자사 제품 안내라는 점과 근거 URL·확인 날짜를 표시한다.

@@ -4,7 +4,405 @@
 <meta name="robots" content="index,follow,max-image-preview:large"><link rel="canonical" href="https://zacolabs.github.io/guides/ko/">
 <meta property="og:type" content="article"><meta property="og:title" content="Zaco Labs 사용 가이드 — 앱 선택과 활용 방법"><meta property="og:description" content="이동 기록, 미션 알람, 집중 타이머 등 Zaco Labs 앱을 선택하고 활용할 때 확인할 기능과 한계를 제품 안내 및 출처와 함께 정리합니다."><meta property="og:url" content="https://zacolabs.github.io/guides/ko/">
 <meta property="og:image" content="https://zacolabs.github.io/zacolabs-assets/og-image-1200x630.png"><meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="/zacolabs-assets/logo-180.png"><style>body{margin:0;background:#faf9f6;color:#202020;font:18px/1.8 system-ui,sans-serif}main,header,footer{max-width:780px;margin:auto;padding:24px}a{color:#245d40}h1{font-size:clamp(1.9rem,5vw,2.7rem);line-height:1.3}h2{line-height:1.4;margin-top:2.3rem}article{background:white;padding:clamp(20px,4vw,40px);border:1px solid #deded8;border-radius:16px}li{margin:.6rem 0}.meta{font-size:.9rem;color:#60605a}.answer{border-left:4px solid #386a4d;padding:12px 18px;background:#f2f7ef}nav{display:flex;gap:24px;flex-wrap:wrap}footer{font-size:.9rem}</style>
+<meta name="theme-color" content="#0a0a0a"><link rel="apple-touch-icon" href="/zacolabs-assets/logo-180.png">
+<link rel="icon" href="/zacolabs-assets/logo-180.png"><style>:root {
+    --bg: #0a0a0a;
+    --bg-soft: #111113;
+    --line: #232326;
+    --fg: #f4f4f5;
+    --muted: #8a8a92;
+    --muted-2: #6a6a72;
+    --card: #131316;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif; /* 언어마다 달라 build.py 가 채운다 */
+    background: var(--bg);
+    color: var(--fg);
+    line-height: 1.65;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow-x: hidden;
+}
+a { color: inherit; text-decoration: none; }
+
+/* soft top glow */
+.glow {
+    position: fixed;
+    top: -40vh; left: 50%;
+    width: 120vh; height: 120vh;
+    transform: translateX(-50%);
+    background: radial-gradient(circle at center, rgba(255,255,255,0.06), rgba(255,255,255,0) 60%);
+    pointer-events: none;
+    z-index: 0;
+}
+
+main {
+    position: relative;
+    z-index: 1;
+    flex: 1;
+    width: 100%;
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 88px 24px 40px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+.mark {
+    width: 128px; height: 128px;
+    animation: rise 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+.mark img {
+    width: 100%; height: 100%;
+    display: block;
+}
+
+.wordmark {
+    margin-top: 28px;
+    font-size: clamp(34px, 8vw, 48px);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    animation: rise 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) 0.08s both;
+}
+.tagline {
+    margin-top: 14px;
+    font-size: clamp(12px, 3.7vw, 18px);
+    color: var(--muted);
+    text-wrap: balance;
+    animation: rise 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) 0.16s both;
+}
+
+.divider {
+    width: 40px; height: 1px;
+    background: var(--line);
+    margin: 40px 0;
+    animation: rise 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) 0.24s both;
+}
+
+.about {
+    font-size: 15.5px;
+    color: var(--muted);
+    animation: rise 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) 0.24s both;
+}
+
+.products {
+    margin-top: 52px;
+    width: 100%;
+    animation: rise 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) 0.32s both;
+}
+.products h2 {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--muted-2);
+    margin-bottom: 18px;
+}
+.cards {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    text-align: start;
+}
+.card {
+    display: flex;
+    flex-direction: column;
+    padding: 24px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    transition: border-color 0.2s ease;
+}
+.card:hover { border-color: #34343a; }
+.card-head {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+.card-ico {
+    flex: 0 0 auto;
+    width: 52px; height: 52px;
+    border-radius: 14px;
+    background: #1c1c20;
+    object-fit: cover;
+}
+.card-name { flex: 1; min-width: 0; }
+.card-name h3 { font-size: 18px; font-weight: 700; line-height: 1.3; letter-spacing: -0.01em; }
+.card-name .kind { font-size: 12.5px; color: var(--muted-2); }
+.card-more {
+    flex: 0 0 auto;
+    align-self: flex-start;
+    font-size: 13px;
+    color: var(--muted);
+    white-space: nowrap;
+}
+.card-more:hover { color: var(--fg); }
+.card-title {
+    margin-top: 20px;
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 1.45;
+}
+.card-body {
+    margin-top: 8px;
+    font-size: 14px;
+    color: var(--muted);
+}
+.card-actions {
+    margin-top: auto;
+    padding-top: 24px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+/* 카드가 좁아 두 버튼이 한 줄에 다 들어가지 않으면 글자를 자르지 않고 다음 줄로 내린다 */
+.badge {
+    flex: 1 1 0;
+    min-width: max-content;
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    padding: 9px 12px;
+    background: #000;
+    border: 1px solid #3a3a3c;
+    border-radius: 12px;
+    color: #fff;
+    transition: border-color 0.2s ease, transform 0.2s ease;
+}
+a.badge:hover { border-color: #6a6a6e; transform: translateY(-2px); }
+.badge-ico { width: 21px; height: 21px; flex: 0 0 auto; }
+.badge-txt { display: flex; flex-direction: column; line-height: 1.15; text-align: start; white-space: nowrap; }
+.badge-txt small { font-size: 9.5px; letter-spacing: 0.04em; text-transform: uppercase; color: #c7c7cc; }
+.badge-txt strong { font-size: 15px; font-weight: 600; letter-spacing: 0.01em; }
+/* 곧 나올 스토어: 링크 없는 버튼 자리 (점선 테두리, 흐린 글자) */
+.badge-soon { background: transparent; border-style: dashed; color: var(--muted); cursor: default; }
+.badge-soon .badge-txt small { color: var(--muted); }
+/* 실제 App Store 버튼과 너비를 같게 해, 다른 카드처럼 좁으면 Google Play 아래로 내려가게 한다 */
+.badge-size { height: 0; overflow: hidden; visibility: hidden; }
+
+/* 아직 스토어에 나가지 않은 앱: 버튼 자리에 둔다 */
+.soon {
+    display: inline-flex;
+    align-items: center;
+    padding: 9px 14px;
+    border: 1px dashed var(--line);
+    border-radius: 12px;
+    font-size: 13px;
+    color: var(--muted);
+}
+
+footer {
+    position: relative;
+    z-index: 1;
+    border-top: 1px solid var(--line);
+    padding: 28px 24px 40px;
+    text-align: center;
+    color: var(--muted-2);
+    font-size: 13px;
+}
+footer a { color: var(--muted); }
+footer a:hover { color: var(--fg); }
+footer .row { margin-top: 6px; }
+
+@keyframes rise {
+    from { opacity: 0; transform: translateY(14px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+@media (prefers-reduced-motion: reduce) {
+    * { animation: none !important; }
+}
+
+/* 한 줄에 셋, 좁으면 둘, 휴대폰은 하나 */
+@media (max-width: 960px) {
+    .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 720px) {
+    .cards { grid-template-columns: 1fr; }
+}
+
+/* ── mobile ────────────────────────────────── */
+@media (max-width: 600px) {
+    main { padding: 64px 20px 32px; }
+    .mark { width: 104px; height: 104px; }
+    .wordmark { margin-top: 22px; }
+    .divider { margin: 32px 0; }
+    .about { font-size: 14.5px; }
+    .products { margin-top: 40px; }
+    .card { padding: 20px; }
+}
+@media (max-width: 360px) {
+    .mark { width: 92px; height: 92px; }
+    .wordmark { font-size: 30px; }
+}
+
+/* 한국어는 어절 단위로만 끊는다. 한 줄 문구는 줄을 바꾸지 않는다 */
+:lang(ko) .about, :lang(ko) .card-title, :lang(ko) .card-body { word-break: keep-all; }
+:lang(ko) .tagline { white-space: nowrap; }
+
+/* ── 언어 메뉴 (두이레 LanguageMenu 와 같은 모양) ────────── */
+.top {
+    position: absolute;
+    top: 16px;
+    inset-inline-end: 20px;
+    z-index: 10;
+}
+.lang-menu { position: relative; }
+.lang-menu summary {
+    list-style: none;
+    cursor: pointer;
+    user-select: none;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    height: 36px;
+    padding: 0 12px;
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 999px;
+    font-size: 14px;
+    color: rgba(255,255,255,0.8);
+    white-space: nowrap;
+    transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+.lang-menu summary::-webkit-details-marker { display: none; }
+.lang-menu summary:hover { background: rgba(255,255,255,0.05); color: #fff; }
+.lang-menu[open] summary { border-color: rgba(255,255,255,0.25); background: rgba(255,255,255,0.08); color: #fff; }
+.lang-menu summary:focus-visible { outline: 2px solid rgba(255,255,255,0.6); outline-offset: 2px; }
+.lang-menu .globe { width: 18px; height: 18px; flex: none; }
+.lang-menu .chev { width: 16px; height: 16px; flex: none; transition: transform 0.2s ease; }
+.lang-menu[open] .chev { transform: rotate(180deg); }
+.lang-menu ul {
+    list-style: none;
+    position: absolute;
+    top: calc(100% + 8px);
+    inset-inline-end: 0;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 4px;
+    width: min(20rem, calc(100vw - 2.5rem));
+    max-height: min(72vh, 560px);
+    overflow-y: auto;
+    padding: 8px;
+    background: var(--bg-soft);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    box-shadow: 0 25px 50px -12px rgba(0,0,0,0.6);
+}
+.lang-menu li a {
+    display: block;
+    padding: 9px 12px;
+    border-radius: 12px;
+    font-size: 14.5px;
+    color: rgba(255,255,255,0.65);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+.lang-menu li a:hover { background: rgba(255,255,255,0.05); color: #fff; }
+.lang-menu li a[aria-current] { background: #fff; color: var(--bg); font-weight: 500; }
+@media (max-width: 600px) {
+    .top { top: 12px; inset-inline-end: 16px; }
+    .lang-menu ul { width: calc(100vw - 2rem); }
+}
+
+/* Extend the studio homepage theme for the Korean guide index and articles. */
+body { word-break: keep-all; overflow-wrap: anywhere; }
+a:focus-visible { outline: 2px solid var(--fg); outline-offset: 5px; }
+.back {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 36px;
+    padding: 0 14px;
+    border: 1px solid rgba(255,255,255,.14);
+    border-radius: 999px;
+    color: #d4d4d8;
+    font-size: 14px;
+}
+.back:hover { background: rgba(255,255,255,.05); color: white; }
+.guide-index .tagline { white-space: normal; color: #aaaab2; }
+.guide-index .card-name strong { display: block; font-size: 18px; line-height: 1.3; }
+.guide-index .card-name time.kind { display: block; color: #a0a0a9; }
+.guide-index .cards { width: 100%; grid-template-columns: repeat(2, minmax(0,1fr)); }
+.guide-index .card:only-child { grid-column: 1 / -1; width: min(100%, 680px); justify-self: center; }
+.guide-index .card-title { font-size: 20px; text-wrap: balance; }
+.guide-index .card-body { color: #aaaab2; font-size: 15px; line-height: 1.75; }
+.guide-index .card-more { align-self: center; }
+.meta, .card-more, footer, footer a { color: #a0a0a9; }
+.card:hover .card-more { color: var(--fg); }
+.guide-index, .reader { padding-bottom: 72px; }
+.reader { max-width: 780px; text-align: left; }
+.reader article, .reader section { width: 100%; }
+.reader header { text-align: center; }
+.reader header .card-ico { display: block; margin: 0 auto 12px; width: 64px; height: 64px; border-radius: 17px; }
+.reader header strong { font-size: 15px; }
+.reader h1 {
+    font-size: clamp(27px, 4.3vw, 40px);
+    letter-spacing: -.035em;
+    line-height: 1.38;
+    text-wrap: balance;
+    margin: 24px auto 16px;
+}
+.meta { font-size: 14px; }
+.reader .divider { margin-inline: auto; }
+.reader p, .reader li { font-size: 17px; line-height: 1.9; color: #c5c5cc; }
+.reader .answer { color: var(--fg); font-size: 19px; }
+.reader section { margin-top: 48px; }
+.reader h2 { font-size: clamp(20px, 3vw, 24px); letter-spacing: -.02em; line-height: 1.5; margin-bottom: 14px; }
+.reader p + p { margin-top: 14px; }
+.checklist { list-style: none; margin-top: 20px; }
+.checklist li { display: flex; gap: 14px; }
+.checklist li::before { content: '✓'; color: var(--fg); }
+.checklist li + li { padding-top: 14px; margin-top: 14px; border-top: 1px solid var(--line); }
+.product-link { margin-top: 44px; }
+.product-link .card-head::after { content: '→'; font-size: 21px; }
+.product-link .card-name { font-weight: 600; }
+.sources { border-top: 1px solid var(--line); padding-top: 30px; }
+.sources h2 { font-size: 18px; }
+.sources p, .sources li { font-size: 14px; color: #a3a3ad; }
+.sources ul { padding-left: 20px; margin: 16px 0 36px; }
+.sources li + li { margin-top: 10px; }
+.sources a { color: #dedee3; text-decoration: underline; text-underline-offset: 4px; }
+.sources a:hover { color: white; }
+@media (max-width: 720px) {
+    .guide-index .cards { grid-template-columns: 1fr; }
+    .guide-index .card-title { font-size: 18px; }
+    .guide-index .tagline { font-size: 15px; }
+    .guide-index .wordmark { font-size: clamp(24px, 7.5vw, 34px); }
+    .reader { padding-top: 80px; }
+    .reader section { margin-top: 36px; }
+    .reader .answer { font-size: 17px; }
+    .reader p, .reader li { font-size: 16px; }
+    .reader .meta, .reader .sources :is(p,li) { font-size: 13px; }
+    .reader .card-ico { width: 42px; height: 42px; border-radius: 11px; }
+    .card-head { gap: 10px; }
+}
+</style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "CollectionPage", "name": "Zaco Labs 사용 가이드 — 앱 선택과 활용 방법", "url": "https://zacolabs.github.io/guides/ko/", "inLanguage": "ko"}</script></head>
-<body><header><nav aria-label="주 메뉴"><a href="/ko/">Zaco Labs</a><a href="/guides/ko/">사용 가이드</a></nav></header>
-<main><article><h1>Zaco Labs 사용 가이드</h1><p>앱을 선택하기 전에 확인할 것과 일상에서 활용하는 방법을 정리합니다.</p><section><h2><a href="/guides/ko/automatic-location-history-checklist/">자동 이동 기록 앱 선택 기준: 저장 위치와 공유 범위 확인하기</a></h2><p>자동 이동 기록 앱을 고를 때 확인할 시작 방식, 이동수단 구분, 저장 위치, 공유 범위와 실제 기기 점검 순서를 Dayline 공식 안내를 바탕으로 정리합니다.</p><p class="meta">2026-12-30</p></section></article></main><footer>© Zaco Labs · 제품 기능과 지원 범위는 연결된 제품 페이지에서 확인하세요.</footer></body></html>
+<body>
+<div class="glow" aria-hidden="true"></div>
+<nav class="top" aria-label="주 메뉴"><a class="back" href="/ko/"><span aria-hidden="true">←</span>Zaco Labs 홈</a></nav>
+<main class="guide-index"><a class="mark" href="/ko/" aria-label="Zaco Labs 홈"><img src="/zacolabs-assets/logo-256.webp" alt="" width="128" height="128"></a>
+<h1 class="wordmark">Zaco Labs 사용 가이드</h1>
+<p class="tagline">앱을 선택하기 전에 확인할 것과 일상에서 활용하는 방법을 정리합니다.</p>
+<div class="divider"></div>
+<div class="cards"><a class="card" href="/guides/ko/automatic-location-history-checklist/">
+    <div class="card-head"><img class="card-ico" src="/zacolabs-assets/dayline_icon-104.webp" alt="" width="52" height="52">
+        <div class="card-name"><strong>Dayline</strong><time class="kind" datetime="2026-12-30">2026-12-30</time></div>
+        <span class="card-more">가이드 읽기 →</span>
+    </div>
+    <h2 class="card-title">자동 이동 기록 앱 선택 기준: 저장 위치와 공유 범위 확인하기</h2>
+    <p class="card-body">자동 이동 기록 앱을 고를 때 확인할 시작 방식, 이동수단 구분, 저장 위치, 공유 범위와 실제 기기 점검 순서를 Dayline 공식 안내를 바탕으로 정리합니다.</p>
+</a></div></main>
+<footer>
+    <div class="row"><a href="mailto:zaco.labs@gmail.com">zaco.labs@gmail.com</a> · <a href="/ko/">Zaco Labs 홈</a></div>
+    <div class="row">© <span id="year"></span> Zaco Labs. All rights reserved.</div>
+</footer>
+<script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+</body></html>

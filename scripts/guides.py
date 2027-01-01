@@ -11,7 +11,35 @@ ROOT = Path(__file__).resolve().parent.parent
 SOURCE = ROOT / 'scripts' / 'guides'
 SITE = 'https://zacolabs.github.io'
 ESC = lambda text: html.escape(str(text), quote=True)
-CSS = '''body{margin:0;background:#faf9f6;color:#202020;font:18px/1.8 system-ui,sans-serif}main,header,footer{max-width:780px;margin:auto;padding:24px}a{color:#245d40}h1{font-size:clamp(1.9rem,5vw,2.7rem);line-height:1.3}h2{line-height:1.4;margin-top:2.3rem}article{background:white;padding:clamp(20px,4vw,40px);border:1px solid #deded8;border-radius:16px}li{margin:.6rem 0}.meta{font-size:.9rem;color:#60605a}.answer{border-left:4px solid #386a4d;padding:12px 18px;background:#f2f7ef}nav{display:flex;gap:24px;flex-wrap:wrap}footer{font-size:.9rem}'''
+STUDIO = json.loads((ROOT / 'scripts/i18n/ko.json').read_text())
+CSS = (ROOT / 'scripts/style.css').read_text().replace('$FONT', STUDIO['font'])
+CSS += '\n' + (SOURCE / 'style.css').read_text()
+LOGO = '/zacolabs-assets/logo-256.webp'
+
+
+def product_info(a):
+    path = a['product']['url'].removeprefix(SITE + '/').split('/')[0]
+    return {
+        'dayline': ('Dayline', '/zacolabs-assets/dayline_icon-104.webp'),
+        '8billion': ('8 Billion', '/zacolabs-assets/8billion_icon-104.webp'),
+    }.get(path, ('Zaco Labs', LOGO))
+
+
+def icon(src):
+    return f'<img class="card-ico" src="{src}" alt="" width="52" height="52">'
+
+
+def guide_card(a):
+    name, image = product_info(a)
+    return f'''<a class="card" href="/guides/ko/{a['slug']}/">
+    <div class="card-head">{icon(image)}
+        <div class="card-name"><strong>{name}</strong><time class="kind" datetime="{a['published']}">{a['published']}</time></div>
+        <span class="card-more">가이드 읽기 →</span>
+    </div>
+    <h2 class="card-title">{ESC(a['title'])}</h2>
+    <p class="card-body">{ESC(a['description'])}</p>
+</a>'''
+
 
 def load():
     articles = []
@@ -36,27 +64,50 @@ def load():
 
 def shell(title, description, canonical, body, schema):
     data = json.dumps(schema, ensure_ascii=False).replace('<', '\\u003c')
+    listing = schema['@type'] == 'CollectionPage'
+    back, label = ('/ko/', 'Zaco Labs 홈') if listing else ('/guides/ko/', '사용 가이드')
+    layout = 'guide-index' if listing else 'reader'
     return f'''<!doctype html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{ESC(title)}</title><meta name="description" content="{ESC(description)}">
 <meta name="robots" content="index,follow,max-image-preview:large"><link rel="canonical" href="{canonical}">
 <meta property="og:type" content="article"><meta property="og:title" content="{ESC(title)}"><meta property="og:description" content="{ESC(description)}"><meta property="og:url" content="{canonical}">
 <meta property="og:image" content="{SITE}/zacolabs-assets/og-image-1200x630.png"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0a0a0a"><link rel="apple-touch-icon" href="/zacolabs-assets/logo-180.png">
 <link rel="icon" href="/zacolabs-assets/logo-180.png"><style>{CSS}</style>
 <script type="application/ld+json">{data}</script></head>
-<body><header><nav aria-label="주 메뉴"><a href="/ko/">Zaco Labs</a><a href="/guides/ko/">사용 가이드</a></nav></header>
-<main>{body}</main><footer>© Zaco Labs · 제품 기능과 지원 범위는 연결된 제품 페이지에서 확인하세요.</footer></body></html>
+<body>
+<div class="glow" aria-hidden="true"></div>
+<nav class="top" aria-label="주 메뉴"><a class="back" href="{back}"><span aria-hidden="true">←</span>{label}</a></nav>
+<main class="{layout}">{body}</main>
+<footer>
+    <div class="row"><a href="mailto:zaco.labs@gmail.com">zaco.labs@gmail.com</a> · <a href="/ko/">Zaco Labs 홈</a></div>
+    <div class="row">© <span id="year"></span> Zaco Labs. {ESC(STUDIO['rights'])}</div>
+</footer>
+<script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+</body></html>
 '''
 
 def article(a):
     url = f"{SITE}/guides/ko/{a['slug']}/"
-    sections = ''.join(f"<section><h2>{ESC(s['heading'])}</h2>" + ''.join(f'<p>{ESC(p)}</p>' for p in s['paragraphs']) + ('<ul>' + ''.join(f'<li>{ESC(v)}</li>' for v in s.get('checklist', [])) + '</ul>' if s.get('checklist') else '') + '</section>' for s in a['sections'])
+    sections = ''.join(f"<section><h2>{ESC(s['heading'])}</h2>" + ''.join(f'<p>{ESC(p)}</p>' for p in s['paragraphs']) + ('<ul class="card checklist">' + ''.join(f'<li>{ESC(v)}</li>' for v in s.get('checklist', [])) + '</ul>' if s.get('checklist') else '') + '</section>' for s in a['sections'])
     sources = ''.join(f'<li><a href="{ESC(s["url"])}">{ESC(s["title"])}</a> — {ESC(s["supports"])} (확인: {s["checked"]})</li>' for s in a['sources'])
     cta = a['product']
     assert cta['url'].startswith(SITE + '/'), 'CTA outside site'
-    body = f'''<article><h1>{ESC(a['title'])}</h1><p class="meta">Zaco Labs 편집 · 게시 {a['published']} · 수정 {a['updated']}</p>
-<p class="answer">{ESC(a['answer'])}</p>{sections}<section><h2>제품에서 직접 확인하기</h2><p><a href="{ESC(cta['url'])}">{ESC(cta['label'])}</a></p></section>
-<section><h2>출처와 확인 범위</h2><p>이 글은 Zaco Labs가 자사 제품 안내를 바탕으로 작성했습니다. 독립적인 성능 비교나 모든 기기의 동작을 검증한 결과는 아닙니다.</p><ul>{sources}</ul></section></article>'''
+    name, image = product_info(a)
+    body = f'''<article>
+<header>{icon(image)}<strong>{name}</strong>
+<h1 class="wordmark">{ESC(a['title'])}</h1>
+<div class="meta">Zaco Labs 편집 · 게시 {a['published']} · 수정 {a['updated']}</div>
+<div class="divider"></div></header>
+<p class="answer">{ESC(a['answer'])}</p>
+{sections}
+<a class="card product-link" href="{ESC(cta['url'])}">
+    <span class="card-head">{icon(image)}<span class="card-name">{ESC(cta['label'])}</span></span>
+</a>
+<section class="sources"><h2>출처와 확인 범위</h2><p>이 글은 Zaco Labs가 자사 제품 안내를 바탕으로 작성했습니다. 독립적인 성능 비교나 모든 기기의 동작을 검증한 결과는 아닙니다.</p><ul>{sources}</ul></section>
+<a class="back" href="/guides/ko/">← 사용 가이드 목록</a>
+</article>'''
     schema = {'@context': 'https://schema.org', '@type': 'Article', 'headline': a['title'], 'description': a['description'], 'datePublished': a['published'], 'dateModified': a['updated'], 'mainEntityOfPage': url, 'inLanguage': 'ko', 'author': {'@type': 'Organization', 'name': 'Zaco Labs', 'url': SITE + '/ko/'}, 'publisher': {'@type': 'Organization', 'name': 'Zaco Labs', 'url': SITE}, 'citation': [s['url'] for s in a['sources']]}
     if cta['url'].startswith(SITE + '/dayline/'):
         body += '\n<script src="/dayline/search-visit.js"></script>'
@@ -70,8 +121,12 @@ def outputs():
     for a in articles: out[f"guides/ko/{a['slug']}/index.html"] = article(a)
     title = 'Zaco Labs 사용 가이드 — 앱 선택과 활용 방법'
     desc = '이동 기록, 미션 알람, 집중 타이머 등 Zaco Labs 앱을 선택하고 활용할 때 확인할 기능과 한계를 제품 안내 및 출처와 함께 정리합니다.'
-    cards = ''.join(f'<section><h2><a href="/guides/ko/{a["slug"]}/">{ESC(a["title"])}</a></h2><p>{ESC(a["description"])}</p><p class="meta">{a["published"]}</p></section>' for a in articles)
-    body = f'<article><h1>Zaco Labs 사용 가이드</h1><p>앱을 선택하기 전에 확인할 것과 일상에서 활용하는 방법을 정리합니다.</p>{cards}</article>'
+    cards = '\n'.join(guide_card(a) for a in articles)
+    body = f'''<a class="mark" href="/ko/" aria-label="Zaco Labs 홈"><img src="{LOGO}" alt="" width="128" height="128"></a>
+<h1 class="wordmark">Zaco Labs 사용 가이드</h1>
+<p class="tagline">앱을 선택하기 전에 확인할 것과 일상에서 활용하는 방법을 정리합니다.</p>
+<div class="divider"></div>
+<div class="cards">{cards}</div>'''
     schema = {'@context': 'https://schema.org', '@type': 'CollectionPage', 'name': title, 'url': SITE + '/guides/ko/', 'inLanguage': 'ko'}
     out['guides/ko/index.html'] = shell(title, desc, SITE + '/guides/ko/', body, schema)
     return out

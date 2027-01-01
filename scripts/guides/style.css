@@ -1,0 +1,72 @@
+/* Extend the studio homepage theme for the Korean guide index and articles. */
+body { word-break: keep-all; overflow-wrap: anywhere; }
+a:focus-visible { outline: 2px solid var(--fg); outline-offset: 5px; }
+.back {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 36px;
+    padding: 0 14px;
+    border: 1px solid rgba(255,255,255,.14);
+    border-radius: 999px;
+    color: #d4d4d8;
+    font-size: 14px;
+}
+.back:hover { background: rgba(255,255,255,.05); color: white; }
+.guide-index .tagline { white-space: normal; color: #aaaab2; }
+.guide-index .card-name strong { display: block; font-size: 18px; line-height: 1.3; }
+.guide-index .card-name time.kind { display: block; color: #a0a0a9; }
+.guide-index .cards { width: 100%; grid-template-columns: repeat(2, minmax(0,1fr)); }
+.guide-index .card:only-child { grid-column: 1 / -1; width: min(100%, 680px); justify-self: center; }
+.guide-index .card-title { font-size: 20px; text-wrap: balance; }
+.guide-index .card-body { color: #aaaab2; font-size: 15px; line-height: 1.75; }
+.guide-index .card-more { align-self: center; }
+.meta, .card-more, footer, footer a { color: #a0a0a9; }
+.card:hover .card-more { color: var(--fg); }
+.guide-index, .reader { padding-bottom: 72px; }
+.reader { max-width: 780px; text-align: left; }
+.reader article, .reader section { width: 100%; }
+.reader header { text-align: center; }
+.reader header .card-ico { display: block; margin: 0 auto 12px; width: 64px; height: 64px; border-radius: 17px; }
+.reader header strong { font-size: 15px; }
+.reader h1 {
+    font-size: clamp(27px, 4.3vw, 40px);
+    letter-spacing: -.035em;
+    line-height: 1.38;
+    text-wrap: balance;
+    margin: 24px auto 16px;
+}
+.meta { font-size: 14px; }
+.reader .divider { margin-inline: auto; }
+.reader p, .reader li { font-size: 17px; line-height: 1.9; color: #c5c5cc; }
+.reader .answer { color: var(--fg); font-size: 19px; }
+.reader section { margin-top: 48px; }
+.reader h2 { font-size: clamp(20px, 3vw, 24px); letter-spacing: -.02em; line-height: 1.5; margin-bottom: 14px; }
+.reader p + p { margin-top: 14px; }
+.checklist { list-style: none; margin-top: 20px; }
+.checklist li { display: flex; gap: 14px; }
+.checklist li::before { content: '✓'; color: var(--fg); }
+.checklist li + li { padding-top: 14px; margin-top: 14px; border-top: 1px solid var(--line); }
+.product-link { margin-top: 44px; }
+.product-link .card-head::after { content: '→'; font-size: 21px; }
+.product-link .card-name { font-weight: 600; }
+.sources { border-top: 1px solid var(--line); padding-top: 30px; }
+.sources h2 { font-size: 18px; }
+.sources p, .sources li { font-size: 14px; color: #a3a3ad; }
+.sources ul { padding-left: 20px; margin: 16px 0 36px; }
+.sources li + li { margin-top: 10px; }
+.sources a { color: #dedee3; text-decoration: underline; text-underline-offset: 4px; }
+.sources a:hover { color: white; }
+@media (max-width: 720px) {
+    .guide-index .cards { grid-template-columns: 1fr; }
+    .guide-index .card-title { font-size: 18px; }
+    .guide-index .tagline { font-size: 15px; }
+    .guide-index .wordmark { font-size: clamp(24px, 7.5vw, 34px); }
+    .reader { padding-top: 80px; }
+    .reader section { margin-top: 36px; }
+    .reader .answer { font-size: 17px; }
+    .reader p, .reader li { font-size: 16px; }
+    .reader .meta, .reader .sources :is(p,li) { font-size: 13px; }
+    .reader .card-ico { width: 42px; height: 42px; border-radius: 11px; }
+    .card-head { gap: 10px; }
+}
