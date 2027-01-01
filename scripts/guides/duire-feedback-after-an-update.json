@@ -38,24 +38,24 @@
   ],
   "product": {
     "label": "Explore DUIRE closed testing",
-    "url": "https://www.duire.kr/en"
+    "url": "https://duire.app/en"
   },
   "sources": [
     {
       "title": "DUIRE service overview",
-      "url": "https://www.duire.kr/en",
+      "url": "https://duire.app/en",
       "supports": "Describes progress notifications, daily runs and automatic updates.",
       "checked": "2027-01-01"
     },
     {
       "title": "Sample test report",
-      "url": "https://www.duire.kr/en/report/sample",
+      "url": "https://duire.app/en/report/sample",
       "supports": "Illustrates device records, version history and possible crashes.",
       "checked": "2027-01-01"
     },
     {
       "title": "What the final report contains",
-      "url": "https://www.duire.kr/en/blog/test-report",
+      "url": "https://duire.app/en/blog/test-report",
       "supports": "Explains how the report summarizes automated runs. The customer comments above describe the service separately.",
       "checked": "2027-01-01"
     },

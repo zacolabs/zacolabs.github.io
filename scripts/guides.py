@@ -31,7 +31,7 @@ PRODUCTS = {
 ENGLISH = {
     'dayline': ('Dayline', SITE + '/dayline/en/', 'Explore automatic location history, route tracking and privacy on your phone.'),
     '8billion': ('8 Billion', SITE + '/8billion/?lang=en', 'Learn how choices, careers and different eras shape a simulated life.'),
-    'duire': ('DUIRE', 'https://www.duire.kr/en', 'Plan a Google Play closed test, invite testers and prepare for production access.'),
+    'duire': ('DUIRE', 'https://duire.app/en', 'Plan a Google Play closed test, invite testers and prepare for production access.'),
 }
 EN_FONT = json.loads((ROOT / 'scripts/i18n/en.json').read_text())['font']
 # Only previously published URLs need redirects. New guides have one URL.

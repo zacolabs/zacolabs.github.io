@@ -6,7 +6,7 @@
 영문 목록은 `/guides/en/`, 본문은 `/<제품>/en/guides/<slug>/`에 생성한다.
 첫 글 발행 전에는 제품 소개로 안내한다. 허용된 영문 product.url은
 `https://zacolabs.github.io/dayline/en/`, `https://zacolabs.github.io/8billion/?lang=en`,
-`https://www.duire.kr/en`이다. DUIRE 원문도 이 저장소에만 발행한다.
+`https://duire.app/en`이다. DUIRE 원문도 이 저장소에만 발행한다.
 
 `/guides/ko/`는 한국어 앱 선택·사용 가이드다. 원문은 `scripts/guides/*.json`,
 생성기는 `scripts/guides.py`다. 회사 소개의 `scripts/style.css`와 한국어 글꼴을 공유하고
@@ -37,7 +37,7 @@
 - `index.html` · `<언어>/index.html` — 회사 소개 페이지. **`scripts/build.py` 가 만든다 — 직접 고치지 말 것.** 영어는 도메인 맨 앞(`/`), 다른 17개 언어는 `/ko/` · `/ja/` … 에 둔다 (언어 목록은 waky-landing 과 같다). 옛 `/en/` 은 `/` 로 넘긴다
   - 문구는 `scripts/i18n/<언어>.json`, 모양은 `scripts/style.css` 에서 고치고 `python3 scripts/build.py` 를 돌린다. `sitemap.xml` 도 같이 다시 쓴다
   - `/` 로 온 사람의 언어: ① 오른쪽 위 언어 메뉴(두이레와 같은 모양)로 고른 언어(`localStorage` 의 `zacolabs-lang`) ② 없으면 접속 지역 — 정적 호스팅이라 IP 를 볼 수 없어 기기 시간대로 가린다(`build.py` `TZ_LANG`) ③ 모르면 영어. 검색 로봇은 옮기지 않는다
-  - Waky 자세히 보기는 그 언어 랜딩으로 건다. 두이레는 한국어 · 영어뿐이라 한국어가 아니면 `duire.kr/en` 으로 보낸다
+  - Waky 자세히 보기는 그 언어 랜딩으로 건다. 두이레는 한국어 · 영어뿐이라 한국어가 아니면 `duire.app/en` 으로 보낸다
   - Dayline 자세히 보기는 그 언어의 랜딩(`/dayline/<언어>/`)으로 걸고, 그 언어의 랜딩이 아직 없으면 영어로 건다
   - Dayline 카드의 스토어 버튼은 랜딩과 같은 주소를 쓴다 (`dayline_landing.py` 의 `PLAY` · `APPLE_ID`). 주소가 있는 스토어의 버튼만 나온다
   - 냥반장 카드에는 Google Play · App Store 버튼이 나온다 — Google Play 버튼은 안드로이드에서 앱을 먼저 연다(`catcaptain://open`). Cat in Room 카드에는 Google Play · App Store 버튼이, 8 Billion 카드에는 지금은 Google Play 버튼만 나온다(App Store 주소는 Apple ID 를 알게 되면 넣는다). Still Breathing 카드에는 Google Play와 App Store 버튼이 나온다. 8 Billion의 자세히 보기는 한국어·일본어·중국어 간체·번체는 해당 언어의 `/8billion/<언어>/`, 다른 언어는 영어 `/8billion/`로 연결한다. 냥반장의 자세히 보기는 모든 언어에서 한국어 랜딩 `/catcaptain/` 으로 건다. Cat in Room은 아직 따로 랜딩이 없다. 냥반장의 스토어 주소는 `catcaptain_landing.py` 의 `PLAY` · `APPLE`, Cat in Room 은 `build.py` 의 `CATINROOM_…`, 8 Billion 은 `eightbillion_landing.py` 의 `PLAY` · `APPLE_ID`(랜딩과 같이 쓴다), Still Breathing 은 `build.py`의 `STILLBREATHING_…`에서 관리한다. Still Breathing 의 아이콘은 `zombie_shooting` `assets/ui/app_icon.png` 를 줄인 것이다. 냥반장은 한국에서만 서비스해 한국어가 아닌 페이지에서는 이름을 Cat Captain 으로 쓰고 종류에 "한국 전용"을 붙인다(`catcaptain_kind`). 문구는 Cat in Room 이 App Store 등록정보의 부제 · 홍보 문구, 냥반장 · 8 Billion 은 스토어 등록정보(한국어 · 영어)를 옮긴 것이고, Still Breathing 은 `zombie_shooting` 의 README · 스토리 문서로 쓴 것이다

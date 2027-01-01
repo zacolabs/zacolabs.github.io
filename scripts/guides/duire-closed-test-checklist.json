@@ -43,7 +43,7 @@
   ],
   "product": {
     "label": "Check whether DUIRE can install your app",
-    "url": "https://www.duire.kr/en"
+    "url": "https://duire.app/en"
   },
   "sources": [
     {
@@ -54,19 +54,19 @@
     },
     {
       "title": "How DUIRE works",
-      "url": "https://www.duire.kr/en",
+      "url": "https://duire.app/en",
       "supports": "Tester group, device checks and automatic updates",
       "checked": "2027-01-01"
     },
     {
       "title": "DUIRE service details",
-      "url": "https://www.duire.kr/en/pricing",
+      "url": "https://duire.app/en/pricing",
       "supports": "Daily screenshots, notifications and version history",
       "checked": "2027-01-01"
     },
     {
       "title": "Inside a DUIRE test report",
-      "url": "https://www.duire.kr/en/blog/test-report",
+      "url": "https://duire.app/en/blog/test-report",
       "supports": "What automated runs can tell you",
       "checked": "2027-01-01"
     },
