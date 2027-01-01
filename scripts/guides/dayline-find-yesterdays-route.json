@@ -1,0 +1,56 @@
+{
+  "slug": "dayline-find-yesterdays-route",
+  "language": "en",
+  "title": "How to find yesterday’s walking route in Dayline",
+  "description": "Find a past walk in Dayline using History, the map and the timeline. Learn how to spot a route when you can’t remember the date.",
+  "published": "2027-01-01",
+  "updated": "2027-01-01",
+  "answer": "Open History, select yesterday’s date, and switch to the map. If Dayline recorded your walk, you can follow the line over the streets you took. If you also drove or cycled that day, use the line’s color and the timeline to find the stretch you walked.",
+  "sections": [
+    {
+      "heading": "Start with a place you remember",
+      "paragraphs": [
+        "Say you took a shortcut through a park on your way home. You remember passing a café, but you can’t remember which gate you used. Find the café or a nearby intersection on the map and follow the line toward the park. The grid view shows the shape of your walk. The map gives you the streets you need to retrace it."
+      ]
+    },
+    {
+      "heading": "Separate the walk from the rest of your day",
+      "paragraphs": [
+        "Dayline draws a single line for the day. Its color changes with the type of movement Dayline detects. If you drove to the park and walked from the parking lot, look for the change from driving to walking.",
+        "If you passed the same spot twice, check the timeline to put the two visits in order. The same loop can look identical on the map whether you walked it before lunch or on your way home."
+      ]
+    },
+    {
+      "heading": "Find a walk when you’ve forgotten the date",
+      "paragraphs": [
+        "Open the month in History. Each day with recorded movement has a miniature route. If you remember a loop around a lake, scan the weekends for that shape and open the likely dates. Check the map for the lake to confirm your match.",
+        "To compare several walks, switch the calendar to the paths view. It brings the month’s routes together on one card. Return to the individual day when you need the timeline."
+      ]
+    },
+    {
+      "heading": "What if yesterday is blank?",
+      "paragraphs": [
+        "First check the date. If today is the first of the month, go back one month. Then check the phone you carried on the walk. Dayline stores movement records on the device.",
+        "For your next walk, open your phone’s settings and find Dayline’s location access. To record walks while the app is closed, choose Always on iPhone or Allow all the time on Android. After a short walk, open History and check today’s route. This setting won’t bring back a walk that wasn’t recorded."
+      ]
+    }
+  ],
+  "product": {
+    "label": "Explore Dayline",
+    "url": "https://zacolabs.github.io/dayline/en/"
+  },
+  "sources": [
+    {
+      "title": "Dayline features and FAQ",
+      "url": "https://zacolabs.github.io/dayline/en/",
+      "supports": "Covers History, the monthly paths view, movement colors and background recording.",
+      "checked": "2027-01-01"
+    },
+    {
+      "title": "Dayline privacy policy",
+      "url": "https://zacolabs.github.io/dayline/privacy.en.html",
+      "supports": "Explains how movement records are stored.",
+      "checked": "2027-01-01"
+    }
+  ]
+}

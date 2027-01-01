@@ -1,0 +1,355 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dayline guides</title><meta name="description" content="Explore automatic location history, route tracking and privacy on your phone.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://zacolabs.github.io/dayline/en/guides/">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Dayline"><meta property="og:locale" content="en_US">
+<meta property="og:title" content="Dayline guides"><meta property="og:description" content="Explore automatic location history, route tracking and privacy on your phone.">
+<meta property="og:url" content="https://zacolabs.github.io/dayline/en/guides/"><meta property="og:image" content="https://zacolabs.github.io/dayline/assets/og-en.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/zacolabs-assets/dayline_icon.png"><link rel="apple-touch-icon" href="/zacolabs-assets/dayline_icon.png">
+<style>
+    /* 구성은 Waky 랜딩(waky-landing scripts/landing/style.css)과 같고, 모양은 Dayline 앱의 것이다
+       (dayline-ios DesignSystem/PopLook.swift): 검은 테두리와 오른쪽 아래로 떨어지는 딱딱한 그림자의
+       흰 카드, 숫자는 Do Hyeon. 앱의 노란 바탕은 페이지 전체에 깔면 너무 세서, 페이지는 흰색으로 두고
+       노랑은 앱 화면 안과 버튼에만 쓴다. 앱에 다크 모드가 없듯 여기도 밝은 모양 하나다. */
+    @font-face { font-family:"Do Hyeon Numbers"; font-display:swap;
+        /* 숫자와 km 만 잘라 낸 것 (0-9 . , k m i). Do Hyeon, SIL OFL. */
+        src:url("/dayline/assets/fonts/dohyeon-numbers.woff2") format("woff2"); }
+    :root {
+        color-scheme:light;
+        --page:#fff; --yellow:#FFD84A; --ink:#111113; --muted:#3F3F45; --card:#fff; --block:#FFF9E0; --grid:#EBDDA6;
+        --divider:rgba(17,17,19,.16);
+        --walk:#00C97B; --run:#FF7A5C; --cycle:#B39DFF; --car:#6FC1FF;
+        --edge:2.5px; --radius:16px;
+        --font:-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    html { -webkit-text-size-adjust:100%; scroll-behavior:smooth; background:var(--page); }
+    body {
+        font-family:var(--font);
+        background:var(--page); color:var(--ink); line-height:1.7;
+        -webkit-font-smoothing:antialiased; overflow-x:hidden;
+    }
+    a { color:inherit; text-decoration:none; }
+    img { max-width:100%; height:auto; display:block; }
+    .wrap { width:100%; max-width:1060px; margin:0 auto; padding:0 24px; }
+    /* 앱의 카드: 채우고, 검은 테두리를 두르고, 그림자는 번지지 않고 그대로 떨어진다 */
+    .feature-list li, .steps li, .faq-list, .hero-art .art, .day-card, .shot::before {
+        border:var(--edge) solid var(--ink); box-shadow:4px 4px 0 var(--ink); }
+
+    /* 헤더 */
+    header.site { border-bottom:var(--edge) solid var(--ink); background:var(--page);
+        position:sticky; top:0; z-index:20; }
+    header.site .wrap { display:flex; align-items:center; justify-content:space-between; height:64px; }
+    .brand { display:flex; align-items:center; gap:10px; font-weight:800; font-size:19px; letter-spacing:-.02em; }
+    .brand img { width:32px; height:32px; border-radius:9px; border:2px solid var(--ink); }
+    .langs { display:flex; flex-wrap:wrap; gap:4px; font-size:13px; }
+    .langs a { padding:5px 10px; border-radius:999px; color:var(--muted); }
+    .langs a:hover { background:rgba(17,17,19,.1); color:var(--ink); }
+    .langs a.on { background:var(--ink); color:#fff; }
+
+    /* 헤더 언어 드롭다운 (JS 없이 details 로 동작) */
+    .lang-menu { position:relative; font-size:13px; }
+    .lang-menu summary { list-style:none; cursor:pointer; display:flex; align-items:center; gap:6px;
+        padding:5px 12px; border:2px solid var(--ink); border-radius:999px;
+        background:var(--card); color:var(--ink); font-weight:600; white-space:nowrap; }
+    .lang-menu summary::-webkit-details-marker { display:none; }
+    .lang-menu summary:hover { background:var(--block); }
+    .lang-menu .globe { width:15px; height:15px; flex:none; }
+    .lang-menu summary::after { content:""; width:6px; height:6px; margin-top:-3px;
+        /* 회전시켜 만든 ⌄ 모양이라 방향과 무관 — RTL 에서 뒤집히면 안 된다 */
+        border-right:2px solid currentColor; border-bottom:2px solid currentColor;
+        transform:rotate(45deg); }
+    .lang-menu ul { list-style:none; position:absolute; top:calc(100% + 10px); inset-inline-end:0;
+        z-index:30; display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:2px;
+        width:max-content; min-width:250px; max-height:min(70vh, 480px); overflow:auto; padding:6px;
+        background:var(--card); border:var(--edge) solid var(--ink); border-radius:14px;
+        box-shadow:4px 4px 0 var(--ink); }
+    .lang-menu li a { display:block; padding:7px 10px; border-radius:8px; color:var(--muted); white-space:nowrap; }
+    .lang-menu li a:hover { background:var(--block); color:var(--ink); }
+    .lang-menu li a[aria-current] { background:var(--ink); color:#fff; }
+
+    /* 히어로 */
+    .hero { display:grid; grid-template-columns:1fr 1.02fr; gap:48px; align-items:center;
+        padding:76px 0 72px; }
+    .eyebrow { font-size:13px; font-weight:800; letter-spacing:.08em; text-transform:uppercase;
+        color:var(--ink); margin-bottom:14px; }
+    h1 { font-size:clamp(34px,5.2vw,54px); line-height:1.22; letter-spacing:-.03em; font-weight:800; }
+    .lede { margin-top:20px; font-size:17.5px; color:var(--muted); max-width:34em; }
+    .note { margin-top:16px; font-size:13.5px; color:var(--muted); }
+    /* 그림은 앱의 선 보기처럼 크림색 격자 판이다. 먹선 그림을 판에 곱해 얹고, 그 위에 색 선(.trail)을 얹는다
+       — 그림의 색은 이 선뿐이다. */
+    .art { position:relative; background:var(--block); overflow:hidden; }
+    .art img { width:100%; mix-blend-mode:multiply; }
+    .art .trail { position:absolute; inset:0; width:100%; height:100%; }
+    .hero-art .art { max-width:520px; margin-inline-start:auto; border-radius:26px; box-shadow:6px 6px 0 var(--ink); }
+
+    /* 화면에 들어오면(.in) 선이 구간 순서대로 같은 빠르기로 그려진다. 구간마다 때(--d)와 시간(--t)을 받는다.
+       .anim 은 머리의 스크립트가 켠다 — 없으면 처음부터 다 그려진 채다. */
+    .anim [data-inview] .leg { stroke-dasharray:1 2; stroke-dashoffset:1; opacity:0; }
+    .anim [data-inview] .pin { opacity:0; transform-box:fill-box; transform-origin:center; }
+    .anim .in .leg { animation:line-draw var(--t) var(--d) linear forwards; }
+    .anim .in .pin { animation:line-pop .35s var(--d, 0s) ease-out forwards; }
+    @keyframes line-draw { from { stroke-dashoffset:1; opacity:1; } to { stroke-dashoffset:0; opacity:1; } }
+    @keyframes line-pop { from { opacity:0; transform:scale(.3); } to { opacity:1; transform:scale(1); } }
+
+    /* 스토어 배지: 앱의 버튼처럼 검정에 흰 글자 */
+    .stores { display:flex; flex-wrap:wrap; gap:12px; margin-top:30px; }
+    .badge { direction:ltr; display:inline-flex; align-items:center; gap:11px; padding:11px 20px;
+        border-radius:14px; background:var(--ink); color:#fff; border:var(--edge) solid var(--ink);
+        transition:transform .15s ease; }
+    a.badge:hover { transform:translate(-2px, -2px); }
+    .badge-ico { width:22px; height:22px; flex:none; }
+    .badge-txt { display:flex; flex-direction:column; line-height:1.15; text-align:left; }
+    .badge-txt small { font-size:10px; opacity:.72; letter-spacing:.04em; }
+    .badge-txt strong { font-size:15.5px; font-weight:600; letter-spacing:-.01em; }
+    /* 아직 주소가 없는 스토어 */
+    .badge-soon { background:transparent; color:var(--muted); border-style:dashed; cursor:default; }
+    .badge-soon .badge-txt small { opacity:1; color:var(--ink); font-weight:700; letter-spacing:.02em; }
+
+    /* 섹션 공통 */
+    section { padding:72px 0; }
+    section + section { border-top:var(--edge) solid var(--divider); }
+    h2 { font-size:clamp(25px,3.4vw,34px); line-height:1.3; letter-spacing:-.025em; font-weight:800; }
+    .section-lede { margin-top:14px; font-size:16.5px; color:var(--muted); max-width:36em; }
+
+    /* 기능 */
+    .feature-wrap { display:grid; grid-template-columns:1.15fr .85fr; gap:52px;
+        align-items:start; margin-top:44px; }
+    .feature-list { list-style:none; display:grid; gap:16px; }
+    .feature-list li { background:var(--card); border-radius:var(--radius); padding:22px 24px; }
+    .feature-list h3 { font-size:17px; font-weight:700; letter-spacing:-.015em;
+        display:flex; align-items:center; gap:10px; }
+    /* 선의 한 토막 — 이동수단의 네 가지 색 */
+    .feature-list h3::before { content:""; width:20px; height:10px; border-radius:5px;
+        background:var(--walk); border:2px solid var(--ink); flex:none; }
+    .feature-list li:nth-child(2) h3::before { background:var(--run); }
+    .feature-list li:nth-child(3) h3::before { background:var(--cycle); }
+    .feature-list li:nth-child(4) h3::before { background:var(--car); }
+    /* 다섯째는 모두의 선: 이동수단이 아니라 앱의 노랑 */
+    .feature-list li:nth-child(5) h3::before { background:var(--yellow); }
+    .feature-list p { margin-top:8px; font-size:15px; color:var(--muted); }
+    /* 앱 화면: 전화기 테두리 안에 앱의 노란 바탕과 카드 셋. 테두리의 윗선을 왼쪽 첫 카드의 윗선에 맞춘다. */
+    .shot { position:relative; padding:26px 0 0; }
+    .shot::before { content:""; position:absolute; inset:0 4% 44px 4%; border-width:3.5px;
+        background:var(--yellow); border-radius:34px; box-shadow:6px 6px 0 var(--ink); z-index:0; }
+    /* 크기는 글자 크기 12px 를 바탕으로 em 으로 적는다 — 좁은 화면에서는 글자 크기만 줄인다 */
+    .day { position:relative; z-index:1; width:23em; max-width:100%; margin:0 auto; font-size:12px; line-height:1.2;
+        display:grid; gap:1em; text-align:start; }
+    .day-card { background:var(--card); border-radius:1.17em; box-shadow:.25em .25em 0 var(--ink); }
+    .day-total { padding:1em 1.25em .9em; }
+    .day-total p:first-child { display:flex; align-items:baseline; gap:.35em; }
+    .day-total b { font-family:"Do Hyeon Numbers", var(--font); font-size:3.4em; font-weight:400; line-height:1;
+        font-variant-numeric:tabular-nums; }
+    .day-total b + span { font-family:"Do Hyeon Numbers", var(--font); font-size:1.5em; }
+    .day-sub { margin-top:.35em; font-size:1em; font-weight:500; color:var(--muted); white-space:nowrap; }
+    .day-path { background:var(--block); overflow:hidden; }
+    .day-canvas { display:block; width:100%; height:auto; }
+    .day-stats { padding:1em 1.1em .95em; }
+    /* 막대: 검은 테두리 안에 이동수단의 색이 거리만큼씩 */
+    .day-bar { display:flex; gap:2px; height:.95em; padding:2px; border:2px solid var(--ink); border-radius:999px;
+        background:var(--ink); overflow:hidden; }
+    .day-bar i { border-radius:2px; transform-origin:0 50%; }
+    .day-bar i:first-child { border-start-start-radius:999px; border-end-start-radius:999px; }
+    .day-bar i:last-child { border-start-end-radius:999px; border-end-end-radius:999px; }
+    [dir="rtl"] .day-bar i { transform-origin:100% 50%; }
+    /* 이동수단마다: 색 원 안의 아이콘, 그 아래에 거리와 시간 */
+    .day-modes { display:grid; grid-template-columns:repeat(4, minmax(0, 1fr)); gap:.3em; margin-top:1em; text-align:center; }
+    .day-mode { display:flex; flex-direction:column; align-items:center; min-width:0; }
+    .day-mode i { display:flex; align-items:center; justify-content:center; width:2.7em; height:2.7em;
+        border:2px solid var(--ink); border-radius:50%; }
+    .day-mode svg { width:1.6em; height:1.6em; }
+    .day-mode b { margin-top:.4em; font-family:"Do Hyeon Numbers", var(--font); font-size:1.55em; font-weight:400; line-height:1.1; }
+    .day-mode span { font-size:.92em; color:var(--muted); white-space:nowrap; }
+    .day-mode .sr { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
+
+    /* 선이 그려지는 동안 막대와 이동수단이 제 구간에 맞춰 따라 나온다 */
+    .anim .day-bar i { transform:scaleX(0); }
+    .anim .day-mode { opacity:0; }
+    .anim .day.in .day-bar i { animation:day-grow var(--t) var(--d) linear forwards; }
+    .anim .day.in .day-mode { animation:day-show .4s var(--d) ease-out forwards; }
+    @keyframes day-grow { from { transform:scaleX(0); } to { transform:scaleX(1); } }
+    @keyframes day-show { from { opacity:0; transform:translateY(.4em); } to { opacity:1; transform:none; } }
+    .shot figcaption { position:relative; z-index:1; margin-top:66px; text-align:center;
+        font-size:13px; color:var(--muted); }
+
+    /* 3컷 */
+    .steps { list-style:none; counter-reset:step; display:grid;
+        grid-template-columns:repeat(3,1fr); gap:26px; margin-top:44px; }
+    .steps li { background:var(--card); border-radius:var(--radius); text-align:center; overflow:hidden; }
+    .steps .art { aspect-ratio:1/1; border-bottom:var(--edge) solid var(--ink); }
+    .step-body { padding:20px 22px 26px; }
+    .steps h3 { font-size:16.5px; font-weight:700; letter-spacing:-.015em; }
+    /* 숫자 정렬을 상속 text-align 과 line-height 에 맡기지 않는다 */
+    .steps h3::before { counter-increment:step; content:counter(step);
+        display:flex; align-items:center; justify-content:center; flex:none;
+        width:30px; height:30px; margin:0 auto 10px; border-radius:999px; border:2px solid var(--ink);
+        background:var(--walk); color:var(--ink); font-family:"Do Hyeon Numbers", var(--font); font-size:17px; font-weight:400;
+        line-height:1; }
+    .steps li:nth-child(2) h3::before { background:var(--car); }
+    .steps li:nth-child(3) h3::before { background:var(--cycle); }
+    .steps p { margin-top:8px; font-size:14.5px; color:var(--muted); }
+
+    /* FAQ */
+    .faq-list { margin-top:34px; background:var(--card); border-radius:var(--radius); padding:2px 24px; }
+    .faq-list details + details { border-top:1.5px solid var(--divider); }
+    .faq-list summary { cursor:pointer; list-style:none; padding-block:20px; padding-inline:0 44px;
+        position:relative; font-size:16.5px; font-weight:600; letter-spacing:-.015em; }
+    .faq-list summary::-webkit-details-marker { display:none; }
+    .faq-list summary::after { content:""; position:absolute; inset-inline-end:8px; top:50%;
+        width:10px; height:10px; margin-top:-6px; border-right:2.5px solid var(--ink);
+        border-bottom:2.5px solid var(--ink); transform:rotate(45deg);
+        transition:transform .2s ease; }
+    .faq-list details[open] summary::after { transform:rotate(-135deg); margin-top:-2px; }
+    .faq-list .answer { padding-block:0 22px; padding-inline:0 44px; font-size:15.5px; color:var(--muted); }
+
+    /* 하단 CTA: 앱의 탭바처럼 검정 */
+    .cta { text-align:center; background:var(--ink); color:#fff; border-top:none; }
+    .cta p { margin-top:14px; font-size:16.5px; color:#c9c9cf; }
+    .cta .stores { justify-content:center; }
+    .cta .badge { background:var(--yellow); color:var(--ink); border-color:var(--yellow); }
+
+    /* 푸터 */
+    footer.site { padding:44px 0 56px; text-align:center; font-size:13.5px; color:var(--muted);
+        background:var(--page); }
+    footer.site a { color:var(--ink); text-decoration:underline; text-underline-offset:3px; }
+    footer.site .row + .row { margin-top:8px; }
+    footer.site .langs { justify-content:center; max-width:680px; margin:18px auto 0; }
+    footer.site .langs a { text-decoration:none; color:var(--muted); }
+    footer.site .langs a.on { color:#fff; }
+
+    [dir="rtl"] * { letter-spacing:0 !important; }
+    [dir="rtl"] .eyebrow { text-transform:none; }
+
+    @media (prefers-reduced-motion:reduce) { * { transition:none !important; }
+        html { scroll-behavior:auto; } }
+
+    @media (max-width:900px) {
+        .hero { grid-template-columns:1fr; gap:34px; padding:52px 0 56px; }
+        .hero-art .art { margin:0 auto; max-width:460px; }
+        .feature-wrap { grid-template-columns:1fr; gap:40px; }
+        .shot::before { left:0; right:0; }
+        .day { font-size:11.5px; }
+        /* 1단에서는 그림이 과하게 커지므로 가로 배치로 바꾼다 */
+        .steps { grid-template-columns:1fr; gap:16px; }
+        .steps li { display:flex; align-items:stretch; text-align:start; }
+        .steps .art { width:132px; flex:none; border-bottom:none; border-inline-end:var(--edge) solid var(--ink); }
+        .steps .art img { height:100%; object-fit:cover; }
+        .steps h3 { display:flex; align-items:center; gap:10px; }
+        .steps h3::before { margin:0; }
+        .step-body { padding:18px 20px; align-self:center; }
+    }
+    @media (max-width:560px) {
+        .wrap { padding:0 18px; }
+        section { padding:54px 0; }
+        .stores { gap:10px; }
+        .steps .art { width:108px; }
+        .step-body { padding:14px 16px; }
+        .badge { flex:1 1 100%; justify-content:center; }
+        .lede { font-size:16.5px; }
+        .faq-list { padding:2px 18px; }
+    }
+</style>
+<style>body { word-break:keep-all; overflow-wrap:anywhere; }
+.dayline { --rule:var(--divider); --accent:var(--ink); --panel:var(--card); }
+.eight { --rule:var(--line); --accent:var(--amber); --panel:var(--surface); }
+.guide-head { display:flex; align-items:center; justify-content:space-between; gap:12px; }
+.guide-back { font-size:14px; font-weight:600; color:var(--accent); }
+.guide-back:hover, .refs a, .guide-footer a:hover { text-decoration:underline; text-underline-offset:4px; }
+.guide-hero { display:grid; grid-template-columns:1fr 32%; align-items:center; gap:8%; padding:56px 0; }
+.guide-hero h1 { text-wrap:balance; }
+.guide-hero .intro-copy { margin:18px 0 0; font-size:17px; max-width:31em; color:var(--muted); }
+.dayline .guide-hero .eyebrow { display:inline-block; padding:3px 12px; background:var(--yellow); border-radius:8px; }
+.eight .guide-hero { padding:32px 0; grid-template-columns:1fr 39%; }
+.eight .guide-hero .eyebrow { margin-bottom:14px; }
+.eight .guide-hero img { display:block; width:100%; image-rendering:pixelated; }
+.guide-group { padding:36px 0 56px; border-top:1px solid var(--rule); }
+.guide-group h2 { margin-bottom:22px; font-size:24px; }
+.guide-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px; }
+.guide-panel { display:block; padding:24px; background:var(--panel); }
+.dayline .guide-panel { border:var(--edge) solid var(--ink); border-radius:var(--radius); box-shadow:4px 4px 0 var(--ink); }
+.eight .guide-panel { border:1px solid var(--line); border-radius:8px; }
+.guide-panel:only-child { grid-column:1/-1; }
+.dayline a.guide-panel:hover { background:var(--block); }
+.eight a.guide-panel:hover { border-color:var(--amber); }
+.guide-panel .row-title { display:flex; justify-content:space-between; gap:16px; align-items:center; font-size:19px; line-height:1.55; }
+.guide-panel .arrow { font-size:22px; color:var(--accent); }
+.guide-panel .summary { display:block; margin-top:8px; font-size:15px; color:var(--muted); }
+.guide-panel .label { display:block; margin-bottom:10px; font-size:13px; font-weight:700; color:var(--accent); }
+.dayline .guide-panel .label::before { content:""; display:inline-block; width:20px; height:10px; background:var(--walk); border-radius:8px; margin-right:10px; }
+.dayline .guide-panel:nth-child(2) .label::before { background:var(--run); }
+.eight .label { font-family:Galmuri,monospace; font-weight:400; }
+.guide-footer { padding:30px 0; border-top:1px solid var(--rule); color:var(--muted); font-size:14px; }
+.guide-footer .wrap { display:flex; flex-wrap:wrap; justify-content:space-between; gap:16px; }
+.reading { max-width:800px; padding-block:60px 72px; }
+.reading h1 { font-size:clamp(27px,4.4vw,41px); line-height:1.4; text-wrap:balance; margin:18px 0; }
+.reading time { white-space:nowrap; }
+.reading .meta { color:var(--muted); font-size:14px; }
+.reading .answer { margin:32px 0; font-size:18px; line-height:1.85; }
+.dayline .reading .answer { background:var(--block); }
+.reading section { padding:32px 0; }
+.reading h2 { font-size:clamp(20px,3vw,25px); margin-bottom:14px; line-height:1.5; }
+.reading section p, .reading li { font-size:17px; line-height:1.9; color:var(--muted); }
+.reading p + p { margin-top:14px; }
+.reading ul { padding-inline-start:20px; margin:18px 0 0; }
+.reading li + li { margin-top:10px; }
+.reading .checklist { padding:20px 24px 20px 40px; }
+.reading .checklist li::marker { color:var(--accent); }
+.reading .product-link { display:flex; align-items:center; gap:14px; font-weight:700; margin:12px 0 18px; }
+.product-link img { width:44px; height:44px; border-radius:11px; }
+.product-link .arrow { margin-left:auto; }
+.dayline .product-link { background:var(--yellow); }
+.reading .refs :is(p,li) { font-size:14px; }
+.refs a { color:var(--accent); }
+@media(max-width:700px) {
+    .guide-hero, .eight .guide-hero { display:flex; flex-direction:column; gap:24px; padding:36px 0; align-items:start; }
+    .guide-hero .hero-art { width:min(66%,235px); margin:0 auto; }
+    .eight .guide-hero img { width:min(90%,300px); margin:-16px auto; }
+    .guide-hero .intro-copy { font-size:16px; margin-top:12px; }
+    .guide-grid { grid-template-columns:1fr; gap:16px; }
+    .guide-panel { padding:18px; }
+    .guide-panel .row-title { font-size:17px; }
+    .guide-group { padding:28px 0 38px; }
+    .guide-back { font-size:13px; }
+    .guide-group h2 { font-size:21px; }
+    .reading { padding-block:36px 50px; }
+    .reading .answer, .reading section p, .reading li { font-size:16px; }
+    .reading section { padding:24px 0; }
+}
+
+:lang(en) body { word-break:normal; }
+:lang(en) .guide-hero .card-ico { width:84px; height:84px; border-radius:20px; justify-self:end; }
+.duire { --accent:#1f554c; --rule:#dbded6; --panel:#fcfbf6; --muted:#485853;
+    margin:0; color:#152b26; background:#fff; font:16px/1.7 system-ui,sans-serif; }
+.duire * { box-sizing:border-box; }
+.duire .wrap { max-width:1024px; margin:auto; padding-inline:24px; }
+.duire .reading { max-width:800px; }
+.duire a { color:var(--accent); text-decoration:none; }
+.duire .brand { display:flex; gap:12px; align-items:center; font-weight:750; }
+.duire .brand img { border-radius:10px; }
+.duire .guide-head { min-height:76px; }
+.duire header { border-bottom:1px solid var(--rule); }
+.duire .guide-panel { border:1px solid var(--rule); border-radius:16px; }
+.duire a.guide-panel:hover { border-color:var(--accent); }
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "CollectionPage", "name": "Dayline guides", "url": "https://zacolabs.github.io/dayline/en/guides/", "inLanguage": "en", "hasPart": [{"@type": "Article", "name": "How to find yesterday’s walking route in Dayline", "url": "https://zacolabs.github.io/dayline/en/guides/dayline-find-yesterdays-route/"}]}</script>
+</head><body class="dayline">
+<header class="site"><div class="wrap guide-head header-inner">
+<a class="brand" href="https://zacolabs.github.io/dayline/en/"><img src="/zacolabs-assets/dayline_icon.png" alt="" width="38" height="38"><span>Dayline</span></a>
+<a class="guide-back" href="/guides/en/">← All guides</a>
+</div></header>
+<main class="wrap"><div class="guide-hero"><div><h1>Dayline guides</h1><p class="intro-copy">Explore automatic location history, route tracking and privacy on your phone.</p></div>
+<img class="card-ico" src="/zacolabs-assets/dayline_icon-104.webp" alt="" width="52" height="52"></div>
+<section class="guide-group"><h2>Latest guides</h2><div class="guide-grid"><a class="guide-panel" href="/dayline/en/guides/dayline-find-yesterdays-route/">
+<span class="label">2027-01-01</span>
+<strong class="row-title">How to find yesterday’s walking route in Dayline<span class="arrow" aria-hidden="true">→</span></strong>
+<span class="summary">Find a past walk in Dayline using History, the map and the timeline. Learn how to spot a route when you can’t remember the date.</span></a></div></section></main>
+<footer class="guide-footer"><div class="wrap">
+<a href="https://zacolabs.github.io/dayline/en/">Dayline overview</a><a href="/guides/en/">All guides</a><a href="/">Zaco Labs</a>
+</div></footer>
+<script src="/dayline/search-visit.js?v=4" data-product="dayline"></script>
+</body></html>

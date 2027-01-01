@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>What happens after you request a closed test with DUIRE?</title><meta name="description" content="Follow a DUIRE closed test from the first crash alert to the next update. Check which phone ran each version and whether the issue came back.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://zacolabs.github.io/duire/en/guides/duire-feedback-after-an-update/">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="DUIRE"><meta property="og:locale" content="en_US">
+<meta property="og:title" content="What happens after you request a closed test with DUIRE?"><meta property="og:description" content="Follow a DUIRE closed test from the first crash alert to the next update. Check which phone ran each version and whether the issue came back.">
+<meta property="og:url" content="https://zacolabs.github.io/duire/en/guides/duire-feedback-after-an-update/"><meta property="og:image" content="https://zacolabs.github.io/zacolabs-assets/og-image-1200x630.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/zacolabs-assets/duire_icon.png"><link rel="apple-touch-icon" href="/zacolabs-assets/duire_icon.png">
+
+<style>body { word-break:keep-all; overflow-wrap:anywhere; }
+.dayline { --rule:var(--divider); --accent:var(--ink); --panel:var(--card); }
+.eight { --rule:var(--line); --accent:var(--amber); --panel:var(--surface); }
+.guide-head { display:flex; align-items:center; justify-content:space-between; gap:12px; }
+.guide-back { font-size:14px; font-weight:600; color:var(--accent); }
+.guide-back:hover, .refs a, .guide-footer a:hover { text-decoration:underline; text-underline-offset:4px; }
+.guide-hero { display:grid; grid-template-columns:1fr 32%; align-items:center; gap:8%; padding:56px 0; }
+.guide-hero h1 { text-wrap:balance; }
+.guide-hero .intro-copy { margin:18px 0 0; font-size:17px; max-width:31em; color:var(--muted); }
+.dayline .guide-hero .eyebrow { display:inline-block; padding:3px 12px; background:var(--yellow); border-radius:8px; }
+.eight .guide-hero { padding:32px 0; grid-template-columns:1fr 39%; }
+.eight .guide-hero .eyebrow { margin-bottom:14px; }
+.eight .guide-hero img { display:block; width:100%; image-rendering:pixelated; }
+.guide-group { padding:36px 0 56px; border-top:1px solid var(--rule); }
+.guide-group h2 { margin-bottom:22px; font-size:24px; }
+.guide-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px; }
+.guide-panel { display:block; padding:24px; background:var(--panel); }
+.dayline .guide-panel { border:var(--edge) solid var(--ink); border-radius:var(--radius); box-shadow:4px 4px 0 var(--ink); }
+.eight .guide-panel { border:1px solid var(--line); border-radius:8px; }
+.guide-panel:only-child { grid-column:1/-1; }
+.dayline a.guide-panel:hover { background:var(--block); }
+.eight a.guide-panel:hover { border-color:var(--amber); }
+.guide-panel .row-title { display:flex; justify-content:space-between; gap:16px; align-items:center; font-size:19px; line-height:1.55; }
+.guide-panel .arrow { font-size:22px; color:var(--accent); }
+.guide-panel .summary { display:block; margin-top:8px; font-size:15px; color:var(--muted); }
+.guide-panel .label { display:block; margin-bottom:10px; font-size:13px; font-weight:700; color:var(--accent); }
+.dayline .guide-panel .label::before { content:""; display:inline-block; width:20px; height:10px; background:var(--walk); border-radius:8px; margin-right:10px; }
+.dayline .guide-panel:nth-child(2) .label::before { background:var(--run); }
+.eight .label { font-family:Galmuri,monospace; font-weight:400; }
+.guide-footer { padding:30px 0; border-top:1px solid var(--rule); color:var(--muted); font-size:14px; }
+.guide-footer .wrap { display:flex; flex-wrap:wrap; justify-content:space-between; gap:16px; }
+.reading { max-width:800px; padding-block:60px 72px; }
+.reading h1 { font-size:clamp(27px,4.4vw,41px); line-height:1.4; text-wrap:balance; margin:18px 0; }
+.reading time { white-space:nowrap; }
+.reading .meta { color:var(--muted); font-size:14px; }
+.reading .answer { margin:32px 0; font-size:18px; line-height:1.85; }
+.dayline .reading .answer { background:var(--block); }
+.reading section { padding:32px 0; }
+.reading h2 { font-size:clamp(20px,3vw,25px); margin-bottom:14px; line-height:1.5; }
+.reading section p, .reading li { font-size:17px; line-height:1.9; color:var(--muted); }
+.reading p + p { margin-top:14px; }
+.reading ul { padding-inline-start:20px; margin:18px 0 0; }
+.reading li + li { margin-top:10px; }
+.reading .checklist { padding:20px 24px 20px 40px; }
+.reading .checklist li::marker { color:var(--accent); }
+.reading .product-link { display:flex; align-items:center; gap:14px; font-weight:700; margin:12px 0 18px; }
+.product-link img { width:44px; height:44px; border-radius:11px; }
+.product-link .arrow { margin-left:auto; }
+.dayline .product-link { background:var(--yellow); }
+.reading .refs :is(p,li) { font-size:14px; }
+.refs a { color:var(--accent); }
+@media(max-width:700px) {
+    .guide-hero, .eight .guide-hero { display:flex; flex-direction:column; gap:24px; padding:36px 0; align-items:start; }
+    .guide-hero .hero-art { width:min(66%,235px); margin:0 auto; }
+    .eight .guide-hero img { width:min(90%,300px); margin:-16px auto; }
+    .guide-hero .intro-copy { font-size:16px; margin-top:12px; }
+    .guide-grid { grid-template-columns:1fr; gap:16px; }
+    .guide-panel { padding:18px; }
+    .guide-panel .row-title { font-size:17px; }
+    .guide-group { padding:28px 0 38px; }
+    .guide-back { font-size:13px; }
+    .guide-group h2 { font-size:21px; }
+    .reading { padding-block:36px 50px; }
+    .reading .answer, .reading section p, .reading li { font-size:16px; }
+    .reading section { padding:24px 0; }
+}
+
+:lang(en) body { word-break:normal; }
+:lang(en) .guide-hero .card-ico { width:84px; height:84px; border-radius:20px; justify-self:end; }
+.duire { --accent:#1f554c; --rule:#dbded6; --panel:#fcfbf6; --muted:#485853;
+    margin:0; color:#152b26; background:#fff; font:16px/1.7 system-ui,sans-serif; }
+.duire * { box-sizing:border-box; }
+.duire .wrap { max-width:1024px; margin:auto; padding-inline:24px; }
+.duire .reading { max-width:800px; }
+.duire a { color:var(--accent); text-decoration:none; }
+.duire .brand { display:flex; gap:12px; align-items:center; font-weight:750; }
+.duire .brand img { border-radius:10px; }
+.duire .guide-head { min-height:76px; }
+.duire header { border-bottom:1px solid var(--rule); }
+.duire .guide-panel { border:1px solid var(--rule); border-radius:16px; }
+.duire a.guide-panel:hover { border-color:var(--accent); }
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "What happens after you request a closed test with DUIRE?", "description": "Follow a DUIRE closed test from the first crash alert to the next update. Check which phone ran each version and whether the issue came back.", "datePublished": "2027-01-01", "dateModified": "2027-01-01", "mainEntityOfPage": "https://zacolabs.github.io/duire/en/guides/duire-feedback-after-an-update/", "inLanguage": "en", "author": {"@type": "Organization", "name": "Zaco Labs", "url": "https://zacolabs.github.io/"}, "publisher": {"@type": "Organization", "name": "Zaco Labs", "url": "https://zacolabs.github.io"}, "citation": ["https://www.duire.kr/en", "https://www.duire.kr/en/report/sample", "https://www.duire.kr/en/blog/test-report", "https://kmong.com/@%EB%91%90%EC%9D%B4%EB%A0%88"]}</script>
+</head><body class="duire">
+<header class="service"><div class="wrap guide-head header-inner">
+<a class="brand" href="https://www.duire.kr/en"><img src="/zacolabs-assets/duire_icon.png" alt="" width="38" height="38"><span>DUIRE</span></a>
+<a class="guide-back" href="/duire/en/guides/">← Guides</a>
+</div></header>
+<main class="wrap reading"><article>
+<a class="guide-back" href="/duire/en/guides/">DUIRE guides</a>
+<h1>What happens after you request a closed test with DUIRE?</h1>
+<div class="meta">Zaco Labs · Published <time>2027-01-01</time></div>
+<p class="guide-panel answer">If your app closes as soon as it opens, you’ll want to know which version was running and whether it happens again after your update. During a closed test, DUIRE shares progress and flags issues as they come up. You can use those updates to decide what needs attention before the final report arrives.</p>
+<section><h2>What does a crash alert tell me?</h2><p>Start with the device, the app version and what happened on screen. An app that closes immediately is a different experience from one that stays open but never gets past a welcome message.</p><p>When a crash leaves a call stack, DUIRE can share it with you. Think of it as a short trail showing where the app was when it stopped. If someone else maintains your app, forward that trail along with the device and version. You don’t need to interpret it yourself.</p></section><section><h2>How can I tell whether the update helped?</h2><p>Once your update is available to the test group, DUIRE’s devices pick it up automatically. Check the update history to see when the affected phone received the new version. Then look at the runs on that phone after the update.</p><p>For example, suppose the app closed on Monday and you sent out an update on Tuesday. A successful run on Tuesday morning only tells you about the update if the phone had already installed it. Check the version beside the run before drawing a conclusion.</p></section><section><h2>What does a follow-up look like?</h2><p>In DUIRE’s sample report, two phones running version 1.0.9 stopped running the app shortly after launch. The report flags a possible crash. The same symptom didn’t appear again in the latest version tested, 1.2.0.</p><p>This is an illustration using sample data. The useful detail is the scope of the result. You can see which versions were tested and whether the same problem came back on those devices. Other phones may behave differently.</p></section><section><h2>What did customers find helpful?</h2><p>In a December 30, 2026 review on Kmong, one customer highlighted quick replies and help identifying the cause of a problem. A different customer, writing on December 29, appreciated that the service caught an error they had missed. You can read the original customer reviews in Korean.</p><p>If you’re following up after an update, try asking one specific question. “Did the phone that closed the app on Monday reach the main screen with Tuesday’s version?” That gives you a concrete result to look for in the next run.</p></section>
+<a class="guide-panel product-link" href="https://www.duire.kr/en">
+    <img class="card-ico" src="/zacolabs-assets/duire_icon-104.webp" alt="" width="52" height="52"><span>Explore DUIRE closed testing</span><span class="arrow" aria-hidden="true">→</span>
+</a>
+<section class="refs"><h2>Sources and scope</h2><p>Zaco Labs publishes this guide about its own product. Features can vary by device and version.</p><ul><li><a href="https://www.duire.kr/en">DUIRE service overview</a> — Describes progress notifications, daily runs and automatic updates. (Checked: 2027-01-01)</li><li><a href="https://www.duire.kr/en/report/sample">Sample test report</a> — Illustrates device records, version history and possible crashes. (Checked: 2027-01-01)</li><li><a href="https://www.duire.kr/en/blog/test-report">What the final report contains</a> — Explains how the report summarizes automated runs. The customer comments above describe the service separately. (Checked: 2027-01-01)</li><li><a href="https://kmong.com/@%EB%91%90%EC%9D%B4%EB%A0%88">DUIRE customer reviews on Kmong</a> — Customer comments from December 29 and 30, 2026, summarized in English. (Checked: 2027-01-01)</li></ul></section>
+<a class="guide-back" href="/duire/en/guides/">← DUIRE guides</a>
+</article></main>
+<footer class="guide-footer"><div class="wrap">
+<a href="https://www.duire.kr/en">DUIRE overview</a><a href="/guides/en/">All guides</a><a href="/">Zaco Labs</a>
+</div></footer>
+
+</body></html>

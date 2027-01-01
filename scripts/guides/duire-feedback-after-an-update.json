@@ -1,0 +1,69 @@
+{
+  "slug": "duire-feedback-after-an-update",
+  "language": "en",
+  "title": "What happens after you request a closed test with DUIRE?",
+  "description": "Follow a DUIRE closed test from the first crash alert to the next update. Check which phone ran each version and whether the issue came back.",
+  "published": "2027-01-01",
+  "updated": "2027-01-01",
+  "answer": "If your app closes as soon as it opens, you’ll want to know which version was running and whether it happens again after your update. During a closed test, DUIRE shares progress and flags issues as they come up. You can use those updates to decide what needs attention before the final report arrives.",
+  "sections": [
+    {
+      "heading": "What does a crash alert tell me?",
+      "paragraphs": [
+        "Start with the device, the app version and what happened on screen. An app that closes immediately is a different experience from one that stays open but never gets past a welcome message.",
+        "When a crash leaves a call stack, DUIRE can share it with you. Think of it as a short trail showing where the app was when it stopped. If someone else maintains your app, forward that trail along with the device and version. You don’t need to interpret it yourself."
+      ]
+    },
+    {
+      "heading": "How can I tell whether the update helped?",
+      "paragraphs": [
+        "Once your update is available to the test group, DUIRE’s devices pick it up automatically. Check the update history to see when the affected phone received the new version. Then look at the runs on that phone after the update.",
+        "For example, suppose the app closed on Monday and you sent out an update on Tuesday. A successful run on Tuesday morning only tells you about the update if the phone had already installed it. Check the version beside the run before drawing a conclusion."
+      ]
+    },
+    {
+      "heading": "What does a follow-up look like?",
+      "paragraphs": [
+        "In DUIRE’s sample report, two phones running version 1.0.9 stopped running the app shortly after launch. The report flags a possible crash. The same symptom didn’t appear again in the latest version tested, 1.2.0.",
+        "This is an illustration using sample data. The useful detail is the scope of the result. You can see which versions were tested and whether the same problem came back on those devices. Other phones may behave differently."
+      ]
+    },
+    {
+      "heading": "What did customers find helpful?",
+      "paragraphs": [
+        "In a December 30, 2026 review on Kmong, one customer highlighted quick replies and help identifying the cause of a problem. A different customer, writing on December 29, appreciated that the service caught an error they had missed. You can read the original customer reviews in Korean.",
+        "If you’re following up after an update, try asking one specific question. “Did the phone that closed the app on Monday reach the main screen with Tuesday’s version?” That gives you a concrete result to look for in the next run."
+      ]
+    }
+  ],
+  "product": {
+    "label": "Explore DUIRE closed testing",
+    "url": "https://www.duire.kr/en"
+  },
+  "sources": [
+    {
+      "title": "DUIRE service overview",
+      "url": "https://www.duire.kr/en",
+      "supports": "Describes progress notifications, daily runs and automatic updates.",
+      "checked": "2027-01-01"
+    },
+    {
+      "title": "Sample test report",
+      "url": "https://www.duire.kr/en/report/sample",
+      "supports": "Illustrates device records, version history and possible crashes.",
+      "checked": "2027-01-01"
+    },
+    {
+      "title": "What the final report contains",
+      "url": "https://www.duire.kr/en/blog/test-report",
+      "supports": "Explains how the report summarizes automated runs. The customer comments above describe the service separately.",
+      "checked": "2027-01-01"
+    },
+    {
+      "title": "DUIRE customer reviews on Kmong",
+      "url": "https://kmong.com/@%EB%91%90%EC%9D%B4%EB%A0%88",
+      "supports": "Customer comments from December 29 and 30, 2026, summarized in English.",
+      "checked": "2027-01-01"
+    }
+  ]
+}

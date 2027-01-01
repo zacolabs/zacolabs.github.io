@@ -1,0 +1,57 @@
+{
+  "slug": "8-billion-first-life",
+  "language": "en",
+  "title": "How much control do you have in 8 Billion? A first-life walkthrough",
+  "description": "Play your first life in 8 Billion, from the birth card to a career decision. Learn how to read the odds and compare two lives in the archive.",
+  "published": "2027-01-01",
+  "updated": "2027-01-01",
+  "answer": "You can decide whether to pursue university, take a job or try moving abroad when those opportunities come up. You can’t pick the outcome. In 8 Billion, each decision comes with odds based on your character’s circumstances. For your first life, leave auto-decide off and try following one goal through a few decisions.",
+  "sections": [
+    {
+      "heading": "Start with the birth card",
+      "paragraphs": [
+        "Look at where and when you were born, then meet your family. The game usually assigns these details by chance. The Pro option lets you choose your country of birth.",
+        "The odds on the birth card describe how unusual that starting point is. The odds you see later at a crossroads answer a different question about the choice in front of you."
+      ]
+    },
+    {
+      "heading": "Give your character one goal",
+      "paragraphs": [
+        "Try a simple rule for your first life. Take the first opportunity to study, as long as you think the household can afford it. Before you make a decision, check the monthly budget and pick one other thing to watch, such as happiness.",
+        "You can change the pace of the game. Slow it down if you find yourself skipping past the results. Auto-decide will make choices for you, so save that setting for a life you’d like to watch unfold."
+      ]
+    },
+    {
+      "heading": "Read the odds before you commit",
+      "paragraphs": [
+        "Suppose your character has a chance to attend university. Look at the odds, then decide what you’ll try if the answer is no. Would you take a job when one comes up, or keep looking for a way to study?",
+        "After you choose, read the immediate result. Check the budget and happiness again at the next decision. If you got what you wanted but money is tight, would you still make the same choice? That’s a more useful question for your next life than whether you picked the option with the highest odds."
+      ]
+    },
+    {
+      "heading": "Compare two lives",
+      "paragraphs": [
+        "Once you finish a life, you can revisit it in the archive. For the next one, try a different rule, such as taking the first job you’re offered. Compare the moments when each character had to give something up. A different family, era or country can change the opportunities you see, so two lives won’t isolate the effect of a single decision.",
+        "One practical tip before you start over. Use the archive to look back at earlier lives. Clearing the app’s data or uninstalling it deletes the local saves. A shared birth card is an image, so you can’t use it to restore your progress."
+      ]
+    }
+  ],
+  "product": {
+    "label": "Explore 8 Billion",
+    "url": "https://zacolabs.github.io/8billion/?lang=en"
+  },
+  "sources": [
+    {
+      "title": "8 Billion game guide and FAQ",
+      "url": "https://zacolabs.github.io/8billion/?lang=en",
+      "supports": "Covers birth, choices, odds, speed controls and the archive.",
+      "checked": "2027-01-01"
+    },
+    {
+      "title": "8 Billion privacy policy",
+      "url": "https://zacolabs.github.io/8billion/privacy.html",
+      "supports": "Explains local saves, deletion and birth card sharing.",
+      "checked": "2027-01-01"
+    }
+  ]
+}
