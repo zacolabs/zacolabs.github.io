@@ -135,7 +135,7 @@ A top-down shooter where a flashlight is all that holds back the dark. Cross the
 We meet Google Play's closed testing requirement of 12 testers for 14 days with real Android devices, and keep every daily run in a final report.
 
 - Type: web service for app developers (Google Play closed testing service)
-- Page: https://www.duire.kr/en
+- Page: https://duire.app/en
 
 ## Store Bridge
 

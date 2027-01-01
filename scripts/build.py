@@ -112,7 +112,7 @@ EIGHTBILLION_APPLE = eightbillion_landing.APPLE
 STILLBREATHING_PLAY = "https://play.google.com/store/apps/details?id=com.zacolabs.zombieshooting"
 STILLBREATHING_APPLE = "https://apps.apple.com/app/id6845576421"
 DUIRE_KO = "https://www.duire.kr"
-DUIRE_EN = "https://www.duire.kr/en"  # 두이레는 한국어 · 영어뿐이라 나머지 언어는 영어로 보낸다
+DUIRE_EN = "https://duire.app/en"  # 두이레는 한국어 · 영어뿐이라 나머지 언어는 영어로 보낸다
 # 스토어 브릿지 — 두이레가 만든 무료 도구 (Google Play · App Store 를 링크 하나로). 전용 도메인에 있고 두이레처럼 한국어 · 영어뿐이다.
 # 이름은 번역하지 않는다 — 버튼에 이름과 도메인만 적어 언어마다 문구를 두지 않는다
 BRIDGE_KO = "https://bridge.duire.kr/"
@@ -468,7 +468,7 @@ def page(langs, code, css):
                 <div class="card-actions">
                     <a class="badge" href="{duire_url(code)}" target="_blank" rel="noopener">
                         <svg class="badge-ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="{WEB_PATH}"/></svg>
-                        <span class="badge-txt"><small>{e(t["web_start"])}</small><strong>duire.kr</strong></span>
+                        <span class="badge-txt"><small>{e(t["web_start"])}</small><strong>{"duire.kr" if code == "ko" else "duire.app"}</strong></span>
                     </a>
                     <a class="badge" href="{bridge_url(code)}" target="_blank" rel="noopener">
                         <svg class="badge-ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M10 14a4 4 0 0 0 5.66 0l3-3a4 4 0 0 0-5.66-5.66l-1 1M14 10a4 4 0 0 0-5.66 0l-3 3a4 4 0 0 0 5.66 5.66l1-1"/></svg>

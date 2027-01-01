@@ -21,7 +21,7 @@ We meet Google Play's closed testing requirement of 12 testers for 14 days with 
 
 <sub>Web service · For app developers</sub>
 
-[Website](https://www.duire.kr/en) · [Store Bridge](https://bridge.duire.kr/en)
+[Website](https://duire.app/en) · [Store Bridge](https://bridge.duire.kr/en)
 
 ### <img src="https://zacolabs.github.io/zacolabs-assets/app_icon-104.webp" width="28" height="28" alt="" align="center"> Waky
 
